@@ -1,4 +1,5 @@
 import { z } from "@medusajs/framework/zod"
+import { HEALTH_GOAL_TAGS } from "../lib/health-goals"
 import { passwordProblem } from "../lib/password-policy"
 
 const text = z.string().trim().min(1).max(255)
@@ -68,6 +69,8 @@ export const newProductSchema = z.object({
   discountable: z.boolean(),
   brand_id: z.string({ error: "Choose a brand" }).min(1, "Choose a brand"),
   eda: productEdaSchema.optional(),
+  // Health goal tag values (lib/health-goals.ts); the storefront filters by them.
+  health_goals: z.array(z.string().refine((goal) => HEALTH_GOAL_TAGS.includes(goal), "Choose health goals from the list")).max(HEALTH_GOAL_TAGS.length).optional(),
   images: z.array(z.url().refine((url) => ["https:", "http:"].includes(new URL(url).protocol))).max(20).optional(),
   // Shared options only (Products > Options). new_values are added to the
   // shared option when the product is saved, so every product can use them.

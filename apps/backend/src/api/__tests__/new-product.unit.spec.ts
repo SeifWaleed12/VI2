@@ -44,6 +44,11 @@ describe("new product schema", () => {
     expect(newProductSchema.parse({ ...valid, variants: [{ ...valid.variants[0], title: " Chocolate tub " }] }).variants[0].title).toBe("Chocolate tub")
   })
 
+  it("accepts health goals from the list and refuses others", () => {
+    expect(issues({ ...valid, health_goals: ["gut-health", "stress-sleep"] })).toEqual([])
+    expect(issues({ ...valid, health_goals: ["weight-loss"] })).toEqual([{ path: "health_goals.0", message: "Choose health goals from the list" }])
+  })
+
   it("accepts a product without variants: no options and one variant", () => {
     expect(issues({ ...valid, options: [], variants: [{ ...valid.variants[0], options: {} }] })).toEqual([])
   })
