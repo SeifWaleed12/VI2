@@ -3,7 +3,7 @@ import sharp from "sharp"
 // Each kind of upload has its own folder in the bucket, so it can be counted,
 // audited and cleaned up on its own. An R2 lifecycle rule deletes `imports/`
 // after 7 days (set in Cloudflare, see docs/reviews/image-uploads.md).
-export const MEDIA_FOLDER = { products: "products", brands: "brands", imports: "imports" } as const
+export const MEDIA_FOLDER = { products: "products", brands: "brands", imports: "imports", nutrition: "nutrition" } as const
 
 export const PRODUCT_IMAGE_MAX_SIDE = 2000
 export const BRAND_LOGO_MAX_SIDE = 1000

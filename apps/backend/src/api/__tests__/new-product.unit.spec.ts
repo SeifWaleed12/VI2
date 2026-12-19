@@ -76,4 +76,9 @@ describe("new product route access", () => {
   it("is product create for a manager", () => {
     expect(managerAction("POST", "/admin/vi2-products", valid)).toEqual({ resource: "product", operation: "create" })
   })
+
+  it("lets a manager upload and remove a nutrition facts label", () => {
+    expect(managerAction("POST", "/admin/products/prod_1/nutrition-label")).toEqual({ resource: "product", operation: "update" })
+    expect(managerAction("DELETE", "/admin/products/prod_1/nutrition-label")).toEqual({ resource: "product", operation: "delete" })
+  })
 })

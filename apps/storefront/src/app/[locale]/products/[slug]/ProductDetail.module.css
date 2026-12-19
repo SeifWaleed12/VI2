@@ -310,6 +310,22 @@
   font-weight: 700;
 }
 
+.nutritionLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nutritionLabel img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
 .prose {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

@@ -25,6 +25,11 @@ export const brandLogoSchema = z.object({
   content: z.string().min(1).max(1_500_000).regex(/^[A-Za-z0-9+/]+=*$/),
 }).strict()
 
+// A 10 MB photo is about 13.4 MB as base64.
+export const nutritionLabelSchema = z.object({
+  content: z.string().min(1).max(14_000_000).regex(/^[A-Za-z0-9+/]+=*$/),
+}).strict()
+
 // The new password's rule is checked by changePassword, which reports the reason.
 export const emailChangeSchema = z.object({
   email: z.string().trim().pipe(z.email().max(254)).transform((value) => value.toLowerCase()),

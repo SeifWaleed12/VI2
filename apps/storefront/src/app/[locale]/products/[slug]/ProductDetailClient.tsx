@@ -66,6 +66,9 @@ const COPY = {
     edaApproved: "EDA approved",
     description: "Description",
     noDescription: "No description yet.",
+    nutrition: "Nutrition facts",
+    nutritionAlt: "Nutrition facts label",
+    enlarge: "Tap to enlarge",
     similar: "Similar products",
     viewAll: "View all",
   },
@@ -107,6 +110,9 @@ const COPY = {
     edaApproved: "معتمد من هيئة الدواء",
     description: "الوصف",
     noDescription: "مفيش وصف لسه.",
+    nutrition: "القيمة الغذائية",
+    nutritionAlt: "ملصق القيمة الغذائية",
+    enlarge: "اضغط للتكبير",
     similar: "منتجات مشابهة",
     viewAll: "عرض الكل",
   },
@@ -420,6 +426,17 @@ export default function ProductDetailClient({
                   <p className={styles.prose}>{product.description}</p>
                 )}
               </section>
+
+              {product.nutritionLabel && (
+                <section className={styles.block} aria-labelledby="product-nutrition">
+                  <h2 id="product-nutrition" className={styles.blockTitle}>{copy.nutrition}</h2>
+                  {/* The full-size photo in a new tab, where it can be zoomed to read the small print. */}
+                  <a href={product.nutritionLabel} target="_blank" rel="noopener" className={styles.nutritionLabel}>
+                    <CatalogImage src={product.nutritionLabel} alt={copy.nutritionAlt} loading="lazy" decoding="async" />
+                    <span className={styles.muted}>{copy.enlarge}</span>
+                  </a>
+                </section>
+              )}
             </div>
 
           </section>

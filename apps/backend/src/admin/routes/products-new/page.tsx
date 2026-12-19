@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { useNavigate } from "react-router-dom"
 import { HEALTH_GOALS } from "../../../lib/health-goals"
 import { getAll, getJson } from "../../lib/get-json"
+import { uploadNutritionLabel } from "../../lib/nutrition-label"
 import { combinationCount, MAX_VARIANTS, optionCombinations } from "../../lib/variant-combinations"
 import { CategoryCombobox, type Category } from "./category-combobox"
 import { ChipCombobox } from "./chip-combobox"
@@ -74,6 +75,8 @@ const NewProductPage = () => {
   const [description, setDescription] = useState("")
   const [images, setImages] = useState<string[]>([])
   const [uploading, setUploading] = useState(false)
+  // Uploaded after the product is created, because the label is saved on the product.
+  const [label, setLabel] = useState<File | null>(null)
   const [chosen, setChosen] = useState<ChosenOption[]>([])
   const [hasVariants, setHasVariants] = useState(false)
   const [skipped, setSkipped] = useState<string[]>([])
@@ -229,6 +232,11 @@ const NewProductPage = () => {
       const body = await res.json().catch(() => ({}))
       if (res.ok) {
         toast.success(status === "draft" ? "Product saved as draft" : "Product published")
+        if (label) {
+          await uploadNutritionLabel(body.product.id, label).catch((err: unknown) => toast.error("Nutrition facts label not saved", {
+            description: `${err instanceof Error ? err.message : "Something went wrong"} Add it on the product page.`,
+          }))
+        }
         return navigate(`/products/${body.product.id}`)
       }
       // Variant errors come back by position; show them on the row they belong to.
@@ -255,7 +263,7 @@ const NewProductPage = () => {
 
   // Closing with Esc, the X or Cancel asks first when something was entered, like Medusa's form.
   const close = async () => {
-    const entered = [title, subtitle, handle, description, weight, edaNumber].some((value) => value.trim()) || images.length > 0 ||
+    const entered = [title, subtitle, handle, description, weight, edaNumber].some((value) => value.trim()) || images.length > 0 || !!label ||
       chosen.length > 0 || categoryIds.length > 0 || healthGoals.length > 0 || !!brandId || !discountable || hasVariants || edaApproved || Object.values(cells).some((cell) => Object.values(cell).some(Boolean))
     if (entered && !await prompt({
       title: "Are you sure you want to leave this form?",
@@ -343,6 +351,27 @@ const NewProductPage = () => {
                           </li>
                         ))}
                       </ul>
+                    </div>
+                    <div className="flex flex-col gap-y-2">
+                      <div className="flex flex-col">
+                        <Label size="small" weight="plus">Nutrition facts label<span className="text-ui-fg-muted font-normal"> (Optional)</span></Label>
+                        <Hint>A clear photo of the nutrition facts on the pack. Shoppers see it under the description, not in the product images.</Hint>
+                      </div>
+                      {label ? (
+                        <div className="bg-ui-bg-component shadow-elevation-card-rest flex items-center justify-between rounded-lg px-3 py-2">
+                          <Text size="small" leading="compact">{label.name}</Text>
+                          <Button size="small" variant="transparent" type="button" onClick={() => setLabel(null)}>Delete</Button>
+                        </div>
+                      ) : (
+                        <label className={clx(
+                          "bg-ui-bg-component border-ui-border-strong transition-fg flex w-full cursor-pointer flex-col items-center gap-y-2 rounded-lg border border-dashed p-4",
+                          "hover:border-ui-border-interactive focus-within:border-ui-border-interactive focus-within:shadow-borders-focus"
+                        )}>
+                          <Text className="text-ui-fg-subtle">Upload label</Text>
+                          <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only"
+                            onChange={(e) => { setLabel(e.target.files?.[0] ?? null); e.target.value = "" }} />
+                        </label>
+                      )}
                     </div>
                   </div>
                   <Divider />
