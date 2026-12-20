@@ -148,3 +148,15 @@ All four are cosmetic or storage-only, and each is listed here for a later pass.
   - `nutrition-label` and `merchandising`: 6 pass.
 - Storefront typecheck and lint (whole project): clean.
 - Storefront tests: 606 pass.
+
+## Round 2 fixes (after round 2 in `client-meeting-review-1.md`)
+
+The reviewer approved round 2, with no should-fix left. The three remaining nits are fixed:
+- **N9:** the last three dialect lines in `service-messages.ts` now say «القادمة» and «أصبحت أسهل».
+- **N10:** the New product page refuses a label over 10 MB as soon as it is picked, with a toast.
+- **N11:** one spelling across the storefront: «مرحبًا».
+
+**Checks:**
+- Backend typecheck and lint: clean.
+- Storefront typecheck: clean.
+- Storefront tests: 606 pass.

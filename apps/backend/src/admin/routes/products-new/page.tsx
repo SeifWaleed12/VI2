@@ -369,7 +369,12 @@ const NewProductPage = () => {
                         )}>
                           <Text className="text-ui-fg-subtle">Upload label</Text>
                           <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only"
-                            onChange={(e) => { setLabel(e.target.files?.[0] ?? null); e.target.value = "" }} />
+                            onChange={(e) => {
+                              const file = e.target.files?.[0] ?? null
+                              e.target.value = ""
+                              if (file && file.size > 10 * 1024 * 1024) return toast.error("The label must be a PNG, JPG or WebP image up to 10 MB.")
+                              setLabel(file)
+                            }} />
                         </label>
                       )}
                     </div>

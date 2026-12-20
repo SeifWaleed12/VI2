@@ -66,7 +66,7 @@ export default function AccountDropdown({ open, isArabic, onClose }: Props) {
         points: "نقطة",
         rewardBody: accountMessage(isArabic ? "ar" : "en", "pointsDescription"),
         learn: "عرض حسابك",
-        welcome: user ? `مرحباً، ${user.firstName}` : "مرحباً بك في Vi2",
+        welcome: user ? `مرحبًا، ${user.firstName}` : "مرحبًا بك في Vi2",
         account: "حسابي",
         orders: "طلباتي",
         rewardsMenu: "مكافآتي",
