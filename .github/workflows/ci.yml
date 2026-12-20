@@ -1,0 +1,84 @@
+# Runs the same checks we run by hand before a merge: typecheck, lint and
+# tests for both apps, plus the backend HTTP tests against a throwaway database.
+# Every value below is a dummy for this run; no real secret is used or needed.
+name: CI
+
+on:
+  pull_request:
+    branches: [full-stack, main]
+  push:
+    branches: [full-stack, main]
+
+# A newer push to the same branch cancels the older, unfinished run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  MEDUSA_DISABLE_TELEMETRY: "true"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: ${{ matrix.app }} (typecheck, lint, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [backend, storefront]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+        working-directory: apps/${{ matrix.app }}
+      - name: Lint
+        run: npm run lint
+        working-directory: apps/${{ matrix.app }}
+      - name: Tests
+        run: npm test
+        working-directory: apps/${{ matrix.app }}
+
+  backend-http:
+    name: backend HTTP tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Medusa's test runner creates and drops its own database on this server.
+      NODE_ENV: test
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: ci-only-not-a-secret
+      COOKIE_SECRET: ci-only-not-a-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: HTTP integration tests
+        run: npm run test:integration:http
+        working-directory: apps/backend
