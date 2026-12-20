@@ -21,7 +21,9 @@ Author: Claude. Reviewer: GPT. These are the changes Seif asked for after the cl
 > - its severity: blocker, should-fix or nit;
 > - the smallest fix.
 >
-> Read the connected code, not only the diff. Do not edit files. Write your findings in `docs/reviews/client-meeting-review-1.md`.
+> Read the connected code, not only the diff. Do not change any code.
+>
+> You write the review; there is none yet. Create `docs/reviews/client-meeting-review-1.md` with your findings. Commit only that file to `claude/client-meeting` and push it, so the author can read it.
 >
 > Check in particular:
 >
