@@ -133,3 +133,48 @@ The "Vi2" inside sentences and headings stays text, as intended. The three backe
 ## Environment note
 
 On a cold `next dev` start, the first requests to nested routes such as `/ar/account/sign-in` returned 404; after a restart they returned 200. I could not attribute it to the branch, so I am not reporting it as a finding.
+
+---
+
+# Round 2: author's fixes (`a3c416a`)
+
+Reviewed `fbcadba..a3c416a` on `claude/client-meeting`. No code edited.
+
+## Verdict: approve. No open should-fix. Four nits are left, one of them new (my own miss).
+
+| Round 1 | Result |
+|---|---|
+| S1 stale metadata | **Fixed.** `route.ts` `saveLabel` now sends only `nutrition_label_url` and `nutrition_label_file_id`. Medusa merges them into the stored metadata (`mergeMetadata`, as I confirmed in Round 1) and `""` removes a key, so DELETE still works. The orphan from two uploads at once is accepted and documented with a `shortcut:` comment, which is what I suggested. The "other keys are kept" assertion in the integration test is now a real check, because the spread that hid it is gone. |
+| S2 missing space | **Fixed and seen.** `joinThe` ends with a space in both languages. In the browser the heading reads "JOIN THE VI2 ROUTINE." and «ابدأ روتين Vi2.». |
+| S3 dialect at checkout and in the menu | **Fixed.** `checkout.haveAccount` is «هل لديك حساب؟»; «WELCOME TO VI2» is «مرحبًا بك في Vi2» and «Welcome!» is «مرحبًا!». |
+| S4 dialect in `service-messages.ts` | **Fixed for every line I listed** (11 rewritten into simple MSA, including «فلاتر» → «تصفية»; the 4 developer-note entries deleted). See N9: my list was not complete. |
+| S5 test gaps | **Fixed.** New `nutrition-label.unit.spec.ts`: a failed product save deletes the new file once and keeps the old one; a good save sends only the two keys and deletes the old file. The integration spec adds a manager (200 for upload and remove) and a staff user with no role (403 for both). The manager setup is the same one `admin-access.spec.ts` and `new-product.spec.ts` already use. |
+| N1 | **Fixed.** Red border and clearing now cover `health_goals.0`. |
+| N2 | **Fixed.** "Health goal tags are not set up yet. Ask an admin to set them up." The integration assertion was updated to match. |
+| N6 | **Fixed.** `uploadNutritionLabel` refuses files over 10 MB before sending (see N10 for a remaining gap). |
+| N8 | **Fixed.** I checked that the deleted rules matched nothing that remains: the `strong` elements left in those components are the benefit and step titles, which sit outside `.sideMark`, `.checkoutBrand` and the success `.header`. The side panel still renders correctly in the browser. |
+
+Left open by the author, agreed: N3, N4, N5, N7. All cosmetic or storage-only.
+
+## What I ran on `a3c416a`
+
+| Check | Result |
+|---|---|
+| Backend typecheck (including `src/admin/tsconfig.json`) and lint | clean |
+| Backend unit tests (`new-product`, `nutrition-label`) | 26 pass |
+| Storefront typecheck and lint (whole project) | clean |
+| Storefront tests | 64 suites, 606 pass |
+| **Integration specs `new-product`, `merchandising`, `nutrition-label`** | **3 suites, 26 tests pass** |
+
+The integration specs ran in an isolated container: a disposable Postgres with no network, dummy secrets, and a copy of the source (the repo was mounted read-only, and nothing was written to it). The log shows "Connection ended unexpectedly" lines and a search-seeding error after the suites finished; the suites themselves passed, and this looks like teardown noise, but I did not trace it. The author's numbers (26) match mine.
+
+## New and remaining nits
+
+- **N9 (new, my Round 1 scan missed these).** Three more dialect lines remain in `service-messages.ts`: 379 «زيارتك الجاية», 497 «بقت أسهل», 513 «الخطوة الجاية». Same fix as the others («القادمة», «أصبحت أسهل», «القادمة»). Like the lines before them, I could not find an English literal in the components that uses them, so they may be dead entries; delete them if so.
+- **N10.** On the New product page the 10 MB check runs only after the product is saved, so a staff member who picks a 12 MB photo learns it from a toast after saving. Checking `file.size` when the file is chosen (`page.tsx`, the `onChange` of the file input) would tell them at once. Cosmetic; the product is saved either way.
+- **N11.** «مرحبًا» (new, `service-messages.ts`) and `navbar.welcome` «مرحباً!» (`i18n.ts:577`) put the tanween on different letters. Pick one spelling.
+- **Docs.** The author's "Round 1 fixes" table in `client-meeting.md` is accurate against the diff (11 rewritten, 4 deleted, 26 integration tests).
+
+## Not verified
+
+The admin screens, the order loading and success headers, and a product page with a real label, as in Round 1.
