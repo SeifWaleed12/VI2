@@ -72,6 +72,8 @@ jobs:
       DB_PASSWORD: postgres
       JWT_SECRET: ci-only-not-a-secret
       COOKIE_SECRET: ci-only-not-a-secret
+      # MFA tests need a key to encrypt TOTP secrets; this one exists only in CI.
+      AUTH_MFA_ENCRYPTION_KEY: ci-only-mfa-key-not-a-secret
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
