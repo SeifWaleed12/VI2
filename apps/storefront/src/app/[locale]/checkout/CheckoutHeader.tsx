@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "@/components/LocaleLink";
 import { useLanguage } from "@/context/LanguageContext";
 import styles from "./Checkout.module.css";
+import Vi2Mark from "@/components/Vi2Mark";
 
 type Props = { step: 1 | 2; onBackToDetails: () => void };
 
@@ -21,7 +22,7 @@ export default function CheckoutHeader({ step, onBackToDetails }: Props) {
       </Link>
 
       <div className={styles.checkoutBrand}>
-        <strong>VI2</strong>
+        <Vi2Mark height={36} />
         <span>{msg("checkout.secure")}</span>
       </div>
 
