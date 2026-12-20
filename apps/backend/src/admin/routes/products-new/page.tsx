@@ -475,8 +475,8 @@ const NewProductPage = () => {
                     </Field>
                   </div>
                   <Field id="health-goals" label="Health goals" optional error={errors.health_goals ?? errors["health_goals.0"]}>
-                    <ChipCombobox id="health-goals" placeholder="Choose health goals" invalid={!!errors.health_goals}
-                      choices={HEALTH_GOALS} value={healthGoals} onChange={(goals) => { setHealthGoals(goals); edited("health_goals") }} />
+                    <ChipCombobox id="health-goals" placeholder="Choose health goals" invalid={!!(errors.health_goals ?? errors["health_goals.0"])}
+                      choices={HEALTH_GOALS} value={healthGoals} onChange={(goals) => { setHealthGoals(goals); edited("health_goals", "health_goals.0") }} />
                     <Hint>Shoppers find the product under these goals on the website.</Hint>
                   </Field>
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

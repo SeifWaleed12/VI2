@@ -165,7 +165,7 @@ medusaIntegrationTestRunner({
       it("refuses health goals before their tags are set up, on the health goals field", async () => {
         const response = await create(admin, body({ health_goals: ["gut-health"] }))
         expect(response.status).toBe(400)
-        expect(response.data.errors).toEqual({ health_goals: expect.stringContaining("health goal tags setup") })
+        expect(response.data.errors).toEqual({ health_goals: expect.stringContaining("Health goal tags are not set up") })
         await expectNothingCreated()
       })
 

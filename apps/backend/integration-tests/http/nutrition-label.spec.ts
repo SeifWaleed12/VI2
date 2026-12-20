@@ -4,6 +4,7 @@ import sharp from "sharp"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { createUsersWorkflow } from "@medusajs/medusa/core-flows"
+import setupCatalogManager from "../../src/scripts/setup-catalog-manager"
 
 const medusaDist = dirname(require.resolve("@medusajs/medusa"))
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -30,15 +31,31 @@ medusaIntegrationTestRunner({
       }
       const upload = async (content: string) => api.post(`/admin/products/${productId}/nutrition-label`, { content }, admin)
 
+      async function staff(email: string) {
+        const container = getContainer()
+        const { result: [user] } = await createUsersWorkflow(container).run({ input: { users: [{ email }] } })
+        const auth = container.resolve(Modules.AUTH)
+        const { authIdentity } = await auth.register("emailpass", { body: { email, password } })
+        await auth.updateAuthIdentities({ id: authIdentity!.id, app_metadata: { user_id: user.id } })
+        return user
+      }
+      const login = async (email: string) => {
+        const { data } = await api.post("/auth/user/emailpass", { email, password })
+        return { headers: { authorization: `Bearer ${data.token}` }, validateStatus: () => true }
+      }
+
       beforeEach(async () => {
         const container = getContainer()
-        const { result: [user] } = await createUsersWorkflow(container).run({ input: { users: [{ email: "admin@test.dev" }] } })
-        const auth = container.resolve(Modules.AUTH)
-        const { authIdentity } = await auth.register("emailpass", { body: { email: "admin@test.dev", password } })
-        await auth.updateAuthIdentities({ id: authIdentity!.id, app_metadata: { user_id: user.id } })
+        await container.resolve(Modules.CACHE).invalidate("login-attempts:*")
+        const adminUser = await staff("admin@test.dev")
         await createSuperAdminRole({ container })
-        const { data } = await api.post("/auth/user/emailpass", { email: "admin@test.dev", password })
-        admin = { headers: { authorization: `Bearer ${data.token}` }, validateStatus: () => true }
+        await setupCatalogManager({ container, args: [adminUser.id] } as never)
+        await (container.resolve(Modules.RBAC) as unknown as { syncRegisteredPolicies(): Promise<void> }).syncRegisteredPolicies()
+        const managerUser = await staff("manager@test.dev")
+        const [role] = await container.resolve(Modules.RBAC).listRbacRoles({ name: "Catalog Manager" })
+        await container.resolve(ContainerRegistrationKeys.LINK).create({ [Modules.USER]: { user_id: managerUser.id }, [Modules.RBAC]: { rbac_role_id: role.id } })
+        await staff("nobody@test.dev")
+        admin = await login("admin@test.dev")
         const created = await api.post("/admin/products", { title: "Label test", metadata: { flavor_note: "kept" }, options: [{ title: "Size", values: ["One"] }] }, admin)
         productId = created.data.product.id
       })
@@ -73,6 +90,16 @@ medusaIntegrationTestRunner({
         expect(small.status).toBe(400)
         expect(small.data.message).toMatch(/600 px/)
         expect((await metadata()).nutrition_label_url).toBeUndefined()
+      })
+
+      it("lets a manager upload and remove it, and refuses staff with no role", async () => {
+        const manager = await login("manager@test.dev")
+        const nobody = await login("nobody@test.dev")
+        const content = await photo(800, 1000)
+        expect((await api.post(`/admin/products/${productId}/nutrition-label`, { content }, nobody)).status).toBe(403)
+        expect((await api.post(`/admin/products/${productId}/nutrition-label`, { content }, manager)).status).toBe(200)
+        expect((await api.delete(`/admin/products/${productId}/nutrition-label`, nobody)).status).toBe(403)
+        expect((await api.delete(`/admin/products/${productId}/nutrition-label`, manager)).status).toBe(200)
       })
 
       it("returns 404 for a product that does not exist", async () => {

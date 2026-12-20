@@ -1,6 +1,8 @@
 // Sends a nutrition facts photo to POST /admin/products/:id/nutrition-label as
 // base64 and returns the stored label's URL. The server checks and optimizes it.
 export async function uploadNutritionLabel(productId: string, file: File): Promise<string> {
+  // Checked here too, so a large phone photo gets this message, not the body limit's.
+  if (file.size > 10 * 1024 * 1024) throw new Error("The label must be a PNG, JPG or WebP image up to 10 MB.")
   const bytes = new Uint8Array(await file.arrayBuffer())
   let binary = ""
   // In chunks: one call with millions of arguments overflows the stack.

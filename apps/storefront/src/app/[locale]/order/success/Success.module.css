@@ -28,15 +28,6 @@
     rgba(24, 25, 22, 0.1);
 }
 
-.header > strong {
-  font-family:
-    var(--font-heading),
-    sans-serif;
-
-  font-size: 31px;
-  font-weight: var(--weight-display);
-}
-
 .progress {
   display: flex;
   align-items: center;

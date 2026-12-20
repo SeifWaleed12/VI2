@@ -117,3 +117,34 @@ Author: Claude. Reviewer: GPT. These are the changes Seif asked for after the cl
 - **Arabic copy:** not checked page by page on mobile.
 - **Doc to update:** `docs/CATALOG-CONTRACT.md` still says product metadata is not part of the contract. The storefront now reads `nutrition_label_url` from metadata. It is a shared doc, so it waits for Seif.
 - **Test-payment text:** the checkout's test-payment texts still mention Medusa. They are replaced when Paymob goes live.
+
+## Round 1 fixes (after `client-meeting-review-1.md`)
+
+| Finding | Fix |
+|---|---|
+| S1 stale metadata | The route sends only the two label keys; Medusa merges metadata, so other keys edited meanwhile are kept. The rare orphan from two uploads at once has a `shortcut:` comment. Unit test checks the keys sent. |
+| S2 missing space | `account.joinThe` ends with a space in both languages. |
+| S3 dialect at checkout and in the menu | «هل لديك حساب؟»; the account menu greeting is «مرحبًا بك في Vi2» and «مرحبًا!», matching `navbar.welcome`. |
+| S4 dialect in `service-messages.ts` | 10 lines rewritten in simple MSA (and «فلاتر» → «تصفية»). The 4 developer-note entries nothing uses are deleted. |
+| S5 test gaps | New unit test: the new file is deleted and the old one kept when the product save fails. Integration test: a manager can upload and remove; staff with no role get 403. |
+| N1 | The field's red border and clearing now cover `health_goals.0` too. |
+| N2 | Staff message: "Health goal tags are not set up yet. Ask an admin to set them up." |
+| N6 | The admin refuses files over 10 MB before sending, with the normal message. |
+| N8 | The dead `strong` rules are deleted from the three CSS files. |
+
+**Not changed:**
+- N3: no test compares the two health goal lists yet.
+- N4: a deleted product leaves its label file behind (storage only).
+- N5: the file id is public in the metadata.
+- N7: a label that fails to load shows a letter tile.
+
+All four are cosmetic or storage-only, and each is listed here for a later pass.
+
+**Checks:**
+- Backend typecheck and lint: clean.
+- Backend unit tests (`new-product`, `nutrition-label`): 26 pass.
+- Backend integration tests:
+  - `new-product`: 20 pass;
+  - `nutrition-label` and `merchandising`: 6 pass.
+- Storefront typecheck and lint (whole project): clean.
+- Storefront tests: 606 pass.

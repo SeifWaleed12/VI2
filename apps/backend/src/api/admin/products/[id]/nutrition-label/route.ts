@@ -32,9 +32,12 @@ async function deleteFile(container: MedusaContainer, fileId: unknown) {
   }
 }
 
-// "" removes a metadata key in Medusa; the storefront treats it as no label.
-const saveLabel = (req: MedusaRequest, current: Product, url: string, fileId: string) =>
-  updateProductsWorkflow(req.scope).run({ input: { selector: { id: current.id }, update: { metadata: { ...current.metadata, [LABEL_URL]: url, [LABEL_FILE_ID]: fileId } } } })
+// Only the label keys are sent: Medusa merges them into the stored metadata, so
+// other keys edited meanwhile are kept, and "" removes a key.
+// shortcut: two uploads at once each delete only the file they read first, so
+// one new file can be left unused (storage only); add a per-product lock if it shows up.
+const saveLabel = (req: MedusaRequest, productId: string, url: string, fileId: string) =>
+  updateProductsWorkflow(req.scope).run({ input: { selector: { id: productId }, update: { metadata: { [LABEL_URL]: url, [LABEL_FILE_ID]: fileId } } } })
 
 // POST /admin/products/:id/nutrition-label - upload the nutrition facts photo,
 // replacing any earlier one. Stored before the product points to it; the old
@@ -63,7 +66,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     return res.status(500).json({ message: "The label could not be stored. Try again." })
   }
   try {
-    await saveLabel(req, current, file.url, file.id)
+    await saveLabel(req, current.id, file.url, file.id)
   } catch (error) {
     await deleteFile(req.scope, file.id)
     throw error
@@ -77,7 +80,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 // page then shows no nutrition facts section.
 export async function DELETE(req: MedusaRequest, res: MedusaResponse) {
   const current = await product(req)
-  await saveLabel(req, current, "", "")
+  await saveLabel(req, current.id, "", "")
   await deleteFile(req.scope, current.metadata?.[LABEL_FILE_ID])
   res.json({ nutrition_label: null })
 }

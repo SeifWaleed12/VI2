@@ -40,7 +40,7 @@ const DEFAULT_VARIANT_TITLE = "Default variant"
 // Refusals the route shows on a form field.
 export const BRAND_REFUSAL = "Choose an active brand"
 export const CATEGORY_REFUSAL = "A chosen category no longer exists. Choose again."
-export const HEALTH_GOAL_REFUSAL = "Health goal tags are missing. Run the health goal tags setup first."
+export const HEALTH_GOAL_REFUSAL = "Health goal tags are not set up yet. Ask an admin to set them up."
 
 // Refuses SKUs the store already has, an unknown or inactive brand and a
 // category that no longer exists before anything is created, and finds the website's sales channel, the default

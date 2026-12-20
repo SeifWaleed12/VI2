@@ -488,15 +488,6 @@
   gap: 10px;
 }
 
-.sideMark strong {
-  font-family:
-    var(--font-heading),
-    sans-serif;
-
-  font-size: 42px;
-  font-weight: var(--weight-display);
-}
-
 .sideMark span {
   color:
     rgba(
@@ -768,10 +759,6 @@
       25px
       20px
       27px;
-  }
-
-  .sideMark strong {
-    font-size: 34px;
   }
 
   .trustSide h2 {
