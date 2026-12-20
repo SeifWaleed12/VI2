@@ -51,7 +51,7 @@ export default function BestSellerCard({
 }) {
   const { pending, added, failed, handleAdd } = useCartAdd(product);
   const { msg, isArabic, t } = useLanguage();
-  const status = pending ? (isArabic ? "جارٍ الإضافة…" : msg("bestSellers.adding")) : failed ? (isArabic ? "تعذرت الإضافة. حاول مجددًا." : msg("bestSellers.couldNotAddTryAgain")) : added ? (isArabic ? "تمت الإضافة" : msg("bestSellers.added")) : "";
+  const status = pending ? (isArabic ? "جارٍ الإضافة…" : msg("bestSellers.adding")) : failed ? (isArabic ? "لم نتمكن من إضافة المنتج. حاول مرة أخرى." : msg("bestSellers.couldNotAddTryAgain")) : added ? (isArabic ? "تمت الإضافة" : msg("bestSellers.added")) : "";
 
   return (
     <article
