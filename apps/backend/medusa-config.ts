@@ -11,6 +11,8 @@ module.exports = defineConfig({
   featureFlags: { rbac: true, translation: true },
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
+    // Login sessions live in Redis, so they survive a backend restart.
+    redisUrl: process.env.NODE_ENV === "test" ? undefined : process.env.REDIS_URL?.trim() || undefined,
     http: {
       storeCors: process.env.STORE_CORS!,
       adminCors: process.env.ADMIN_CORS!,
