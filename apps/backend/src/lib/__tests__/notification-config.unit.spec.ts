@@ -17,6 +17,7 @@ it("sends email through Resend when both settings are present", () => {
 it("passes an optional reply-to inbox to Resend", () => {
   const list = providers({ NODE_ENV: "production", RESEND_API_KEY: "key", RESEND_FROM: "Vi2 <noreply@example.com>", RESEND_REPLY_TO: " info@example.com " })
   expect(list[1].options).toMatchObject({ reply_to: "info@example.com" })
+  expect(providers({ NODE_ENV: "production", RESEND_API_KEY: "key", RESEND_FROM: "Vi2 <noreply@example.com>", RESEND_REPLY_TO: "  " })[1].options).not.toHaveProperty("reply_to")
 })
 
 it("logs email locally only outside production", () => {

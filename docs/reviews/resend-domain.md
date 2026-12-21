@@ -28,3 +28,11 @@ reset to an address Seif chooses.
 ## For the reviewer
 Check that an unset or blank `RESEND_REPLY_TO` sends exactly what it did before, and
 that no key or address from `.env` appears in code, tests or this file.
+
+## Round 1 fixes (review `docs/reviews/resend-domain-review-1.md`: approved, 3 nits)
+- N2 fixed: the config test also checks that a blank `RESEND_REPLY_TO` adds no `reply_to`.
+- N3 fixed: `.env.template` uses `yourdomain.com` placeholders again.
+- N1 (add `RESEND_REPLY_TO` to the WORKBOARD staging to-do) waits for Seif's OK, since
+  `docs/WORKBOARD.md` is shared.
+- Check 2 (field name): a direct test send on 2026-12-21 with `reply_to` was accepted
+  (200) and reported delivered by Resend, so the live API takes the field.
