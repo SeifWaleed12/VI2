@@ -30,6 +30,8 @@ function sendFiltersWithProductList() {
     return original(input instanceof Request ? new Request(url, input) : url.toString(), init)
   }
 }
+// At load, before the Products page's loader fetches the list for a filtered address.
+sendFiltersWithProductList()
 
 const Filter = ({ label, value, onChange, children }: { label: string, value: string, onChange: (value: string) => void, children: React.ReactNode }) => (
   <div className="flex min-w-[11rem] flex-1 flex-col gap-y-1">
@@ -45,13 +47,16 @@ const Filter = ({ label, value, onChange, children }: { label: string, value: st
 // its search, status, tag and other filters). Category uses the list's own
 // category_id; it is sent with all subcategories, the way the storefront does.
 const ProductFiltersWidget = () => {
-  sendFiltersWithProductList()
   const queryClient = useQueryClient()
   const [params, setParams] = useSearchParams()
   const [brands, setBrands] = useState<{ id: string, name: string }[]>([])
   const [categories, setCategories] = useState<CategoryNode[]>([])
 
   useEffect(() => {
+    // Medusa's list cache key has no brand/stock, so a filtered address opened
+    // directly could show a cached unfiltered list: reload it once.
+    const here = new URLSearchParams(window.location.search)
+    if (here.has("brand_id") || here.has("stock")) queryClient.invalidateQueries({ queryKey: ["products", "list"] })
     getJson("/admin/brands").then((body) => setBrands(body.brands ?? [])).catch(() => undefined)
     getAll<CategoryNode>("/admin/product-categories?limit=200&fields=id,name,parent_category_id,rank", "product_categories").then(setCategories).catch(() => undefined)
   }, [])

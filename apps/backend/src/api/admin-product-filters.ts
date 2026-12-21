@@ -14,7 +14,8 @@ const TAKE = { take: 10000, skip: 0 }
 // query fields. The Products page's filter bar (admin/widgets/product-filters-widget.tsx)
 // sends `brand_id` and `stock`; this turns them into the product IDs Medusa
 // already filters by, so search, paging, the other filters and the total count stay native.
-// "In stock" means some variant has stocked minus reserved above 0 in any location.
+// "In stock" means some variant can be bought: stocked minus reserved above 0 in
+// any location, or its stock is not tracked, or it allows backorders.
 export async function filterAdminProducts(req: MedusaRequest, _res: MedusaResponse, next: MedusaNextFunction) {
   if (req.method !== "GET" || requestPath(req) !== "/admin/products" || (req.query.brand_id === undefined && req.query.stock === undefined)) return next()
   const parsed = adminProductFilterSchema.safeParse({ brand_id: req.query.brand_id, stock: req.query.stock })
@@ -32,9 +33,11 @@ export async function filterAdminProducts(req: MedusaRequest, _res: MedusaRespon
   if (stock) {
     const { data: levels } = await query.graph({ entity: "inventory_level", fields: ["inventory_item_id", "stocked_quantity", "reserved_quantity"], pagination: TAKE })
     const stocked = new Set(levels.filter((level: { stocked_quantity: number, reserved_quantity: number }) => level.stocked_quantity - level.reserved_quantity > 0).map((level: { inventory_item_id: string }) => level.inventory_item_id))
-    const { data } = await query.graph({ entity: "product_variant", fields: ["product_id", "inventory_items.inventory_item_id"], pagination: TAKE })
-    const variants = data as unknown as { product_id: string | null, inventory_items?: { inventory_item_id: string }[] }[]
-    inStock = variants.flatMap((variant) => variant.product_id && variant.inventory_items?.some((item) => stocked.has(item.inventory_item_id)) ? [variant.product_id] : [])
+    const { data } = await query.graph({ entity: "product_variant", fields: ["product_id", "manage_inventory", "allow_backorder", "inventory_items.inventory_item_id"], pagination: TAKE })
+    const variants = data as unknown as { product_id: string | null, manage_inventory?: boolean, allow_backorder?: boolean, inventory_items?: { inventory_item_id: string }[] }[]
+    const buyable = (variant: (typeof variants)[number]) => variant.manage_inventory === false || variant.allow_backorder === true
+      || !!variant.inventory_items?.some((item) => stocked.has(item.inventory_item_id))
+    inStock = variants.flatMap((variant) => variant.product_id && buyable(variant) ? [variant.product_id] : [])
     if (stock === "out_of_stock") all = (await query.graph({ entity: "product", fields: ["id"], pagination: TAKE })).data.map((product: { id: string }) => product.id)
   }
 

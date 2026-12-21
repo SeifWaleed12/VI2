@@ -67,3 +67,8 @@ it("puts the flavor first and orders numbered sizes smallest first", () => {
   expect(picked[1].values).toEqual(["15 Servings", "30 Servings", "76 Servings"]);
   expect(picked[0].values).toEqual(["Mango", "Apple"]);
 });
+
+it("keeps the given order when sizes use different units", () => {
+  const sizes = { id: "Size", title: "Size", values: ["500 g", "1 kg"] };
+  expect(pickerOptions([sizes])[0].values).toEqual(["500 g", "1 kg"]);
+});

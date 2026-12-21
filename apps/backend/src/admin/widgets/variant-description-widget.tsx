@@ -16,7 +16,8 @@ const VariantDescriptionWidget = ({ data }: WidgetProps) => {
   const save = async () => {
     setBusy(true)
     try {
-      const next = { ...metadata, description: text.trim() }
+      // Latest metadata from the page, so keys edited in Medusa's own editor are kept.
+      const next = { ...(data.metadata ?? {}), description: text.trim() }
       const res = await fetch(`/admin/products/${data.product_id}/variants/${data.id}`, {
         method: "POST",
         credentials: "include",

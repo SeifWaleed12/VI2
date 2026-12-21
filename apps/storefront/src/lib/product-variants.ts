@@ -38,10 +38,12 @@ export function initialSelection(options: ProductOption[], variants: ProductVari
 // go smallest first, whatever order the shared option links them in.
 export function pickerOptions(options: ProductOption[]): ProductOption[] {
   const count = (value: string) => Number.parseFloat(value);
+  // Sorted only when all values share one unit, so "500 g" never lands after "1 kg".
+  const unit = (value: string) => value.trim().replace(/^[\d.]+/, "").trim().toLowerCase();
   return options
     .filter((option) => option.values.length > 1
       || (option.values.length === 1 && !(normalized(option.title) === "size" && !/serving/i.test(option.values[0]))))
-    .map((option) => option.values.every((value) => Number.isFinite(count(value)))
+    .map((option) => option.values.every((value) => Number.isFinite(count(value)) && unit(value) === unit(option.values[0]))
       ? { ...option, values: [...option.values].sort((a, b) => count(a) - count(b)) }
       : option)
     .sort((a, b) => Number(/^flavou?rs?$/i.test(b.title.trim())) - Number(/^flavou?rs?$/i.test(a.title.trim())));

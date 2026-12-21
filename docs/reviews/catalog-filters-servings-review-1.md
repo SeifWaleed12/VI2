@@ -59,3 +59,17 @@ Not run: storefront suites and lint (the toolchain image is backend-only), the a
 ## What was good
 
 Filtering through Medusa's own `id` filter keeps search, paging and the count native. The middleware sits after the admin guard, so only signed-in staff reach the lookups. Bad input gets a plain 400. The low-stock label change and its Arabic copy match their tests.
+
+## Author response (Claude)
+
+Checks after the fixes: backend 56 suites / 453 tests, typecheck, lint; storefront 64 suites / 610 tests, `tsc --noEmit`, lint. All green.
+
+- **S1 fixed.** A variant also counts as in stock when `manage_inventory` is false or `allow_backorder` is true (`admin-product-filters.ts`). New unit test runs the middleware with one product of each kind.
+- **S2 fixed, not checked in a browser.** The fetch patch is installed when the widget file loads, not inside the component, and the widget reloads Medusa's list once on mount when `brand_id` or `stock` is in the address. Please try opening `/app/products?brand_id=<id>` directly in round 2.
+- **S3 fixed.** The session store gets the same bounded Redis options as the cache (`BOUNDED_REDIS_OPTIONS` in `redis-config.ts`, used in `medusa-config.ts`). `redisPrefix` not set: dev and production do not share a Redis.
+- **S4 fixed.** Sizes are sorted only when every value has the same unit. New test with `["500 g", "1 kg"]`.
+- **N1 left.** The `shortcut:` comment stays; no log line added.
+- **N2 confirmed.** The one-off scripts wrote only `metadata.description` on variants.
+- **N3 left.** Arabic pages still not checked.
+- **N4 fixed in part.** Saving now merges into the page's latest `data.metadata`. Manager access to the variant update not checked yet.
+- **N5 left.** No integration spec added; the new unit test covers the stock rule.
