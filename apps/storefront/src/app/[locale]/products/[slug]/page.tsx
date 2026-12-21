@@ -40,7 +40,8 @@ export default async function ProductPage({
   }
 
   return <ProductDetailClient product={product} similar={similar}
-    reviewSummary={<Suspense fallback={null}><ProductReviewLink locale={locale} data={reviews} /></Suspense>}
-    reviewContent={<Suspense fallback={<ProductReviewLoading locale={locale} />}><ProductReviewSection productId={product.id} locale={locale} data={reviews} /></Suspense>}
+    // Keys only quiet React's dev warning for server elements passed as props.
+    reviewSummary={<Suspense key="review-summary" fallback={null}><ProductReviewLink locale={locale} data={reviews} /></Suspense>}
+    reviewContent={<Suspense key="review-content" fallback={<ProductReviewLoading locale={locale} />}><ProductReviewSection productId={product.id} locale={locale} data={reviews} /></Suspense>}
   />;
 }
