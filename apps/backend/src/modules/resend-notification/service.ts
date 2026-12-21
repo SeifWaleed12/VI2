@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import { AbstractNotificationProviderService, MedusaError } from "@medusajs/framework/utils"
 import type { ProviderSendNotificationDTO, ProviderSendNotificationResultsDTO } from "@medusajs/framework/types"
 
-type Options = { api_key: string, from: string }
+type Options = { api_key: string, from: string, reply_to?: string }
 
 const RESEND_URL = "https://api.resend.com/emails"
 const TIMEOUT_MS = 10_000
@@ -37,6 +37,7 @@ export default class ResendNotificationService extends AbstractNotificationProvi
       body: JSON.stringify({
         from: notification.from?.trim() || this.options_.from,
         to: [notification.to],
+        ...(this.options_.reply_to ? { reply_to: this.options_.reply_to } : {}),
         subject: content.subject,
         ...(content.html ? { html: content.html } : {}),
         ...(content.text ? { text: content.text } : {}),

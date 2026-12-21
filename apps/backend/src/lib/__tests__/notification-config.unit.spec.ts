@@ -14,6 +14,11 @@ it("sends email through Resend when both settings are present", () => {
   expect(list[1]).toEqual({ resolve: "./src/modules/resend-notification", id: "resend", options: { channels: ["email"], api_key: "key", from: "Vi2 <orders@example.com>" } })
 })
 
+it("passes an optional reply-to inbox to Resend", () => {
+  const list = providers({ NODE_ENV: "production", RESEND_API_KEY: "key", RESEND_FROM: "Vi2 <noreply@example.com>", RESEND_REPLY_TO: " info@example.com " })
+  expect(list[1].options).toMatchObject({ reply_to: "info@example.com" })
+})
+
 it("logs email locally only outside production", () => {
   expect(providers({ NODE_ENV: "development" }).map((p) => p.options.channels)).toEqual([["feed", "email"]])
   expect(providers({ NODE_ENV: "production" }).map((p) => p.options.channels)).toEqual([["feed"]])
