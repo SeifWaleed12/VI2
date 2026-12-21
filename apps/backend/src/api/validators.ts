@@ -1,4 +1,5 @@
 import { z } from "@medusajs/framework/zod"
+import { HEALTH_GOAL_TAGS } from "../lib/health-goals"
 import { passwordProblem } from "../lib/password-policy"
 
 const text = z.string().trim().min(1).max(255)
@@ -22,6 +23,11 @@ export const brandSchema = z.object({
 // decoded bytes (lib/brand-logo.ts), not on anything the browser claims.
 export const brandLogoSchema = z.object({
   content: z.string().min(1).max(1_500_000).regex(/^[A-Za-z0-9+/]+=*$/),
+}).strict()
+
+// A 10 MB photo is about 13.4 MB as base64.
+export const nutritionLabelSchema = z.object({
+  content: z.string().min(1).max(14_000_000).regex(/^[A-Za-z0-9+/]+=*$/),
 }).strict()
 
 // The new password's rule is checked by changePassword, which reports the reason.
@@ -68,6 +74,8 @@ export const newProductSchema = z.object({
   discountable: z.boolean(),
   brand_id: z.string({ error: "Choose a brand" }).min(1, "Choose a brand"),
   eda: productEdaSchema.optional(),
+  // Health goal tag values (lib/health-goals.ts); the storefront filters by them.
+  health_goals: z.array(z.string().refine((goal) => HEALTH_GOAL_TAGS.includes(goal), "Choose health goals from the list")).max(HEALTH_GOAL_TAGS.length).optional(),
   images: z.array(z.url().refine((url) => ["https:", "http:"].includes(new URL(url).protocol))).max(20).optional(),
   // Shared options only (Products > Options). new_values are added to the
   // shared option when the product is saved, so every product can use them.

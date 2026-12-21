@@ -71,6 +71,13 @@ describe("catalog contract (docs/CATALOG-CONTRACT.md)", () => {
     expect(product.brand).toBe("");
   });
 
+  it("maps the nutrition facts label from metadata, and ignores an empty or non-web one", () => {
+    const label = (value: unknown) => mapMedusaProduct({ id: "prod_1", variants: [], metadata: { nutrition_label_url: value } } as never).nutritionLabel;
+    expect(label("https://media.example/nutrition/label.webp")).toBe("https://media.example/nutrition/label.webp");
+    expect(label("")).toBeUndefined();
+    expect(label("javascript:alert(1)")).toBeUndefined();
+  });
+
   it("sends locale, filters and page to Medusa and returns the total", async () => {
     list().mockResolvedValue({ products: [{ id: "prod_1", variants: [] }], count: 240 } as never);
     const page = await listProducts({ locale: "ar", category_id: ["pcat_1", "pcat_2"], brand_id: ["brand_1"], q: "  whey ", limit: 24, offset: 120 });

@@ -1,7 +1,9 @@
 import { Alert, Button, Checkbox, clx, Divider, FocusModal, Heading, Hint, Input, Label, ProgressTabs, Select, Switch, Text, Textarea, toast, usePrompt } from "@medusajs/ui"
 import { useEffect, useState, type ReactNode } from "react"
 import { useNavigate } from "react-router-dom"
+import { HEALTH_GOALS } from "../../../lib/health-goals"
 import { getAll, getJson } from "../../lib/get-json"
+import { uploadNutritionLabel } from "../../lib/nutrition-label"
 import { combinationCount, MAX_VARIANTS, optionCombinations } from "../../lib/variant-combinations"
 import { CategoryCombobox, type Category } from "./category-combobox"
 import { ChipCombobox } from "./chip-combobox"
@@ -31,7 +33,7 @@ const byRank = (a: { rank: number | null, value: string }, b: { rank: number | n
 
 // Which tab holds the field a server error names.
 const tabOf = (path: string): Tab =>
-  path.startsWith("variants") ? "variants" : /^(category_ids|weight|brand_id|eda|discountable)/.test(path) ? "organize" : "details"
+  path.startsWith("variants") ? "variants" : /^(category_ids|health_goals|weight|brand_id|eda|discountable)/.test(path) ? "organize" : "details"
 
 const Field = ({ id, label, optional, error, children }: { id: string, label: string, optional?: boolean, error?: string, children: ReactNode }) => (
   <div className="flex flex-col gap-y-2">
@@ -73,12 +75,15 @@ const NewProductPage = () => {
   const [description, setDescription] = useState("")
   const [images, setImages] = useState<string[]>([])
   const [uploading, setUploading] = useState(false)
+  // Uploaded after the product is created, because the label is saved on the product.
+  const [label, setLabel] = useState<File | null>(null)
   const [chosen, setChosen] = useState<ChosenOption[]>([])
   const [hasVariants, setHasVariants] = useState(false)
   const [skipped, setSkipped] = useState<string[]>([])
   const [discountable, setDiscountable] = useState(true)
   const [categoryIds, setCategoryIds] = useState<string[]>([])
   const [brandId, setBrandId] = useState("")
+  const [healthGoals, setHealthGoals] = useState<string[]>([])
   const [weight, setWeight] = useState("")
   const [edaNumber, setEdaNumber] = useState("")
   const [edaApproved, setEdaApproved] = useState(false)
@@ -169,6 +174,7 @@ const NewProductPage = () => {
   const fieldId = (key: string) => {
     if (key === "brand_id") return "brand"
     if (key === "category_ids") return "categories"
+    if (key.startsWith("health_goals")) return "health-goals"
     if (key.startsWith("options.")) return `values-${options[Number(key.split(".")[1])]?.id}`
     return key === "options" || key === "variants" ? "options" : key
   }
@@ -213,6 +219,7 @@ const NewProductPage = () => {
           weight: weight === "" ? undefined : Number(weight),
           discountable,
           brand_id: brandId || undefined,
+          health_goals: healthGoals.length ? healthGoals : undefined,
           eda: edaNumber.trim() ? { registration_number: edaNumber, is_approved: edaApproved } : undefined,
           images,
           options: !hasVariants ? [] : options.map((option) => ({ id: option.id, value_ids: option.valueIds, new_values: option.newValues.length ? option.newValues : undefined })),
@@ -225,6 +232,11 @@ const NewProductPage = () => {
       const body = await res.json().catch(() => ({}))
       if (res.ok) {
         toast.success(status === "draft" ? "Product saved as draft" : "Product published")
+        if (label) {
+          await uploadNutritionLabel(body.product.id, label).catch((err: unknown) => toast.error("Nutrition facts label not saved", {
+            description: `${err instanceof Error ? err.message : "Something went wrong"} Add it on the product page.`,
+          }))
+        }
         return navigate(`/products/${body.product.id}`)
       }
       // Variant errors come back by position; show them on the row they belong to.
@@ -251,8 +263,8 @@ const NewProductPage = () => {
 
   // Closing with Esc, the X or Cancel asks first when something was entered, like Medusa's form.
   const close = async () => {
-    const entered = [title, subtitle, handle, description, weight, edaNumber].some((value) => value.trim()) || images.length > 0 ||
-      chosen.length > 0 || categoryIds.length > 0 || !!brandId || !discountable || hasVariants || edaApproved || Object.values(cells).some((cell) => Object.values(cell).some(Boolean))
+    const entered = [title, subtitle, handle, description, weight, edaNumber].some((value) => value.trim()) || images.length > 0 || !!label ||
+      chosen.length > 0 || categoryIds.length > 0 || healthGoals.length > 0 || !!brandId || !discountable || hasVariants || edaApproved || Object.values(cells).some((cell) => Object.values(cell).some(Boolean))
     if (entered && !await prompt({
       title: "Are you sure you want to leave this form?",
       description: "You have unsaved changes that will be lost if you exit this form.",
@@ -339,6 +351,32 @@ const NewProductPage = () => {
                           </li>
                         ))}
                       </ul>
+                    </div>
+                    <div className="flex flex-col gap-y-2">
+                      <div className="flex flex-col">
+                        <Label size="small" weight="plus">Nutrition facts label<span className="text-ui-fg-muted font-normal"> (Optional)</span></Label>
+                        <Hint>A clear photo of the nutrition facts on the pack. Shoppers see it under the description, not in the product images.</Hint>
+                      </div>
+                      {label ? (
+                        <div className="bg-ui-bg-component shadow-elevation-card-rest flex items-center justify-between rounded-lg px-3 py-2">
+                          <Text size="small" leading="compact">{label.name}</Text>
+                          <Button size="small" variant="transparent" type="button" onClick={() => setLabel(null)}>Delete</Button>
+                        </div>
+                      ) : (
+                        <label className={clx(
+                          "bg-ui-bg-component border-ui-border-strong transition-fg flex w-full cursor-pointer flex-col items-center gap-y-2 rounded-lg border border-dashed p-4",
+                          "hover:border-ui-border-interactive focus-within:border-ui-border-interactive focus-within:shadow-borders-focus"
+                        )}>
+                          <Text className="text-ui-fg-subtle">Upload label</Text>
+                          <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0] ?? null
+                              e.target.value = ""
+                              if (file && file.size > 10 * 1024 * 1024) return toast.error("The label must be a PNG, JPG or WebP image up to 10 MB.")
+                              setLabel(file)
+                            }} />
+                        </label>
+                      )}
                     </div>
                   </div>
                   <Divider />
@@ -441,6 +479,11 @@ const NewProductPage = () => {
                         value={categoryIds} onChange={(ids) => { setCategoryIds(ids); edited("category_ids") }} invalid={!!errors.category_ids} />
                     </Field>
                   </div>
+                  <Field id="health-goals" label="Health goals" optional error={errors.health_goals ?? errors["health_goals.0"]}>
+                    <ChipCombobox id="health-goals" placeholder="Choose health goals" invalid={!!(errors.health_goals ?? errors["health_goals.0"])}
+                      choices={HEALTH_GOALS} value={healthGoals} onChange={(goals) => { setHealthGoals(goals); edited("health_goals", "health_goals.0") }} />
+                    <Hint>Shoppers find the product under these goals on the website.</Hint>
+                  </Field>
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Field id="weight" label="Weight (grams)" optional error={errors.weight}>
                       <Input id="weight" type="number" min="0" value={weight} aria-invalid={!!errors.weight} onChange={(e) => { setWeight(e.target.value); edited("weight") }} />

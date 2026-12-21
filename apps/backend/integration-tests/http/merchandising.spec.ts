@@ -3,7 +3,8 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { createInventoryItemsWorkflow, createProductsWorkflow } from "@medusajs/medusa/core-flows"
 import { setupEgyptStore } from "../../src/scripts/setup-egypt-store"
-import setupHealthGoalTags, { HEALTH_GOAL_TAGS } from "../../src/scripts/setup-health-goal-tags"
+import { HEALTH_GOAL_TAGS } from "../../src/lib/health-goals"
+import setupHealthGoalTags from "../../src/scripts/setup-health-goal-tags"
 import { invalidateStoreCache } from "../../src/lib/store-cache"
 
 jest.setTimeout(240 * 1000)

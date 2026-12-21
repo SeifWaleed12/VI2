@@ -26,6 +26,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 
 import styles from "../AccountAuth.module.css";
+import Vi2Mark from "@/components/Vi2Mark";
 
 function normalizeEgyptPhone(
   value: string,
@@ -417,7 +418,7 @@ export default function CreateAccountClient() {
 
         <aside className={styles.trustSide}>
           <div className={styles.sideMark}>
-            <strong>VI2</strong>
+            <Vi2Mark height={56} tone="white" />
 
             <span>{msg("account.liveWell")}<br />{msg("account.liveFully")}</span>
           </div>

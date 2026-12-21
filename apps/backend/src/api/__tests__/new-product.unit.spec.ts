@@ -44,6 +44,11 @@ describe("new product schema", () => {
     expect(newProductSchema.parse({ ...valid, variants: [{ ...valid.variants[0], title: " Chocolate tub " }] }).variants[0].title).toBe("Chocolate tub")
   })
 
+  it("accepts health goals from the list and refuses others", () => {
+    expect(issues({ ...valid, health_goals: ["gut-health", "stress-sleep"] })).toEqual([])
+    expect(issues({ ...valid, health_goals: ["weight-loss"] })).toEqual([{ path: "health_goals.0", message: "Choose health goals from the list" }])
+  })
+
   it("accepts a product without variants: no options and one variant", () => {
     expect(issues({ ...valid, options: [], variants: [{ ...valid.variants[0], options: {} }] })).toEqual([])
   })
@@ -70,5 +75,10 @@ describe("new product schema", () => {
 describe("new product route access", () => {
   it("is product create for a manager", () => {
     expect(managerAction("POST", "/admin/vi2-products", valid)).toEqual({ resource: "product", operation: "create" })
+  })
+
+  it("lets a manager upload and remove a nutrition facts label", () => {
+    expect(managerAction("POST", "/admin/products/prod_1/nutrition-label")).toEqual({ resource: "product", operation: "update" })
+    expect(managerAction("DELETE", "/admin/products/prod_1/nutrition-label")).toEqual({ resource: "product", operation: "delete" })
   })
 })

@@ -27,6 +27,7 @@ import { useAuth } from "@/context/AuthContext";
 import { safeRedirect } from "@/lib/safe-redirect";
 
 import styles from "../AccountAuth.module.css";
+import Vi2Mark from "@/components/Vi2Mark";
 
 export default function SignInClient() {
   const { msg, t } = useLanguage();
@@ -224,7 +225,7 @@ export default function SignInClient() {
 
         <aside className={styles.trustSide}>
           <div className={styles.sideMark}>
-            <strong>VI2</strong>
+            <Vi2Mark height={56} tone="white" />
 
             <span>{msg("account.liveWell")}<br />{msg("account.liveFully")}</span>
           </div>

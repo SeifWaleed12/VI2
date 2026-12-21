@@ -3,6 +3,7 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { createProductsWorkflow, createUsersWorkflow } from "@medusajs/medusa/core-flows"
 import setupCatalogManager from "../../src/scripts/setup-catalog-manager"
+import setupHealthGoalTags from "../../src/scripts/setup-health-goal-tags"
 import { setupEgyptStore } from "../../src/scripts/setup-egypt-store"
 import { BRAND_MODULE } from "../../src/modules/brand"
 import type BrandModuleService from "../../src/modules/brand/service"
@@ -151,6 +152,21 @@ medusaIntegrationTestRunner({
         expect(levels).toEqual([])
         // The product uses the shared options; it gets no option of its own.
         expect(saved.options.map((option: { id: string }) => option.id).sort()).toEqual([flavor.id, size.id].sort())
+      })
+
+      it("tags the product with the chosen health goals", async () => {
+        await setupHealthGoalTags({ container: getContainer() } as never)
+        const response = await create(admin, body({ health_goals: ["gut-health", "immune-support"] }))
+        expect(response.status).toBe(201)
+        const { data: [saved] } = await query().graph({ entity: "product", fields: ["tags.value"], filters: { id: response.data.product.id } })
+        expect((saved.tags ?? []).map((tag) => tag!.value).sort()).toEqual(["gut-health", "immune-support"])
+      })
+
+      it("refuses health goals before their tags are set up, on the health goals field", async () => {
+        const response = await create(admin, body({ health_goals: ["gut-health"] }))
+        expect(response.status).toBe(400)
+        expect(response.data.errors).toEqual({ health_goals: expect.stringContaining("Health goal tags are not set up") })
+        await expectNothingCreated()
       })
 
       it("lets a manager create it too, adding a new flavor", async () => {

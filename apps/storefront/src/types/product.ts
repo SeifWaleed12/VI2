@@ -61,6 +61,8 @@ export type Product = {
   image: string;
   // Every photo, the main one first; set only when there is more than one.
   images?: string[];
+  // Photo of the pack's nutrition facts, set in Admin; not one of the images.
+  nutritionLabel?: string;
 
   flavor?: string;
   size?: string;

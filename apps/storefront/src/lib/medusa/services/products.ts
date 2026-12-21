@@ -145,6 +145,7 @@ export function mapMedusaProduct(p: CatalogProduct): Product {
     reviewCount: 0,
     image,
     ...(images.length > 1 ? { images } : {}),
+    ...(typeof meta.nutrition_label_url === "string" && /^https?:\/\//.test(meta.nutrition_label_url) ? { nutritionLabel: meta.nutrition_label_url } : {}),
     ...(meta.flavor ? { flavor: String(meta.flavor) } : {}),
     ...(meta.size ? { size: String(meta.size) } : {}),
     ...(meta.servings ? { servings: Number(meta.servings) } : {}),

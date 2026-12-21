@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { getOrder } from "@/lib/medusa/services/orders";
 import type { Order } from "@/types/order";
 import styles from "./Success.module.css";
+import Vi2Mark from "@/components/Vi2Mark";
 
 export default function SuccessClient() {
   const { msg } = useLanguage();
@@ -36,7 +37,7 @@ export default function SuccessClient() {
   const order = result.order;
   const money = (amount: number) => new Intl.NumberFormat("en-EG", { style: "currency", currency: order.currencyCode }).format(amount);
   return <main className={styles.page}>
-    <header className={styles.header}><strong>VI2</strong><span>{msg("order.orderConfirmation")}</span></header>
+    <header className={styles.header}><Vi2Mark height={32} /><span>{msg("order.orderConfirmation")}</span></header>
     <div className={styles.layout}>
       <section className={styles.main}>
         <h1>{msg("order.orderReceived")}</h1>

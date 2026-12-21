@@ -23,6 +23,7 @@ import { listCatalog } from "@/lib/medusa/services/catalog";
 
 import styles from "./GlobalSearch.module.css";
 import CatalogImage from "@/components/CatalogImage";
+import Vi2Mark from "@/components/Vi2Mark";
 
 type Props = {
   open: boolean;
@@ -246,7 +247,7 @@ export default function GlobalSearch({
       >
         <header className={styles.header}>
           <div>
-            <span>VI2</span>
+            <Vi2Mark height={34} />
             <strong>
               {copy.search}
             </strong>

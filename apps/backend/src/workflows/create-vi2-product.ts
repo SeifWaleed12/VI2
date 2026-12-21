@@ -18,6 +18,8 @@ export type Vi2ProductInput = {
   weight?: number
   discountable: boolean
   brand_id: string
+  // Health goal tag values, like "gut-health".
+  health_goals?: string[]
   eda?: { registration_number: string, is_approved: boolean }
   images?: string[]
   // Shared options (Products > Options): the chosen value ids, plus values to add
@@ -28,7 +30,7 @@ export type Vi2ProductInput = {
   variants: { options: Record<string, string>, title?: string, sku: string, barcode?: string, price: number }[]
 }
 
-type StoreDefaults = { sales_channel_id: string, shipping_profile_id: string }
+type StoreDefaults = { sales_channel_id: string, shipping_profile_id: string, tag_ids: string[] }
 type ChosenOption = { id: string, title: string, values: { id: string, value: string }[] }
 
 const sameValue = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
@@ -38,10 +40,11 @@ const DEFAULT_VARIANT_TITLE = "Default variant"
 // Refusals the route shows on a form field.
 export const BRAND_REFUSAL = "Choose an active brand"
 export const CATEGORY_REFUSAL = "A chosen category no longer exists. Choose again."
+export const HEALTH_GOAL_REFUSAL = "Health goal tags are not set up yet. Ask an admin to set them up."
 
 // Refuses SKUs the store already has, an unknown or inactive brand and a
-// category that no longer exists before anything is created, and finds the website's sales channel and the default
-// shipping profile (the 70 EGP delivery option uses it).
+// category that no longer exists before anything is created, and finds the website's sales channel, the default
+// shipping profile (the 70 EGP delivery option uses it) and the chosen health goal tags.
 const prepareVi2ProductStep = createStep(
   "prepare-vi2-product",
   async (input: Vi2ProductInput, { container }) => {
@@ -54,12 +57,15 @@ const prepareVi2ProductStep = createStep(
     if (brand?.status !== "active") throw new MedusaError(MedusaError.Types.INVALID_DATA, BRAND_REFUSAL)
     const { data: categories } = await query.graph({ entity: "product_category", fields: ["id"], filters: { id: input.category_ids } })
     if (categories.length < new Set(input.category_ids).size) throw new MedusaError(MedusaError.Types.INVALID_DATA, CATEGORY_REFUSAL)
+    const goals = [...new Set(input.health_goals ?? [])]
+    const { data: tags } = goals.length ? await query.graph({ entity: "product_tag", fields: ["id"], filters: { value: goals } }) : { data: [] }
+    if (tags.length < goals.length) throw new MedusaError(MedusaError.Types.NOT_ALLOWED, HEALTH_GOAL_REFUSAL)
     const { data: [store] } = await query.graph({ entity: "store", fields: ["default_sales_channel_id"] })
     const { data: [profile] } = await query.graph({ entity: "shipping_profile", fields: ["id"], filters: { type: "default" } })
     if (!store?.default_sales_channel_id || !profile) {
       throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "The store has no default sales channel or shipping profile. Run the Egypt store setup first.")
     }
-    return new StepResponse<StoreDefaults>({ sales_channel_id: store.default_sales_channel_id, shipping_profile_id: profile.id })
+    return new StepResponse<StoreDefaults>({ sales_channel_id: store.default_sales_channel_id, shipping_profile_id: profile.id, tag_ids: tags.map((tag) => tag.id) })
   }
 )
 
@@ -119,6 +125,7 @@ function productData({ input, defaults, options }: { input: Vi2ProductInput, def
       weight: input.weight,
       discountable: input.discountable,
       categories: input.category_ids.map((id) => ({ id })),
+      tag_ids: defaults.tag_ids,
       images: input.images?.map((url) => ({ url })),
       thumbnail: input.images?.[0],
       sales_channels: [{ id: defaults.sales_channel_id }],

@@ -66,6 +66,9 @@ const COPY = {
     edaApproved: "EDA approved",
     description: "Description",
     noDescription: "No description yet.",
+    nutrition: "Nutrition facts",
+    nutritionAlt: "Nutrition facts label",
+    enlarge: "Tap to enlarge",
     similar: "Similar products",
     viewAll: "View all",
   },
@@ -78,35 +81,38 @@ const COPY = {
     priceUnavailable: "السعر غير متاح",
     unavailable: "غير متاح",
     inStock: "متوفر",
-    lowStock: (left: number) => `متبقي ${left} بس في مخزن القاهرة`,
+    lowStock: (left: number) => `متبقي ${left} فقط في مخزن القاهرة`,
     outOfStock: "غير متوفر",
     unconfirmed: "التوفر غير مؤكد",
     quantity: "الكمية",
     decrease: "تقليل الكمية",
     increase: "زيادة الكمية",
-    addToCart: "أضف للسلة",
-    adding: "جاري الإضافة…",
-    added: "اتضاف للسلة",
-    addFailed: "مقدرناش نضيف المنتج للسلة. حاول تاني.",
-    soldOutNow: "للأسف الكمية خلصت دلوقتي.",
-    allInCart: (count: number) => count === 1 ? "آخر قطعة موجودة في سلتك بالفعل." : `كل الـ${count} المتاحين موجودين في سلتك بالفعل.`,
-    onlyMore: (count: number) => `متاح ${count} كمان بس.`,
+    addToCart: "أضف إلى السلة",
+    adding: "جارٍ الإضافة…",
+    added: "تمت الإضافة إلى السلة",
+    addFailed: "لم نتمكن من إضافة المنتج. حاول مرة أخرى.",
+    soldOutNow: "للأسف نفدت الكمية.",
+    allInCart: (count: number) => count === 1 ? "آخر قطعة موجودة في سلتك بالفعل." : `كل القطع المتاحة (${count}) موجودة في سلتك بالفعل.`,
+    onlyMore: (count: number) => `يمكنك إضافة ${count} فقط.`,
     viewCart: "عرض السلة",
-    buyNow: "اشتري دلوقتي",
+    buyNow: "اشترِ الآن",
     share: "مشاركة المنتج",
     photo: "عرض الصورة",
     linkCopied: "تم نسخ الرابط",
     delivery: "توصيل لكل مصر",
-    deliveryFee: "رسوم التوصيل بتظهر في صفحة الدفع قبل تأكيد الطلب.",
+    deliveryFee: "تظهر رسوم التوصيل في صفحة الدفع قبل تأكيد الطلب.",
     details: "تفاصيل المنتج",
-    brand: "البراند",
+    brand: "الماركة",
     categories: "الأقسام",
-    invalidSelection: "هذه التركيبة غير متاحة. اختر خيارات أخرى.",
+    invalidSelection: "هذا الاختيار غير متاح. جرّب نكهة أو حجمًا آخر.",
     optionUnavailable: "غير متاح",
     eda: "تسجيل هيئة الدواء المصرية",
     edaApproved: "معتمد من هيئة الدواء",
     description: "الوصف",
-    noDescription: "مفيش وصف لسه.",
+    noDescription: "لا يوجد وصف بعد.",
+    nutrition: "القيم الغذائية",
+    nutritionAlt: "ملصق القيم الغذائية",
+    enlarge: "اضغط للتكبير",
     similar: "منتجات مشابهة",
     viewAll: "عرض الكل",
   },
@@ -420,6 +426,17 @@ export default function ProductDetailClient({
                   <p className={styles.prose}>{product.description}</p>
                 )}
               </section>
+
+              {product.nutritionLabel && (
+                <section className={styles.block} aria-labelledby="product-nutrition">
+                  <h2 id="product-nutrition" className={styles.blockTitle}>{copy.nutrition}</h2>
+                  {/* The full-size photo in a new tab, where it can be zoomed to read the small print. */}
+                  <a href={product.nutritionLabel} target="_blank" rel="noopener" className={styles.nutritionLabel}>
+                    <CatalogImage src={product.nutritionLabel} alt={copy.nutritionAlt} loading="lazy" decoding="async" />
+                    <span className={styles.muted}>{copy.enlarge}</span>
+                  </a>
+                </section>
+              )}
             </div>
 
           </section>

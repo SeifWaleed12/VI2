@@ -41,7 +41,7 @@ const arabicCategoryLabels: Record<CategoryKey, string> = {
   All: "الكل",
   "Vitamins & Minerals": "الفيتامينات والمعادن",
   "Sports Nutrition": "التغذية الرياضية",
-  Wellness: "العافية",
+  Wellness: "الصحة العامة",
   Protein: "البروتين",
   Creatine: "الكرياتين",
   "Omega & Fish Oils": "أوميجا وزيوت السمك",
