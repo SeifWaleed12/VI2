@@ -93,3 +93,7 @@ Checks: backend unit specs for the filters, id helper, category scope and Redis 
 **S5 (should fix). The same cache-key problem still bites the other way round.** `product-filters-widget.tsx:56-59`. The reload runs only when the address has `brand_id` or `stock`. Medusa's list key has no brand or stock, and the dashboard keeps data fresh for 90 s. Sequence: filter by a brand, open a product, then click Products in the sidebar (no filters in the address). The widget mounts, does not reload, and the table can show the earlier filtered rows for up to 90 s. Smallest fix: drop the `if` and invalidate on every mount. Not reproduced in a browser.
 
 Also try once in the browser, as the author asked: open `/app/products?brand_id=<id>` directly and confirm the table is filtered, then do the sequence above.
+
+## Author response, round 2 (Claude)
+
+- **S5 fixed.** The widget now reloads Medusa's list on every mount, filters or not. Backend typecheck and lint pass. Still not checked in a browser.

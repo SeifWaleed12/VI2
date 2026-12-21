@@ -53,10 +53,9 @@ const ProductFiltersWidget = () => {
   const [categories, setCategories] = useState<CategoryNode[]>([])
 
   useEffect(() => {
-    // Medusa's list cache key has no brand/stock, so a filtered address opened
-    // directly could show a cached unfiltered list: reload it once.
-    const here = new URLSearchParams(window.location.search)
-    if (here.has("brand_id") || here.has("stock")) queryClient.invalidateQueries({ queryKey: ["products", "list"] })
+    // Medusa's list cache key has no brand/stock, so a cached list may belong to
+    // other filters (opened directly, or back from a filtered list): reload it once.
+    queryClient.invalidateQueries({ queryKey: ["products", "list"] })
     getJson("/admin/brands").then((body) => setBrands(body.brands ?? [])).catch(() => undefined)
     getAll<CategoryNode>("/admin/product-categories?limit=200&fields=id,name,parent_category_id,rank", "product_categories").then(setCategories).catch(() => undefined)
   }, [])
