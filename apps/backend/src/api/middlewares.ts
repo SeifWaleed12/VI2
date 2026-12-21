@@ -9,6 +9,7 @@ import { limitRegistrationAttempts } from "./registration-rate-limit"
 import { managerLayoutView } from "./manager-layouts"
 import { assignOrderOwner, cartOwnerOnly, noEmailOnNewGuestCart } from "./cart-access"
 import { filterProductsByBrand } from "./catalog-filters"
+import { filterAdminProducts } from "./admin-product-filters"
 import { storeProductRoutesMiddlewares } from "@medusajs/medusa/api/store/products/middlewares"
 import { boundCatalogHydration } from "./catalog-products"
 import { cacheStoreGet, invalidateStoreCacheAfterWrite } from "../lib/store-cache"
@@ -105,6 +106,8 @@ export default defineMiddlewares({
         invalidateStoreCacheAfterWrite,
       ],
     },
+    // After the admin guard above, so only signed-in staff reach the lookups.
+    { matcher: "/admin/products", method: "GET", middlewares: [filterAdminProducts] },
     {
       // Medusa stores export files at a public address (R2, or the local
       // static folder), and order exports hold customer names, emails and
