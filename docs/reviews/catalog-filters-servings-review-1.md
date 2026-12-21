@@ -73,3 +73,23 @@ Checks after the fixes: backend 56 suites / 453 tests, typecheck, lint; storefro
 - **N3 left.** Arabic pages still not checked.
 - **N4 fixed in part.** Saving now merges into the page's latest `data.metadata`. Manager access to the variant update not checked yet.
 - **N5 left.** No integration spec added; the new unit test covers the stock rule.
+
+## Round 2 (reviewer)
+
+Reviewed `94e86a0..4af3bba` (one commit). **Verdict: approve.** No blockers. One should-fix about the S2 fix, which is a one-line change.
+
+Checks: backend unit specs for the filters, id helper, category scope and Redis config: 7 suites, 27 tests pass; `tsc --noEmit` clean (isolated Docker, no network). Not run: storefront tests and lint (I trust the author's green run, only read the diff), the admin UI, Redis.
+
+| Finding | Status |
+|---|---|
+| S1 stock rule | Fixed. A variant with `manage_inventory === false` or `allow_backorder === true` now counts as in stock; the new test covers tracked, untracked and backorder products. `manage_inventory` and `allow_backorder` are native variant columns. I did not re-run my real-database probe on the new code. |
+| S2 filtered address | Partly fixed, see S5 below. |
+| S3 Redis down | Fixed. The same bounded options as the cache are now used for sessions (`medusa-config.ts:17`). I checked ioredis 5.11.1: `socketTimeout` only runs while a command awaits a reply (`Redis.js:430`), so an idle session connection is not cut every 2 seconds. |
+| S4 mixed units | Fixed and tested. |
+| N1, N3, N5 | Left by the author. Accepted; N3 (Arabic) remains unchecked by anyone. |
+| N2 | Confirmed by the author. |
+| N4 | Fixed: the save now spreads `data.metadata`. The unused `metadata` state still drives the "saved" comparison; harmless. Manager access still unchecked. |
+
+**S5 (should fix). The same cache-key problem still bites the other way round.** `product-filters-widget.tsx:56-59`. The reload runs only when the address has `brand_id` or `stock`. Medusa's list key has no brand or stock, and the dashboard keeps data fresh for 90 s. Sequence: filter by a brand, open a product, then click Products in the sidebar (no filters in the address). The widget mounts, does not reload, and the table can show the earlier filtered rows for up to 90 s. Smallest fix: drop the `if` and invalidate on every mount. Not reproduced in a browser.
+
+Also try once in the browser, as the author asked: open `/app/products?brand_id=<id>` directly and confirm the table is filtered, then do the sequence above.
