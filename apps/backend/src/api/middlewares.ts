@@ -26,8 +26,9 @@ const emailPassRoutes = [{
 
 // Product data the storefront may request beyond Medusa's defaults: the brand,
 // the EDA number with its approval (shown to customers by owner decision,
-// 2026-10-09), category fields Medusa only allows as a whole relation, and native variant order.
-const STORE_PRODUCT_EXTRA_FIELDS = ["brand.id", "brand.name", "brand.status", "eda_registration.registration_number", "eda_registration.is_approved", "categories.id", "categories.name", "categories.handle", "variants.variant_rank"]
+// 2026-10-09), category fields Medusa only allows as a whole relation, native variant order, and each
+// variant's photos and metadata (its size line, metadata.description; nothing private is kept there).
+const STORE_PRODUCT_EXTRA_FIELDS = ["brand.id", "brand.name", "brand.status", "eda_registration.registration_number", "eda_registration.is_approved", "categories.id", "categories.name", "categories.handle", "variants.variant_rank", "variants.metadata", "variants.images.url"]
 
 const nativeProductListMiddlewares = storeProductRoutesMiddlewares.find(route => route.matcher === "/store/products")?.middlewares
 if (!nativeProductListMiddlewares) throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE, "Native product list middleware is unavailable")

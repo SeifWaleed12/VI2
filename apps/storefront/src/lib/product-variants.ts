@@ -29,3 +29,20 @@ export function initialSelection(options: ProductOption[], variants: ProductVari
     return [option.title, option.values.find((value) => actual !== undefined && normalized(value) === normalized(actual)) ?? option.values[0] ?? ""];
   }));
 }
+
+// Options shown in the picker: any with a real choice, and a single choice too
+// (pre-selected) so shoppers see the flavor and servings without scrolling.
+// A lone size not given in servings (e.g. "100 Capsules") is left out, by owner
+// decision (2026-12-21); it still appears in the product details.
+// Flavor comes first, and values that start with a number (servings, tablets)
+// go smallest first, whatever order the shared option links them in.
+export function pickerOptions(options: ProductOption[]): ProductOption[] {
+  const count = (value: string) => Number.parseFloat(value);
+  return options
+    .filter((option) => option.values.length > 1
+      || (option.values.length === 1 && !(normalized(option.title) === "size" && !/serving/i.test(option.values[0]))))
+    .map((option) => option.values.every((value) => Number.isFinite(count(value)))
+      ? { ...option, values: [...option.values].sort((a, b) => count(a) - count(b)) }
+      : option)
+    .sort((a, b) => Number(/^flavou?rs?$/i.test(b.title.trim())) - Number(/^flavou?rs?$/i.test(a.title.trim())));
+}
