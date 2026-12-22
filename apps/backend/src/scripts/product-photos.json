@@ -250,9 +250,8 @@
     "variants": [
       {
         "sku": "ON-OPTIMEN-160",
-        "title": "160 Tablets",
-        "photo": "002_packshot_on-optimen-150ct-6074227.png",
-        "note": "photo says 150 tablets, product says 160"
+        "title": "150 Tablets",
+        "photo": "002_packshot_on-optimen-150ct-6074227.png"
       },
       {
         "sku": "ON-OPTIMEN-90",
@@ -1137,22 +1136,21 @@
     "variants": [
       {
         "sku": "FG-RO-079",
-        "title": "Fruit Punch / 25 Servings",
+        "title": "Fruit Punch / 26 Servings",
         "photo": "001_packshot_REDREX_-_EXPORT_-_STOMP_-_FRUIT_PUNCH_-_234gm_Front.png"
       },
       {
         "sku": "FG-RO-080",
-        "title": "Mango / 25 Servings",
+        "title": "Mango / 26 Servings",
         "photo": "003_packshot_REDREX_-_EXPORT_-_STOMP_-_MANGO_-_234gm_Front.png"
       },
       {
         "sku": "FG-RO-063",
-        "title": "Watermelon / 25 Servings",
+        "title": "Watermelon / 26 Servings",
         "photo": "002_packshot_REDREX_-_EXPORT_-_STOMP_-_WATERMELON_-_234gm_Front.png"
       }
     ],
     "notes": [
-      "Label says 26 servings, product says 25.",
       "One label per product: this one is Fruit Punch. Other flavors can differ slightly."
     ]
   },
