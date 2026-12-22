@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import Link from "@/components/LocaleLink";
 import VariantSelector from "@/components/VariantSelector";
-import { initialSelection, isPurchasableVariant, matchesSelection } from "@/lib/product-variants";
+import { initialSelection, isPurchasableVariant, matchesSelection, pickerOptions } from "@/lib/product-variants";
 import { useCart } from "@/context/CartContext";
 import { isLowStock } from "@/lib/catalogMeta";
 import { listProducts } from "@/lib/medusa/services/products";
@@ -37,7 +37,7 @@ const COPY = {
     priceUnavailable: "Price unavailable",
     unavailable: "Not available",
     inStock: "In stock",
-    lowStock: (left: number) => `Only ${left} left in Cairo Warehouse`,
+    lowStock: (left: number) => `Only ${left} in stock`,
     outOfStock: "Out of stock",
     unconfirmed: "Availability unconfirmed",
     quantity: "Quantity",
@@ -81,7 +81,7 @@ const COPY = {
     priceUnavailable: "السعر غير متاح",
     unavailable: "غير متاح",
     inStock: "متوفر",
-    lowStock: (left: number) => `متبقي ${left} فقط في مخزن القاهرة`,
+    lowStock: (left: number) => `متبقي ${left} فقط في المخزون`,
     outOfStock: "غير متوفر",
     unconfirmed: "التوفر غير مؤكد",
     quantity: "الكمية",
@@ -159,8 +159,8 @@ export default function ProductDetailClient({
     () => (product.options ?? []).filter((option) => !isPlaceholderOption(option)),
     [product.options],
   );
-  const choices = options.filter((option) => option.values.length > 1);
-  const fixedOptions = options.filter((option) => option.values.length === 1);
+  const choices = pickerOptions(options);
+  const fixedOptions = options.filter((option) => option.values.length === 1 && !choices.some((choice) => choice.title === option.title));
   const variants: ProductVariant[] = useMemo(() => product.variants ?? [], [product.variants]);
 
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() =>
@@ -420,10 +420,13 @@ export default function ProductDetailClient({
 
               <section className={styles.block} aria-labelledby="product-description">
                 <h2 id="product-description" className={styles.blockTitle}>{copy.description}</h2>
-                {!product.description ? (
+                {!product.description && !selectedVariant?.description ? (
                   <p className={styles.muted}>{copy.noDescription}</p>
                 ) : (
-                  <p className={styles.prose}>{product.description}</p>
+                  <>
+                    {product.description && <p className={styles.prose}>{product.description}</p>}
+                    {selectedVariant?.description && <p className={styles.prose}>{selectedVariant.description}</p>}
+                  </>
                 )}
               </section>
 

@@ -78,6 +78,15 @@ describe("catalog contract (docs/CATALOG-CONTRACT.md)", () => {
     expect(label("javascript:alert(1)")).toBeUndefined();
   });
 
+  it("maps a variant's own size line and photo", () => {
+    const variant = (extra: object) => mapMedusaProduct({ id: "prod_1", variants: [{ id: "variant_1", ...extra }] } as never).variants?.[0];
+    expect(variant({ metadata: { description: " 450 g · 15 servings " }, images: [{ url: "https://cdn.test/choc.webp" }] }))
+      .toMatchObject({ description: "450 g · 15 servings", image: "https://cdn.test/choc.webp" });
+    expect(variant({ thumbnail: "https://cdn.test/thumb.webp", images: [{ url: "https://cdn.test/other.webp" }] })?.image).toBe("https://cdn.test/thumb.webp");
+    expect(variant({ metadata: { description: "  " } })).not.toHaveProperty("description");
+    expect(variant({ metadata: null })?.image).toBeUndefined();
+  });
+
   it("sends locale, filters and page to Medusa and returns the total", async () => {
     list().mockResolvedValue({ products: [{ id: "prod_1", variants: [] }], count: 240 } as never);
     const page = await listProducts({ locale: "ar", category_id: ["pcat_1", "pcat_2"], brand_id: ["brand_1"], q: "  whey ", limit: 24, offset: 120 });

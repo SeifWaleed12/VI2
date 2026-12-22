@@ -1,4 +1,4 @@
-import { initialSelection, matchesSelection } from "../product-variants";
+import { initialSelection, matchesSelection, pickerOptions } from "../product-variants";
 import type { ProductVariant } from "@/types/product";
 
 const variants: ProductVariant[] = [
@@ -46,4 +46,29 @@ it("honors explicit native purchasability with zero stock and ignores malformed 
     { ...variants[0], options: {}, inStock: true },
     { ...variants[1], stock: 0, inStock: true },
   ])).toEqual({ Size: "M" });
+});
+
+it("shows single choices too, but not a lone size that is not in servings", () => {
+  const option = (title: string, values: string[]) => ({ id: title, title, values });
+  const flavor = option("Flavors", ["Strawberry"]);
+  const servings = option("Size", ["25 Servings"]);
+  const capsules = option("Size", ["100 Capsules"]);
+  const sizes = option("size", ["90 Tablets", "160 Tablets"]);
+  expect(pickerOptions([flavor, servings])).toEqual([flavor, servings]);
+  expect(pickerOptions([capsules])).toEqual([]);
+  expect(pickerOptions([sizes])).toEqual([sizes]);
+  expect(pickerOptions([option("Flavors", [])])).toEqual([]);
+});
+
+it("puts the flavor first and orders numbered sizes smallest first", () => {
+  const option = (title: string, values: string[]) => ({ id: title, title, values });
+  const picked = pickerOptions([option("Size", ["30 Servings", "15 Servings", "76 Servings"]), option("Flavors", ["Mango", "Apple"])]);
+  expect(picked.map((o) => o.title)).toEqual(["Flavors", "Size"]);
+  expect(picked[1].values).toEqual(["15 Servings", "30 Servings", "76 Servings"]);
+  expect(picked[0].values).toEqual(["Mango", "Apple"]);
+});
+
+it("keeps the given order when sizes use different units", () => {
+  const sizes = { id: "Size", title: "Size", values: ["500 g", "1 kg"] };
+  expect(pickerOptions([sizes])[0].values).toEqual(["500 g", "1 kg"]);
 });

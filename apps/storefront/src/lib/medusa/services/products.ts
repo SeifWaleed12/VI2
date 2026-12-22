@@ -11,7 +11,7 @@ type CatalogProduct = HttpTypes.StoreProduct & {
 
 // Request and response fields are frozen in docs/CATALOG-CONTRACT.md.
 const PRODUCT_FIELDS =
-  "brand.id,brand.name,brand.status,eda_registration.registration_number,eda_registration.is_approved,id,handle,title,description,thumbnail,images.url,metadata,variants.id,variants.variant_rank,variants.created_at,variants.title,variants.sku,variants.barcode,variants.manage_inventory,variants.allow_backorder,variants.calculated_price,variants.inventory_quantity,variants.options.id,variants.options.value,variants.options.option_id,options.id,options.title,options.values.id,options.values.value,categories.id,categories.name,categories.handle";
+  "brand.id,brand.name,brand.status,eda_registration.registration_number,eda_registration.is_approved,id,handle,title,description,thumbnail,images.url,metadata,variants.id,variants.variant_rank,variants.created_at,variants.title,variants.sku,variants.barcode,variants.manage_inventory,variants.allow_backorder,variants.calculated_price,variants.inventory_quantity,variants.thumbnail,variants.images.url,variants.metadata,variants.options.id,variants.options.value,variants.options.option_id,options.id,options.title,options.values.id,options.values.value,categories.id,categories.name,categories.handle";
 
 export function mapMedusaProduct(p: CatalogProduct): Product {
   const meta: Record<string, unknown> = p.metadata ?? {};
@@ -86,9 +86,10 @@ export function mapMedusaProduct(p: CatalogProduct): Product {
         const optMap: Record<string, string> = {};
         if (Array.isArray(v.options)) {
           v.options.forEach((vo) => {
-            const parent = p.options?.find(
-              (o) => o.id === vo.option_id
-            );
+            // Medusa omits option_id on a variant's option for shared options, so fall back to the option that owns this value id.
+            const parent =
+              p.options?.find((o) => o.id === vo.option_id) ??
+              p.options?.find((o) => o.values?.some((val) => val.id === vo.id));
             const optTitle =
               parent?.title ||
               vo.option?.title ||
@@ -122,7 +123,8 @@ export function mapMedusaProduct(p: CatalogProduct): Product {
           inStock,
           ...(limitOf(v) !== undefined ? { maxQuantity: limitOf(v) } : {}),
           options: optMap,
-          image: v.thumbnail || undefined,
+          image: v.thumbnail || v.images?.[0]?.url || undefined,
+          ...(typeof v.metadata?.description === "string" && v.metadata.description.trim() ? { description: v.metadata.description.trim() } : {}),
         };
       })
     : [];

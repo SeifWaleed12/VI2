@@ -63,6 +63,7 @@ Native `GET /store/products` supplies `category_id`, `q`, `id`, `limit`, `offset
    - `eda_registration.registration_number`, `eda_registration.is_approved`;
    - `categories.id`, `categories.name`, `categories.handle`. Medusa otherwise drops these silently;
    - `variants.variant_rank`, so native default browsing and uncached page hydration expose the same ordering used by the ranking projection.
+   - `variants.metadata` and `variants.images.url`: a variant's own size line (`metadata.description`, shown under the product description) and its photos (the first one replaces the main photo while that variant is chosen). Variant metadata is public, so nothing private goes there.
 
 Text search runs through `GET /store/catalog?q=…` (below), on the same `product` index (Medusa's Search module, Postgres engine, `src/search/product.ts`).
 - **Searched:** English and Arabic names, brand, categories, variant names (flavor and size) and health-goal words. Not SKU, barcode or description.
