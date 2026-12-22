@@ -1,18 +1,16 @@
-/* Product page. The top takes the chosen pack's color (--field, from lib/pack.ts);
-   everything on it is ink, and the rest of the page is ink and paper. */
+/* Product page. The product's own photo on plain cream, and the order card beside it.
+   Ink, paper, cream and stone only. */
 
 .page {
   --gutter: max(32px, calc((100% - var(--page-width)) / 2));
   --settle: cubic-bezier(0.16, 1, 0.3, 1);
-  --flood: 800ms;
-  /* Average width of a capital in the heading font, in em. */
-  --letter-width: 0.376;
+  /* The sticky site header once its top rows have scrolled away. */
+  --header: 73px;
+  --card: 484px;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-ui);
 }
-
-[dir="rtl"] .page { --letter-width: 0.585; }
 
 .page ::selection {
   color: var(--paper);
@@ -46,42 +44,29 @@
   outline-offset: 3px;
 }
 
-/* Hero: one field of color from edge to edge. */
+/* Hero: the photo stays put while a long card scrolls past it. */
 
 .hero {
   position: relative;
-  isolation: isolate;
-  background: var(--field);
-  /* Keeps the old color until the flood has covered it. */
-  transition: background-color 0s var(--flood);
-}
-
-.flood {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--field);
-  animation: flood var(--flood) cubic-bezier(0.6, 0, 0.2, 1) both;
-}
-
-@keyframes flood {
-  from { clip-path: circle(0 at 44% 62%); }
-  to { clip-path: circle(120% at 44% 62%); }
-}
-
-.heroGrid {
-  width: min(calc(100% - 64px), var(--page-width));
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(200px, 3fr) minmax(0, 6fr) 432px;
-  column-gap: 40px;
+  /* Not wider than the window, however long the swiping flavor rows are. */
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--cream);
+}
+
+.top,
+.stage,
+.card { grid-area: 1 / 1; }
+
+.top {
+  z-index: 1;
+  align-self: start;
+  padding-inline: var(--gutter);
 }
 
 .breadcrumbs {
-  grid-column: 1 / -1;
-  grid-row: 1;
   min-height: 56px;
-  padding-inline-end: 64px;
+  max-width: calc(100% - var(--card) - 32px);
   display: flex;
   align-items: center;
   font-size: var(--text-ui);
@@ -125,16 +110,188 @@
   white-space: nowrap;
 }
 
-.shareButton {
-  grid-column: -2 / -1;
-  grid-row: 1;
-  align-self: center;
+.stage {
+  --height: clamp(600px, calc(100svh - var(--header)), 1000px);
+  position: sticky;
+  top: var(--header);
+  height: var(--height);
+  overflow: hidden;
+}
+
+/* The space beside the card. */
+.set {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--gutter) calc(var(--gutter) + var(--card) + 32px);
+}
+
+/* Higher than the middle, so all of it shows before the header has scrolled away. */
+.pack {
+  position: absolute;
+  inset-block: 68px 112px;
+  left: 50%;
+  width: min(100%, var(--height) * 0.8);
+  translate: -50%;
+}
+
+.set:has(.thumbs) .pack { width: min(100% - 176px, var(--height) * 0.8); }
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.noPhoto {
+  font-size: clamp(5rem, 14vw, 12rem);
+}
+
+.photoNote {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-caption);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.badge {
+  position: absolute;
+  top: 64px;
+  inset-inline-start: 0;
+  padding: 6px 10px;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: var(--tracking-ui);
+  text-transform: uppercase;
+}
+
+.thumbs {
+  position: absolute;
+  inset-block: 72px auto;
+  inset-inline-start: 0;
+  max-height: calc(100% - 200px);
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.thumb {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  padding: 6px;
+  border: 1px solid transparent;
+  background: rgba(245, 242, 237, 0.72);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.thumb:hover { background: var(--paper); }
+
+.thumb[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+
+.thumbImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Motion: short and soft. The photo is set down at each choice. */
+@media (prefers-reduced-motion: no-preference) {
+  .setDown { animation: setDown 640ms var(--settle); }
+
+  .price,
+  .priceMissing { animation: rise 320ms var(--settle); }
+
+  .addButton svg { animation: rise 320ms var(--settle); }
+
+  /* Sections ease in as they are scrolled to, where the browser can tie motion to scrolling. */
+  @supports (animation-timeline: view()) {
+    .details > *,
+    .nutrition h2,
+    .similarHead,
+    .tiles > li {
+      animation: ease linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes setDown {
+  from { opacity: 0.3; transform: translateY(-16px); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes ease {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+/* Order card. */
+
+.card {
+  position: relative;
+  z-index: 1;
+  align-self: start;
   justify-self: end;
+  width: var(--card);
+  min-width: 0;
+  margin: 16px var(--gutter) 56px;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--paper);
+  box-shadow: 0 24px 70px rgba(24, 25, 22, 0.08);
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 4px 16px;
+}
+
+.heading > :nth-child(n + 4) { grid-column: 1 / -1; }
+
+.title {
+  margin: 0;
+  font-synthesis: none;
+  font-family: var(--font-heading);
+  font-size: 3.375rem;
+  font-weight: var(--weight-display);
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .title {
+  font-size: 2.375rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.shareButton {
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--border);
   border-radius: 999px;
   background: transparent;
   cursor: pointer;
@@ -146,47 +303,6 @@
   background: var(--ink);
 }
 
-/* The name runs from edge to edge on one line; a short one stops at a cap. */
-
-.name {
-  container-type: inline-size;
-  grid-column: 1 / -1;
-  grid-row: 2;
-}
-
-.title {
-  margin: 0;
-  font-synthesis: none;
-  font-family: var(--font-heading);
-  font-size: min(172px, calc(100cqw / (var(--letters) * var(--letter-width))));
-  font-weight: var(--weight-display);
-  line-height: 0.86;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
-[dir="rtl"] .title {
-  line-height: 1.1;
-  text-align: right;
-}
-
-.intro,
-.stage {
-  --stage: clamp(420px, calc(100svh - 416px), 560px);
-  position: sticky;
-  top: 88px;
-  grid-row: 3;
-  align-self: start;
-}
-
-.intro {
-  height: var(--stage);
-  margin-block: 16px 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
 .byline {
   display: flex;
   flex-wrap: wrap;
@@ -196,189 +312,29 @@
   line-height: var(--leading-ui);
 }
 
-/* The review link brings its own top margin and gray; here it shares a line with the brand. */
-.byline > :is(p, a) { margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
-.byline > p { min-height: 44px; display: flex; align-items: center; gap: 0.4em; }
-.byline strong { font-weight: 700; }
+/* The review link brings its own top margin; here it shares a line with the brand. */
+.byline > :is(p, a) { margin: 0; font-size: inherit; line-height: inherit; }
+.byline > p { min-height: 36px; display: flex; align-items: center; gap: 0.4em; }
+.byline strong { color: var(--ink); font-weight: 700; }
 
 /* A finger-sized target without moving the line. */
 .byline .textLink { padding-block: 13px; }
 
-.lead {
+.lead,
+.contents {
   margin: 0;
+  color: inherit;
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.lead {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   text-wrap: pretty;
-  color: inherit;
-  font-size: 1.3125rem;
-  line-height: 1.42;
 }
 
-.contents {
-  margin: auto 0 0;
-  color: inherit;
-  font-family: var(--font-heading);
-  font-size: calc(var(--text-section) * 1.75);
-  line-height: 0.95;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
-[dir="rtl"] .contents {
-  font-size: 1.375rem;
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-/* Stage: a paper disc with the pack standing on it. */
-
-.stage {
-  height: calc(var(--stage) + 28px);
-  margin-block: 12px 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.disc {
-  position: relative;
-  flex: 0 1 auto;
-  min-height: 0;
-  height: 100%;
-  max-width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--paper);
-}
-
-/* Multiply lets a white photo background melt into the disc. */
-.image {
-  width: 100%;
-  height: 100%;
-  padding: 8%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  transition: transform 300ms var(--settle);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .disc:hover img.image {
-    cursor: zoom-in;
-    transform: scale(1.9);
-    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
-  }
-}
-
-.drawn {
-  padding: 0 0 max(12%, 34px);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  color: var(--ink);
-  background: none;
-  mix-blend-mode: normal;
-  text-transform: none;
-}
-
-/* Grows from the ground up when a larger size is chosen. */
-.drawnPack {
-  width: 62%;
-  scale: var(--pack-scale);
-  transform-origin: 50% 100%;
-  transition: scale 520ms var(--settle);
-}
-
-.drawnNote {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 5%;
-  font-family: var(--font-ui);
-  font-size: var(--text-caption);
-  line-height: 1.2;
-  text-align: center;
-}
-
-.stage[data-changed] :is(img.image, .drawnPack) {
-  animation: land 560ms var(--settle);
-}
-
-@keyframes land {
-  from {
-    opacity: 0;
-    translate: 0 -14%;
-    rotate: -5deg;
-  }
-}
-
-.thumbs {
-  flex: none;
-  max-width: 100%;
-  display: flex;
-  gap: 8px;
-  padding: 2px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ink) transparent;
-}
-
-.thumb {
-  flex: 0 0 64px;
-  aspect-ratio: 1;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--paper);
-  cursor: pointer;
-  scroll-snap-align: start;
-  transition: border-color 150ms ease;
-}
-
-.thumb:hover,
-.thumb[aria-pressed="true"] { border-color: var(--ink); }
-.thumb[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); }
-
-.thumbImage {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 10px;
-  mix-blend-mode: multiply;
-}
-
-.badge {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 24px;
-  inset-inline-start: 0;
-  padding: 6px 10px;
-  color: var(--paper);
-  background: var(--ink);
-  font-size: var(--text-caption);
-  font-weight: 700;
-  letter-spacing: var(--tracking-ui);
-  text-transform: uppercase;
-}
-
-/* The order card hangs over the edge of the color, into the dark band below. */
-
-.card {
-  position: relative;
-  z-index: 1;
-  grid-column: 3;
-  grid-row: 3;
-  align-self: start;
-  min-width: 0;
-  margin-block: 12px -72px;
-  padding: 28px 28px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  background: var(--paper);
-}
+.contents { font-weight: 700; }
 
 .buy {
   min-width: 0;
@@ -412,7 +368,7 @@
 }
 
 .price {
-  font-size: calc(var(--text-section) * 2);
+  font-size: calc(var(--text-section) * 1.75);
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -585,55 +541,75 @@
   font-weight: 700;
 }
 
-/* What is inside: the size, counted out one by one, and the facts. */
+/* What is inside: the size counted out and the facts, beside the nutrition label. */
 
-.inside {
-  padding-block: 136px 40px;
-  color: var(--paper);
-  background: var(--ink);
-}
-
-.inside .textLink:focus-visible { outline-color: var(--paper); }
-
-.count {
+.details {
+  width: min(calc(100% - 64px), var(--page-width));
+  margin: 0 auto;
+  padding-block: 104px;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 32px 64px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px 96px;
   align-items: start;
 }
 
-.count h2,
-.nutritionText h2 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--text-brand-statement);
-  font-weight: var(--weight-display);
-  line-height: 0.86;
-  text-transform: uppercase;
-  text-wrap: balance;
+.withLabel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.count h2 { color: var(--field); }
-[dir="rtl"] :is(.count h2, .nutritionText h2) { line-height: 1.15; }
+.withLabel .details {
+  width: auto;
+  margin: 0;
+  padding-inline: var(--gutter) clamp(32px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+}
 
-.count p {
+.count {
+  margin: 0 0 28px;
+  font-family: var(--font-heading);
+  font-size: var(--text-page-title);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .count { line-height: 1.2; }
+
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+  counter-reset: count var(--count);
+  transition: --count 600ms ease-out;
+}
+
+.number::before { content: counter(count); }
+
+.dotsNote {
   margin: 20px 0 0;
-  color: var(--olive-soft);
+  color: var(--text-muted);
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
 }
 
-.facts {
-  margin: 64px 0 0;
-  padding-top: 24px;
+.facts { margin: 0; border-top: 1px solid var(--ink); }
+
+.facts > div {
+  padding: 16px 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 24px 32px;
-  border-top: 1px solid rgba(245, 242, 237, 0.3);
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
 }
 
 .facts dt {
-  color: var(--olive-soft);
+  color: var(--text-muted);
   font-size: var(--text-ui);
   line-height: 1.7;
 }
@@ -654,7 +630,8 @@
   gap: 6px;
 }
 
-.blockTitle {
+.blockTitle,
+.nutrition h2 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--text-page-title);
@@ -663,8 +640,10 @@
   text-transform: uppercase;
 }
 
+[dir="rtl"] :is(.blockTitle, .nutrition h2) { line-height: 1.2; }
+
 .description {
-  padding-block: 80px;
+  padding-bottom: 104px;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 24px 64px;
@@ -681,42 +660,35 @@
   line-height: var(--leading-body);
 }
 
-/* Nutrition label: the photo on the pack's color, the name of it beside. */
+/* Nutrition label: large, with the glass to read it. */
 
 .nutrition {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--cream);
 }
 
-.nutritionPhoto {
-  height: clamp(420px, 70svh, 680px);
-  padding: 56px;
-  display: block;
-  overflow: hidden;
-  /* The same paper disc as the stage, so the label keeps its true colors. */
-  background: radial-gradient(circle closest-side, var(--paper) 99.6%, var(--field) 100%);
-}
-
-.nutritionPhoto > * {
-  width: 100%;
+.nutrition a {
   height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  transition: transform 500ms var(--settle);
-}
-
-.nutrition:hover .nutritionPhoto > * { transform: scale(1.06); }
-
-.nutritionText {
-  padding: 56px 64px;
+  padding: 72px var(--gutter) 56px clamp(32px, 6vw, 96px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 32px;
 }
 
+.nutritionPhoto { flex: 1; min-height: clamp(420px, 60svh, 600px); }
+
+.nutritionPhoto > :first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .enlarge {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -725,9 +697,9 @@
   text-underline-offset: 6px;
 }
 
-/* Similar products: tiles in their own pack colors, touching each other. */
+/* Similar products: a row of photos on the same cream. */
 
-.similar { margin-top: 32px; }
+.similar { padding-block: 32px 72px; }
 
 .similarHead {
   margin-bottom: 28px;
@@ -752,73 +724,62 @@
 [dir="rtl"] :is(.viewAll, .breadcrumbs) svg { transform: scaleX(-1); }
 
 .tiles {
-  margin: 0;
+  width: min(calc(100% - 64px), var(--page-width));
+  margin: 0 auto;
   padding: 0;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+  overflow-x: auto;
   list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
 }
 
-.tile {
-  height: 100%;
-  padding: 32px 28px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: var(--field);
-}
-
-.page .tile:focus-visible { outline-offset: -6px; }
+.tiles > li { scroll-snap-align: start; }
+.tile { height: 100%; display: block; }
+.page .tile:focus-visible { outline-offset: -4px; }
 
 .tileStage {
   aspect-ratio: 1;
-  margin-bottom: 14px;
+  padding: 12%;
+  display: block;
   overflow: hidden;
-  border-radius: 999px;
-  background: var(--paper);
+  background: var(--cream);
 }
 
-.tileImage {
+.tilePhoto {
   width: 100%;
   height: 100%;
-  padding: 12%;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  transition: scale 520ms var(--settle);
 }
 
-.tileDrawn {
-  padding: 0 24% 10%;
-  display: flex;
-  align-items: flex-end;
-  background: none;
-  mix-blend-mode: normal;
-}
-
-.tileStage > * { transition: transform 500ms var(--settle); }
-.tile:hover .tileStage > * { transform: translateY(-4%) rotate(-3deg); }
+.tile:hover .tilePhoto { scale: 1.05; }
 
 .tileName {
-  flex: 1;
-  font-family: var(--font-heading);
-  font-size: calc(var(--text-section) * 1.25);
-  line-height: 0.95;
-  text-transform: uppercase;
+  padding: 18px 0 4px;
+  display: block;
+  font-weight: 700;
+  line-height: 1.35;
   text-wrap: balance;
 }
 
-[dir="rtl"] .tileName { line-height: 1.25; }
+.tile:hover .tileName { text-decoration: underline; text-underline-offset: 4px; }
 
 .tileMeta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 12px;
+  color: var(--text-muted);
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
 }
 
 .tileMeta strong {
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
@@ -829,14 +790,15 @@
   position: sticky;
   z-index: 100;
   bottom: 0;
-  padding: 12px var(--gutter);
+  padding: 10px var(--gutter);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(200px, auto);
+  grid-template-columns: 52px minmax(0, 1fr) auto minmax(200px, auto);
   align-items: center;
-  gap: 8px 32px;
-  border-top: 1px solid var(--ink);
-  background: var(--field);
-  transition: transform 320ms var(--settle), visibility 0s;
+  gap: 8px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--paper);
+  box-shadow: 0 -18px 50px rgba(24, 25, 22, 0.07);
+  transition: transform 420ms var(--settle), visibility 0s;
 }
 
 .buyBar[inert] {
@@ -846,15 +808,19 @@
 }
 
 .buyBar button { min-height: 48px; }
+.buyBarPhoto { height: 52px; }
+
+.buyBarPhoto > * {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 
 .buyBarName {
   overflow: hidden;
-  font-family: var(--font-heading);
-  font-size: var(--text-section);
-  font-weight: var(--weight-display);
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1.3;
   text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -867,6 +833,8 @@
   line-height: var(--leading-ui);
 }
 
+.buyBarSummary > span { color: var(--text-muted); }
+
 .buyBarSummary strong {
   font-size: var(--text-body);
   white-space: nowrap;
@@ -876,95 +844,89 @@
 .buyBarNote {
   grid-column: 1 / -1;
   margin: 0;
-  /* Ink, not gray or red: neither can be read on every pack color. */
-  color: var(--ink);
-  font-weight: 600;
   font-size: var(--text-ui);
 }
 
-/* Two columns: the name and the words on top, then the pack beside the order. */
-@media (max-width: 1240px) {
-  .heroGrid { grid-template-columns: minmax(0, 1fr) minmax(360px, 420px); column-gap: 32px; }
+.buyBarNote[role="alert"] { color: #8a2c1f; }
 
-  .intro {
-    position: static;
-    grid-column: 1 / -1;
-    height: auto;
-    margin-block: 20px 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 32px;
-  }
-
-  .byline { grid-column: 1 / -1; }
-  .lead { max-width: 60ch; }
-  .contents { margin: 0; }
-  .stage { grid-row: 4; }
-  .card { grid-column: 2; grid-row: 4; }
+@media (max-width: 1180px) {
+  .page { --card: 420px; }
+  .card { padding-inline: 24px; }
+  .title { font-size: 2.75rem; }
+  .details { column-gap: 56px; }
 }
 
-/* One column. */
+/* One column: the photo on top, the card under it. */
 @media (max-width: 860px) {
-  .page { --gutter: 16px; }
-  .shell,
-  .heroGrid { width: calc(100% - 32px); }
-  .heroGrid { grid-template-columns: minmax(0, 1fr); }
+  .page { --gutter: 16px; --card: 0px; }
+  .shell { width: calc(100% - 32px); }
+  .top,
+  .stage,
+  .card { grid-area: auto; }
 
   /* Only the way back to the category; the full path takes three lines here. */
-  .breadcrumbs { min-height: 56px; padding-inline-end: 56px; }
+  .breadcrumbs { min-height: 48px; max-width: none; }
   .breadcrumbs li:not(:nth-last-child(2)) { display: none; }
   .breadcrumbs a { min-height: 44px; display: inline-flex; align-items: center; }
   .breadcrumbs svg { transform: scaleX(-1); }
   [dir="rtl"] .breadcrumbs svg { transform: none; }
 
-  /* The name on two lines: half its letters, or its longest word, fills the width. */
-  .title {
-    font-size: min(104px, calc(100cqw / (max(var(--letters) * 0.5 + 3, var(--longest-word) + 0.5) * var(--letter-width))));
-  }
-
-  .intro { margin-top: 8px; display: flex; gap: 4px; }
-  .lead { font-size: var(--text-body); }
-  .contents { padding-top: 8px; font-size: var(--text-section); }
-
   .stage {
-    --stage: min(62vw, 36svh);
+    --height: clamp(320px, 46svh, 520px);
     position: relative;
     top: 0;
-    margin-block: 8px 20px;
   }
+
+  .set { inset-inline: 0; }
+  .pack,
+  .set:has(.thumbs) .pack { inset-block: 8px 28px; width: min(100% - 32px, var(--height)); }
+  .set:has(.thumbs) .pack { bottom: 76px; }
+  .photoNote { bottom: 12px; }
+  .badge { top: 16px; inset-inline-start: 16px; }
+
+  .thumbs {
+    inset-block: auto 10px;
+    inset-inline: 16px;
+    max-height: none;
+    flex-direction: row;
+    overflow: auto hidden;
+  }
+
+  .thumb { width: 48px; height: 48px; padding: 4px; }
 
   .card {
-    grid-column: 1;
-    grid-row: 5;
-    margin: 0 -16px;
+    justify-self: stretch;
+    width: auto;
+    margin: 0;
     padding: 24px 16px 28px;
+    box-shadow: none;
   }
 
-  .inside { padding-block: 64px 32px; }
+  .title { font-size: clamp(2.5rem, 11.5vw, 3.5rem); }
+  [dir="rtl"] .title { font-size: 1.875rem; }
 
+  .details,
+  .withLabel .details { width: auto; padding: 40px 16px 64px; gap: 40px; }
+  .details,
+  .withLabel,
+  .description { grid-template-columns: minmax(0, 1fr); }
+  .description { padding-bottom: 64px; }
   .count,
-  .description,
-  .nutrition { grid-template-columns: minmax(0, 1fr); }
+  .blockTitle,
+  .nutrition h2 { font-size: var(--text-page-title-mobile); }
+  .nutrition a { padding: 40px 16px; gap: 20px; }
+  .nutritionPhoto { min-height: 104vw; }
 
-  .count { gap: 24px; }
-  .count h2,
-  .nutritionText h2 { font-size: var(--text-brand-statement-mobile); }
-  .facts { margin-top: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
-  .blockTitle { font-size: var(--text-page-title-mobile); }
-  .description { padding-block: 56px; }
-  .nutritionPhoto { height: 100vw; padding: 32px; }
-  .nutritionText { padding: 32px 16px 40px; gap: 20px; }
-
-  .tiles { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tile { padding: 16px 14px 20px; }
-  .tileName { font-size: var(--text-section); }
+  .similar { padding-block: 24px 40px; }
+  .tiles { width: auto; padding-inline: 16px; grid-auto-columns: 58vw; gap: 12px; scroll-padding-inline: 16px; }
 
   .buyBar {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 16px;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
   }
 
+  .buyBarPhoto { height: 44px; }
   .buyBarName { display: none; }
   .buyBarSummary { flex-direction: column; }
 

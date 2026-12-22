@@ -1,7 +1,6 @@
 import { createElement, type ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import ProductDetailClient from "../ProductDetailClient";
-import { packColor } from "@/lib/pack";
 import type { Product } from "@/types/product";
 
 let language: "en" | "ar" = "en";
@@ -135,44 +134,37 @@ it("says the last one is already in the cart, offers the cart, and limits nothin
   expect(render({ variantId: "v1", stock: 0 })).not.toContain("already have");
 });
 
-it("draws a pack with the chosen flavor and size when there is no photo, and says so", () => {
+it("shows the store's usual letter when there is no photo, and says so", () => {
   const options = [{ id: "s", title: "Size", values: ["15 Servings"] }, { id: "f", title: "Flavors", values: ["Vanilla", "Mango"] }];
   const variants = [{ id: "v1", title: "Vanilla", options: { Size: "15 Servings", Flavors: "Vanilla" }, price: 300, stock: 20, inStock: true, description: "450 g · 15 servings" }];
   const html = render({ options, variants });
   expect(html).toContain("No photo yet");
-  expect(html).toMatch(/<bdi class="packTitle">Vanilla<\/bdi>/);
-  expect(html).toMatch(/<bdi class="packDetail">15 Servings<\/bdi>/);
+  expect(html).toMatch(/role="img" aria-label="Whey">W<\/div>/);
   // The pack line stands under the description and in the pack facts.
   expect(html.match(/450 g · 15 servings/g)).toHaveLength(2);
   const withPhoto = render({ image: "https://cdn.test/a.jpg", options, variants });
   expect(withPhoto).not.toContain("No photo yet");
-  expect(withPhoto).not.toContain('class="packTitle"');
+  expect(withPhoto).not.toContain('role="img"');
 });
 
-it("takes the color of the flavor it opens on, and gives each similar product its own", () => {
-  const flavored = (value: string) => ({
-    options: [{ id: "f", title: "Flavors", values: [value] }],
-    variants: [{ id: "v1", title: value, options: { Flavors: value }, price: 300, stock: 20, inStock: true }],
-  });
-  const html = renderToString(createElement(ProductDetailClient, {
-    product: { ...base, ...flavored("Banana Cream") },
-    similar: [{ ...base, id: "related", ...flavored("Strawberry") }],
-  }));
-  expect(html).toMatch(new RegExp(`<main[^>]*--field:${packColor("Banana Cream", "")}`));
-  expect(html).toMatch(new RegExp(`<li style="--field:${packColor("Strawberry", "")}"`));
+it("offers a magnifier only over a real photo", () => {
+  expect(render({ image: "https://cdn.test/a.jpg" })).toContain('class="lens"');
+  expect(render({})).not.toContain('class="lens"');
+  // The label can be read the same way.
+  expect(render({ nutritionLabel: "https://cdn.test/label.jpg" })).toContain('class="lens"');
 });
 
 it("counts out the chosen size against the largest, and only for a size that can be counted", () => {
   const variants = [{ id: "v1", title: "30", options: { Size: "30 Servings" }, price: 300, stock: 20, inStock: true, description: "900 g · 30 servings" }];
   const html = render({ options: [{ id: "s", title: "Size", values: ["76 Servings", "30 Servings"] }], variants });
-  expect(html.match(/class="mark"/g)).toHaveLength(76);
-  expect(html.match(/data-lit="true"/g)).toHaveLength(30);
-  expect(html).toContain("The faded ones show what the largest size adds.");
+  expect(html.match(/class="dot"/g)).toHaveLength(76);
+  expect(html.match(/data-filled="true"/g)).toHaveLength(30);
+  expect(html).toContain("The lighter ones show what the largest size adds.");
   const one = render({ options: [{ id: "s", title: "Size", values: ["30 Servings"] }], variants });
-  expect(one.match(/class="mark"/g)).toHaveLength(30);
-  expect(one).not.toContain("faded");
+  expect(one.match(/class="dot"/g)).toHaveLength(30);
+  expect(one).not.toContain("lighter");
   const weighed = render({ options: [{ id: "s", title: "Size", values: ["500 g"] }], variants: [{ ...variants[0], options: { Size: "500 g" } }] });
-  expect(weighed).not.toContain('class="mark"');
+  expect(weighed).not.toContain('class="dot"');
   expect(weighed).toContain("This pack");
 });
 

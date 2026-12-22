@@ -11,7 +11,7 @@ import {
   Truck,
   ZoomIn,
 } from "lucide-react";
-import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import CatalogImage from "@/components/CatalogImage";
 import Link from "@/components/LocaleLink";
@@ -22,11 +22,11 @@ import { useOutOfView } from "@/hooks/use-out-of-view";
 import { isLowStock } from "@/lib/catalogMeta";
 import { categoryHref } from "@/lib/category-tree";
 import { message, type MessageKey } from "@/lib/i18n";
-import { markShape, openingPackColor, packColor, packSize } from "@/lib/pack";
+import { packSize } from "@/lib/pack";
 import { isFlavorOption, pickerOptions } from "@/lib/product-variants";
 import type { Product } from "@/types/product";
 
-import { PackArt, PackMarks } from "./Pack";
+import { Magnifier, PackDots } from "./Pack";
 import styles from "./ProductDetail.module.css";
 import { useProductPurchase } from "./use-product-purchase";
 
@@ -36,13 +36,7 @@ const LEAD_MAX_LENGTH = 220;
 const formatPrice = (value: number) => new Intl.NumberFormat("en-EG", { maximumFractionDigits: 2 }).format(value);
 const shopHref = (category?: { id: string; handle: string }) => category ? categoryHref(category.id, category.handle) : "/shop";
 
-// The photo grows around the pointer, so small print on the pack can be read.
-function followPointer(event: PointerEvent<HTMLElement>) {
-  const box = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty("--zoom-x", `${((event.clientX - box.left) / box.width) * 100}%`);
-  event.currentTarget.style.setProperty("--zoom-y", `${((event.clientY - box.top) / box.height) * 100}%`);
-}
-
+// The light and the pack shift a little with the mouse. From -0.5 to 0.5 across the stage.
 export default function ProductDetailClient({
   product,
   similar,
@@ -69,8 +63,8 @@ export default function ProductDetailClient({
 
   const [shareCopied, setShareCopied] = useState(false);
   const [photo, setPhoto] = useState(0);
-  // The stage only moves in answer to a choice, never on page load.
-  const [stageChanged, setStageChanged] = useState(false);
+  // Counts the shopper's choices: each one sets the photo down again.
+  const [moves, setMoves] = useState(0);
   const addButton = useRef<HTMLButtonElement>(null);
   const addButtonOutOfView = useOutOfView(addButton);
 
@@ -79,14 +73,8 @@ export default function ProductDetailClient({
   // The first photo slot shows the chosen flavor's own photo when it has one.
   const photos = product.images ?? [product.image];
   const shownPhoto = (photo === 0 && selectedVariant?.image) || photos[photo] || product.image;
-  const flavor = options.find((option) => isFlavorOption(option.title));
-  const flavorName = flavor && selectedOptions[flavor.title];
-  const packTitle = flavorName || product.name;
   const contents = selectedVariant?.description;
   const size = packSize(options, selectedOptions);
-  // The page takes the pack's color; the pack is drawn larger for a larger size.
-  const field = packColor(flavorName, product.name);
-  const longestWord = Math.max(...product.name.split(/\s+/).map((word) => word.length));
 
   const optionLabel = (title: string) =>
     isFlavorOption(title) ? text("pdp.flavor") : title.trim().toLowerCase() === "size" ? text("pdp.size") : title;
@@ -138,12 +126,12 @@ export default function ProductDetailClient({
   function choose(title: string, value: string) {
     selectOption(title, value);
     setPhoto(0);
-    setStageChanged(true);
+    setMoves(moves + 1);
   }
 
   function showPhoto(index: number) {
     setPhoto(index);
-    setStageChanged(true);
+    setMoves(moves + 1);
   }
 
   async function share() {
@@ -161,11 +149,9 @@ export default function ProductDetailClient({
   }
 
   return (
-    <main className={styles.page} style={{ "--field": field, "--pack-scale": size?.scale ?? 1 } as CSSProperties} data-no-translate>
+    <main className={styles.page} data-no-translate>
       <div className={styles.hero}>
-        {/* A new color floods out from the pack. Never on page load. */}
-        {stageChanged && <span key={field} className={styles.flood} aria-hidden="true" />}
-        <div className={styles.heroGrid}>
+        <div className={styles.top}>
           <nav className={styles.breadcrumbs} aria-label={text("pdp.breadcrumb")}>
             <ol>
               <li><Link href="/">{text("pdp.home")}</Link></li>
@@ -176,42 +162,21 @@ export default function ProductDetailClient({
               <li><ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" /><span aria-current="page">{product.name}</span></li>
             </ol>
           </nav>
-          <button type="button" className={styles.shareButton} onClick={share} aria-label={text(shareCopied ? "pdp.linkCopied" : "pdp.share")}>
-            {shareCopied ? <Check size={18} strokeWidth={1.6} /> : <Share2 size={18} strokeWidth={1.6} />}
-          </button>
-          <span className={styles.srOnly} aria-live="polite">{shareCopied ? text("pdp.linkCopied") : ""}</span>
+        </div>
 
-          <div className={styles.name}>
-            <h1 className={styles.title} style={{ "--letters": product.name.length, "--longest-word": longestWord } as CSSProperties} dir="auto">{product.name}</h1>
-          </div>
-
-          <div className={styles.intro}>
-            <div className={styles.byline}>
-              {product.brand && <p>{text("pdp.by")} <strong>{brandName}</strong></p>}
-              {reviewSummary}
-            </div>
-            {product.description && !longDescription && <p className={styles.lead} dir="auto">{product.description}</p>}
-            {contents && <p className={styles.contents} dir="auto">{contents}</p>}
-          </div>
-
-          <div className={styles.stage} data-changed={stageChanged || undefined}>
-            {product.badge && <span className={styles.badge}>{product.badge}</span>}
-            <div className={styles.disc} onPointerMove={followPointer}>
+        <div className={styles.stage}>
+          <div className={styles.set}>
+            <Magnifier key={moves} src={shownPhoto} className={moves ? `${styles.pack} ${styles.setDown}` : styles.pack}>
               <CatalogImage
-                key={shownPhoto || packTitle}
                 src={shownPhoto}
                 alt={product.name}
                 fetchPriority="high"
-                className={styles.image}
-                placeholderClassName={styles.drawn}
-                placeholder={(
-                  <>
-                    <span className={styles.drawnPack}><PackArt brand={product.brand} title={packTitle} detail={size?.label} /></span>
-                    <span className={styles.drawnNote}>{text("pdp.noPhoto")}</span>
-                  </>
-                )}
+                className={styles.photo}
+                placeholderClassName={styles.noPhoto}
               />
-            </div>
+            </Magnifier>
+            {product.badge && <span className={styles.badge}>{product.badge}</span>}
+            {!shownPhoto && <p className={styles.photoNote}>{text("pdp.noPhoto")}</p>}
             {photos.length > 1 && (
               <div className={styles.thumbs}>
                 {photos.map((src, index) => (
@@ -223,79 +188,101 @@ export default function ProductDetailClient({
               </div>
             )}
           </div>
+        </div>
 
-          <div className={styles.card}>
-            {choices.length > 0 && (
-              <VariantSelector
-                options={choices}
-                variants={variants}
-                selectedOptions={selectedOptions}
-                onSelectOption={choose}
-                outOfStockLabel={text("pdp.optionUnavailable")}
-                optionLabel={optionLabel}
-                formatPrice={money}
-              />
+        <div className={styles.card}>
+          <div className={styles.heading}>
+            <h1 className={styles.title} dir="auto">{product.name}</h1>
+            <button type="button" className={styles.shareButton} onClick={share} aria-label={text(shareCopied ? "pdp.linkCopied" : "pdp.share")}>
+              {shareCopied ? <Check size={18} strokeWidth={1.6} /> : <Share2 size={18} strokeWidth={1.6} />}
+            </button>
+            <span className={styles.srOnly} aria-live="polite">{shareCopied ? text("pdp.linkCopied") : ""}</span>
+            <div className={styles.byline}>
+              {product.brand && <p>{text("pdp.by")} <strong>{brandName}</strong></p>}
+              {reviewSummary}
+            </div>
+            {product.description && !longDescription && <p className={styles.lead} dir="auto">{product.description}</p>}
+            {contents && <p className={styles.contents} dir="auto">{contents}</p>}
+          </div>
+
+          {choices.length > 0 && (
+            <VariantSelector
+              options={choices}
+              variants={variants}
+              selectedOptions={selectedOptions}
+              onSelectOption={choose}
+              outOfStockLabel={text("pdp.optionUnavailable")}
+              optionLabel={optionLabel}
+              formatPrice={money}
+            />
+          )}
+
+          <section className={styles.buy} aria-label={product.name}>
+            <div className={styles.offer}>
+              <div className={styles.priceRow} role="status" aria-atomic="true">
+                <strong key={priceText} className={priced ? styles.price : styles.priceMissing}>{priceText}</strong>
+                {priced && compareAtPrice !== undefined && compareAtPrice > price && (
+                  <s className={styles.comparePrice}>{money(compareAtPrice)}</s>
+                )}
+              </div>
+              <p className={inStock && !soldOut ? styles.stock : styles.stockOut} role="status" aria-atomic="true">
+                <span className={styles.stockDot} aria-hidden="true" />
+                {availability}
+              </p>
+            </div>
+
+            <div className={styles.buyRow}>
+              <div className={styles.quantity} role="group" aria-label={text("pdp.quantity")}>
+                <button type="button" aria-label={text("pdp.decrease")} onClick={() => setQuantity(Math.max(1, quantity - 1))} disabled={!canAdd || quantity <= 1}>
+                  <Minus size={16} />
+                </button>
+                <output aria-live="polite">{quantity}</output>
+                <button type="button" aria-label={text("pdp.increase")} onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))} disabled={!canAdd || quantity >= maxQuantity}>
+                  <Plus size={16} />
+                </button>
+              </div>
+              <button ref={addButton} type="button" className={styles.addButton} disabled={!canAdd || cartState === "pending"} onClick={addToCart}>
+                {canBuy && (cartState === "added" ? <Check size={18} /> : <ShoppingBag size={18} />)}
+                {addLabel}
+              </button>
+              <button type="button" className={styles.buyNow} disabled={!canAdd || cartState === "pending"} onClick={buyNow}>
+                {text("pdp.buyNow")}
+              </button>
+            </div>
+            {cartState === "failed" && <p className={styles.error} role="alert">{text("pdp.addFailed")}</p>}
+            {stockNote && (
+              <p className={styles.stockNote} role="status">
+                {stockNote}
+                {inCart > 0 && <button type="button" onClick={openCart}>{text("pdp.viewCart")}</button>}
+              </p>
             )}
 
-            <section className={styles.buy} aria-label={product.name}>
-              <div className={styles.offer}>
-                <div className={styles.priceRow} role="status" aria-atomic="true">
-                  <strong className={priced ? styles.price : styles.priceMissing}>{priceText}</strong>
-                  {priced && compareAtPrice !== undefined && compareAtPrice > price && (
-                    <s className={styles.comparePrice}>{money(compareAtPrice)}</s>
-                  )}
-                </div>
-                <p className={inStock && !soldOut ? styles.stock : styles.stockOut} role="status" aria-atomic="true">
-                  <span className={styles.stockDot} aria-hidden="true" />
-                  {availability}
-                </p>
-              </div>
-
-              <div className={styles.buyRow}>
-                <div className={styles.quantity} role="group" aria-label={text("pdp.quantity")}>
-                  <button type="button" aria-label={text("pdp.decrease")} onClick={() => setQuantity(Math.max(1, quantity - 1))} disabled={!canAdd || quantity <= 1}>
-                    <Minus size={16} />
-                  </button>
-                  <output aria-live="polite">{quantity}</output>
-                  <button type="button" aria-label={text("pdp.increase")} onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))} disabled={!canAdd || quantity >= maxQuantity}>
-                    <Plus size={16} />
-                  </button>
-                </div>
-                <button ref={addButton} type="button" className={styles.addButton} disabled={!canAdd || cartState === "pending"} onClick={addToCart}>
-                  {canBuy && (cartState === "added" ? <Check size={18} /> : <ShoppingBag size={18} />)}
-                  {addLabel}
-                </button>
-                <button type="button" className={styles.buyNow} disabled={!canAdd || cartState === "pending"} onClick={buyNow}>
-                  {text("pdp.buyNow")}
-                </button>
-              </div>
-              {cartState === "failed" && <p className={styles.error} role="alert">{text("pdp.addFailed")}</p>}
-              {stockNote && (
-                <p className={styles.stockNote} role="status">
-                  {stockNote}
-                  {inCart > 0 && <button type="button" onClick={openCart}>{text("pdp.viewCart")}</button>}
-                </p>
-              )}
-
-              <p className={styles.delivery}>
-                <Truck size={20} strokeWidth={1.5} aria-hidden="true" />
-                <span><strong>{text("pdp.delivery")}</strong> {text("pdp.deliveryFee")}</span>
-              </p>
-            </section>
-          </div>
+            <p className={styles.delivery}>
+              <Truck size={20} strokeWidth={1.5} aria-hidden="true" />
+              <span><strong>{text("pdp.delivery")}</strong> {text("pdp.deliveryFee")}</span>
+            </p>
+          </section>
         </div>
       </div>
 
-      {(size || facts.length > 0) && (
-        <section className={styles.inside} aria-labelledby="product-details">
-          <div className={styles.shell}>
-            <div className={styles.count}>
-              <h2 id="product-details"><bdi>{size?.label ?? text("pdp.pack")}</bdi></h2>
+      {(size || facts.length > 0 || product.nutritionLabel) && (
+        <div className={product.nutritionLabel ? styles.withLabel : undefined}>
+          <section className={styles.details} aria-labelledby="product-details">
+            <div>
+              <h2 id="product-details" className={styles.count}>
+                {size ? (
+                  <>
+                    <span className={styles.srOnly}>{size.label}</span>
+                    {/* The number runs up or down to a newly chosen size. */}
+                    <bdi aria-hidden="true"><span className={styles.number} style={{ "--count": size.count } as CSSProperties} /> {size.label.replace(/^[\s\d]+/, "")}</bdi>
+                  </>
+                ) : text("pdp.pack")}
+              </h2>
               {size && (
-                <div>
-                  <PackMarks size={size} shape={markShape(size.unit, contents)} />
-                  <p>{text(`pdp.each.${size.unit}`)} {size.count < size.largest && text("pdp.largerSize")}</p>
-                </div>
+                <>
+                  <PackDots size={size} />
+                  <p className={styles.dotsNote}>{text(`pdp.each.${size.unit}`)} {size.count < size.largest && text("pdp.largerSize")}</p>
+                </>
               )}
             </div>
             {facts.length > 0 && (
@@ -308,32 +295,29 @@ export default function ProductDetailClient({
                 ))}
               </dl>
             )}
-          </div>
-        </section>
+          </section>
+          {product.nutritionLabel && (
+            <section className={styles.nutrition} aria-labelledby="product-nutrition">
+              {/* The full-size photo in a new tab, where it can be zoomed to read the small print. */}
+              <a href={product.nutritionLabel} target="_blank" rel="noopener">
+                <h2 id="product-nutrition">{text("pdp.nutrition")}</h2>
+                <Magnifier src={product.nutritionLabel} className={styles.nutritionPhoto}>
+                  <CatalogImage src={product.nutritionLabel} alt={text("pdp.nutritionAlt")} loading="lazy" decoding="async" />
+                </Magnifier>
+                <span className={styles.enlarge}>
+                  <ZoomIn size={20} strokeWidth={1.6} aria-hidden="true" />
+                  {text("pdp.enlarge")}
+                </span>
+              </a>
+            </section>
+          )}
+        </div>
       )}
 
       {longDescription && (
         <section className={`${styles.shell} ${styles.description}`} aria-labelledby="product-description">
           <h2 id="product-description" className={styles.blockTitle}>{text("pdp.description")}</h2>
           <p className={styles.prose} dir="auto">{product.description}</p>
-        </section>
-      )}
-
-      {product.nutritionLabel && (
-        <section aria-labelledby="product-nutrition">
-          {/* The full-size photo in a new tab, where it can be zoomed to read the small print. */}
-          <a href={product.nutritionLabel} target="_blank" rel="noopener" className={styles.nutrition}>
-            <span className={styles.nutritionPhoto}>
-              <CatalogImage src={product.nutritionLabel} alt={text("pdp.nutritionAlt")} loading="lazy" decoding="async" />
-            </span>
-            <span className={styles.nutritionText}>
-              <h2 id="product-nutrition">{text("pdp.nutrition")}</h2>
-              <span className={styles.enlarge}>
-                <ZoomIn size={20} strokeWidth={1.6} aria-hidden="true" />
-                {text("pdp.enlarge")}
-              </span>
-            </span>
-          </a>
         </section>
       )}
 
@@ -350,12 +334,11 @@ export default function ProductDetailClient({
           </div>
           <ul className={styles.tiles}>
             {similar.map((item) => (
-              <li key={item.id} style={{ "--field": openingPackColor(item) } as CSSProperties}>
+              <li key={item.id}>
                 <Link href={`/products/${item.slug}`} className={styles.tile}>
-                  <div className={styles.tileStage}>
-                    <CatalogImage src={item.image} alt={item.name} loading="lazy" decoding="async" className={styles.tileImage}
-                      placeholderClassName={styles.tileDrawn} placeholder={<PackArt title={item.name} />} />
-                  </div>
+                  <span className={styles.tileStage}>
+                    <CatalogImage src={item.image} alt={item.name} loading="lazy" decoding="async" className={styles.tilePhoto} placeholderClassName={styles.noPhoto} />
+                  </span>
                   <span className={styles.tileName}>{item.name}</span>
                   <span className={styles.tileMeta}>
                     <span>{item.brand}</span>
@@ -370,6 +353,7 @@ export default function ProductDetailClient({
 
       {/* Shown while the page's own Add to cart button is off screen. */}
       <div className={styles.buyBar} inert={!addButtonOutOfView}>
+        <span className={styles.buyBarPhoto}><CatalogImage src={shownPhoto} alt="" /></span>
         <strong className={styles.buyBarName}>{product.name}</strong>
         <div className={styles.buyBarSummary}>
           <span dir="auto">{[...Object.values(selectedOptions), ...(quantity > 1 ? [`${text("pdp.quantity")}: ${quantity}`] : [])].join(" · ")}</span>

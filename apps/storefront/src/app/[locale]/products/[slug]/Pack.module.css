@@ -1,116 +1,66 @@
-/* The drawn pack and the count of what is in it. Colors come from --field, set by the page. */
+/* The glass over a photo, and the dots that count a pack. */
 
-.pack {
-  container-type: inline-size;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: var(--ink);
-  filter: drop-shadow(0 18px 16px rgba(17, 17, 15, 0.26));
+.magnifier {
+  container-type: size;
+  position: relative;
+  display: block;
 }
 
-/* Light falls from the left, so a flat shape reads as a round tub. */
-.lid::after,
-.tub::after {
-  content: "";
+.lens {
+  --glass: 210px;
+  --power: 2.6;
   position: absolute;
-  inset: 0;
+  top: calc(var(--y, 0.5) * 100cqh - var(--glass) / 2);
+  left: calc(var(--x, 0.5) * 100cqw - var(--glass) / 2);
+  z-index: 2;
+  width: var(--glass);
+  height: var(--glass);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  /* The color behind the photos: beside a pack the glass is clear, and over it the small photo stays hidden. */
+  background: var(--cream);
+  box-shadow: 0 10px 26px rgba(24, 25, 22, 0.12);
+  opacity: 0;
+  scale: 0.7;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(17, 17, 15, 0.3), transparent 16%, rgba(255, 255, 255, 0.2) 28%, transparent 46%, rgba(17, 17, 15, 0.34));
+  transition: opacity 180ms ease, scale 260ms var(--settle);
 }
 
-.lid {
-  position: relative;
-  width: 90%;
-  height: 13cqw;
-  overflow: hidden;
-  border-radius: 3cqw 3cqw 1cqw 1cqw;
-  background: repeating-linear-gradient(90deg, #11110f 0 1.1cqw, #34332f 1.1cqw 1.7cqw);
+/* The same photo, larger, with the point under the mouse in the middle of the glass. */
+.lens > span {
+  position: absolute;
+  top: calc(var(--glass) / 2 - var(--y, 0.5) * var(--power) * 100cqh);
+  left: calc(var(--glass) / 2 - var(--x, 0.5) * var(--power) * 100cqw);
+  width: calc(var(--power) * 100cqw);
+  height: calc(var(--power) * 100cqh);
+  background: center / contain no-repeat;
 }
 
-.tub {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1.16;
-  margin-top: 1cqw;
-  padding-block: 9cqw 8cqw;
-  overflow: hidden;
-  display: flex;
-  border-radius: 9cqw 9cqw 6cqw 6cqw;
-  background: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .magnifier:hover:has(img) .lens { opacity: 1; scale: 1; }
 }
 
-.packLabel {
-  width: 100%;
-  padding: 6cqw 8cqw;
-  display: flex;
-  flex-direction: column;
-  background: var(--field);
-}
-
-/* Above the shading, so it never dims the words. */
-.packLabel > * { position: relative; z-index: 1; }
-
-.packBrand,
-.packDetail {
-  font-family: var(--font-ui);
-  font-size: max(10px, 5cqw);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-/* As large as the longest word (width) and one word a line (height) allow, up to a cap. */
-.packTitle {
-  margin-block: auto;
-  font-family: var(--font-heading);
-  font-size: min(25cqw, 78cqw / var(--words), 77cqw / (var(--letters) * var(--letter-width)));
-  font-weight: var(--weight-display);
-  line-height: 0.88;
-  text-transform: uppercase;
-}
-
-.marks {
+.dots {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--mark) * 0.14);
+  gap: calc(var(--dot) * 0.34);
 }
 
-.marks > svg:first-child { position: absolute; }
-
-.mark {
-  width: calc(var(--mark) * 0.86);
-  height: calc(var(--mark) * 0.86);
-  fill: var(--paper);
-  opacity: 0.16;
-  transition: fill 300ms ease, opacity 300ms ease;
+.dot {
+  width: calc(var(--dot) * 0.66);
+  height: calc(var(--dot) * 0.66);
+  border-radius: 999px;
+  background: var(--stone);
+  opacity: 0.55;
+  transition: background 260ms ease, opacity 260ms ease;
 }
 
-.mark[data-lit] {
-  fill: var(--field);
+.dot[data-filled] {
+  background: var(--ink);
   opacity: 1;
 }
 
-/* Rows light up as they scroll into view, where the browser can tie motion to scrolling. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .mark[data-lit] {
-      animation: light linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 260%;
-    }
-  }
-}
-
-@keyframes light {
-  from {
-    fill: var(--paper);
-    opacity: 0.16;
-    scale: 0.7;
-  }
-}
-
-@media (max-width: 860px) {
-  .marks { --mark-phone: calc(var(--mark) * 0.66); gap: calc(var(--mark-phone) * 0.14); }
-  .mark { width: calc(var(--mark-phone) * 0.86); height: calc(var(--mark-phone) * 0.86); }
+  .dot { transition-delay: var(--delay); }
 }
