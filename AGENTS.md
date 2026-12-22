@@ -12,19 +12,24 @@ Priorities: correctness, security, maintainability, testability, performance.
 - The storefront talks only to the Medusa API. No direct PostgreSQL, Odoo, Paymob or Bosta access.
 - Business rules live in the backend. Never trust prices, totals, stock, discounts, shipping cost, identity or payment success sent by a client. A payment timeout is not a payment failure.
 - Secrets stay server-side and out of logs. Customer data is scoped to the signed-in customer.
+- Enforce authorization on the server, validate all untrusted input, use HTTPS in production and configure CORS deliberately.
+- Never edit a production schema by hand; use migrations.
 - Do not invent business rules, data ownership, API contracts or provider behavior. If it is unclear, ask.
 - External calls have a timeout, bounded retries and idempotency.
 - Make the smallest change that fully solves the task. No unrelated refactors, and no new dependency, service or abstraction without a real need.
 - Every behavior change has a test. Never delete or weaken a test to make a change pass.
+- A change to permissions, roles, auth or `medusa-config.ts` is also checked in the running app (start the backend, sign in, call the affected routes).
 
 ## 2. Owner decisions
 
 - Two roles only: `admin` and `manager` (Catalog Manager).
 - Login is email and password. Phone OTP and OAuth are Phase 2.
-- Paymob, Bosta and Odoo: do not build, stub or guess them until Seif releases the work. Odoo is parked, so Medusa holds stock.
+- Paymob, Bosta and Odoo: their requirements are still being collected (`RD vs1.pdf` and an unanswered questionnaire that is not in git). Do not build, stub or guess them until Seif releases the work. Odoo is parked, so Medusa holds stock.
 - The full list is under "Decided" in `docs/WORKBOARD.md`. MVP limits are in `docs/MVP-SCOPE.md`.
 
 ## 4.1 Code quality
+
+Owner rule (2026-11-02): every line written or changed follows Clean Architecture, SOLID and sections 4.1 and 4.2. Reviewers report a breach as a finding, the same as a bug. Do not rewrite existing code unless the owner asks.
 
 SOLID and Clean Architecture, applied through Medusa's primitives: dependencies point inward, one business rule lives in one place, routes and components stay thin. Add an interface or layer only when it removes real coupling or duplication. Comments explain why.
 

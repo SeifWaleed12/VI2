@@ -21,6 +21,9 @@ Open work and owner decisions only. Claim a task (Owner, Status) before editing 
 | Guest account provisioning, expiry dates, analytics | The requirements ask, `MVP-SCOPE.md` does not include them. Decide. |
 | Business and policy pages | Approve bilingual wording and give business facts (drafts in `docs/drafts/`). Legal and native Arabic review pending. |
 | Arabic category labels | Native speaker review of the 38 labels. |
+| Cart audit findings without a decision | A signed-in shopper's cart stays a guest cart until checkout; a guest cart id in the browser gives read access to that cart's email and address (Medusa default). Decide whether to change either. |
+| Manual acceptance | Shop, footer and policy pages, RD-6 and account page: real touch, screen reader, native zoom, Firefox and Safari, and the two separate outage retries (`docs/reviews/storefront-rd6-regression.md`). |
+| Real Redis cache check | Edit a product in Admin against a real Redis and confirm the next `/store/products` read shows it. No test covers this. |
 
 ## Open tasks
 
@@ -34,10 +37,18 @@ Open work and owner decisions only. Claim a task (Owner, Status) before editing 
 | SF 8: payment choice and failure messages | - | blocked | Needs Paymob. |
 | SF 9: order detail and tracking page | - | blocked | Needs Bosta tracking. |
 | SF 10: Arabic/RTL pass | - | blocked | Needs the real catalog. |
+| Admin-managed selection for the Trending Products strip | - | open | Requested by Seif, not built: the home page passes the general product list to `TrendingNow`. |
+| Homepage critique F1, F2 | - | check first | F1: "Most-loved at Vi2" wording claims popularity. F2: `ProductCard` does not use the result of `addItem`. |
+| Remove the shop-link `prefetch={false}` workaround (N1) | - | after the next Next.js upgrade | `components/LocaleLink.tsx`. Keep only if category and search page titles still go stale. |
+| Sign-up email verification | - | needs Seif's go | Today anyone can register with an address they do not own. |
+| "Your email was changed" notice after confirmation | - | check first | The old address is told when a change is requested. |
+| Products without a photo (`claude/empty-image`) | - | check first | PR #14 was closed without merging. Confirm whether anything in it is still needed. |
 
 ## Before launch
 
 Deployment steps and backups: `docs/DEPLOYMENT.md`. Personal-data licence: Egypt's PDPL may require a licence and a registered data protection officer before launch; ask a lawyer.
+
+Also needed: an edge rate-limit policy for the public catalog reads (`CATALOG-CONTRACT.md`), and production hosting (Coolify, Cloudflare proxy, domains, PostgreSQL, Redis).
 
 ## Architecture debt
 
@@ -55,6 +66,7 @@ Not reviewed in depth: `CreateAccountClient.tsx`, `GlobalSearch.tsx`, `cart-prov
 | Login is email and password only. Phone OTP and OAuth 2 are Phase 2. | 2026-10-06 |
 | One Claude session reviews; every other session is an author. Replaces the Claude/GPT split. See `AGENTS.md` section 6. | 2026-12-21 |
 | Code follows clean architecture and SOLID as written in `AGENTS.md` section 4.1. | 2026-10-06 |
+| One review per task, never batched. An author does not start the next task until the current one is merged or Seif says otherwise. | 2026-10-06 |
 | Quick-variant merged with R3-1 and R3-2 accepted as known limitations; no further changes. | 2026-10-06 |
 | Superseded on 2026-11-01: Odoo is parked and Medusa holds stock until it returns. Managers may change `manage_inventory` and `allow_backorder` through direct edits and CSV imports, and may edit stock quantities, inventory items and their variant links. Hand-editing reservations and stock locations stays admin only. | 2026-10-06; amended 2026-11-01 |
 | Passwords for staff and customers: at least 8 characters, nothing more. | 2026-10-06 |

@@ -18,8 +18,9 @@ Nothing below has been run on staging or production. Local `vi2_dev` already has
 | 10 | After release | Manual checks: edit a category translation in Admin as staff; switch language as a signed-in customer with items in the cart; guest checkout offers one 70 EGP delivery option; a signed-in customer's order appears in My orders; signing out empties the cart; the EDA box saves on a product in Admin; Admin order export is refused. | The first two were not exercised by GPT or Claude; the checkout ones are covered by HTTP tests, not by a live run on that environment. |
 | 11 | Before launch | Native Arabic speaker reviews the 38 labels (`apps/backend/src/lib/wellness-categories.ts`). | Owner task. |
 | 12 | Before the first deploy that includes Core 3 (R2) | Set `S3_FILE_URL`, `S3_BUCKET`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` for that environment's bucket. | The backend refuses to start in production without them. Production bucket `vi2-media` with a custom domain; bucket CORS allows `GET`, `PUT` from the admin's address; the storefront must allow the image host (set `NEXT_PUBLIC_MEDIA_URL`). Core 3 is now in full-stack. |
+| 12b | With the R2 buckets (row 12) | In Cloudflare, add a lifecycle rule on each bucket that deletes objects under `imports/` after 7 days. | `apps/backend/src/lib/media.ts` relies on it; without it uploaded CSV files stay for good. |
 | 13 | Before customers can receive email | Set `RESEND_API_KEY` and `RESEND_FROM` (a sender on the domain verified in Resend). | Without them password resets and order emails are not delivered in production. |
-| 14 | Always | Production checkout stays disabled until Paymob and Bosta are released. Odoo is parked and no longer blocks it (2026-11-01). | See "Open: blocked". |
+| 14 | Always | Production checkout stays disabled until Paymob and Bosta are released. Odoo is parked and no longer blocks it (2026-11-01). | See "Waiting on Seif or the client" in `WORKBOARD.md`. |
 | 15 | After the backend release that includes `claude/merchandising` | `... exec src/scripts/setup-health-goal-tags.ts` | Creates the six health goal tags. Safe to rerun. |
 | 16 | With the backend release that includes `claude/product-search` | `... db:migrate` (or `... db:migrate:search` alone), then start the backend | Creates the product search index; it fills on start. Check Admin → Settings → Search indexes shows it ready. The server must run in `shared` or `worker` mode for the fill and nightly rebuild. |
 | 17 | Before launch, on the production server | Create a private R2 bucket `vi2-backups`: no public address, no CORS, and its own API token with Object Read & Write on that bucket only. | Separate from the image bucket and its key, so a leaked image key cannot touch backups. Seif decided 2026-11-04 to add backups; none exist yet. |
@@ -107,5 +108,3 @@ The dry run identifies matched categories but is not a field-by-field diff.
   intact. Missing Arabic text falls back to English with a development warning.
   Seif must decide whether to translate it, reorganize it, or change its visibility
   through native Admin. Do not delete it merely to show exactly five roots.
-- Legacy screens still use the contained translation compatibility path. Full
-  checkout/account/description translation remains a separate approved follow-up.

@@ -45,3 +45,12 @@ Unmerged branches hold items that are not on either board: `claude/redis-dev` (S
 Decision table rows other than the two changed; Paymob/Bosta/Odoo, VAT, R2, Resend, CART-5, Core 4 and SF rows; deploy rows 1-16 plus backup rows 17-20; the RD-5 release gate; the cache rules in `ARCHITECTURE.md`; layering and placement tables; the Next.js generated block. Links to the moved files point to `archive/`.
 
 Not run: tests, typecheck, lint (docs only) and the README setup steps. The app `AGENTS.md` and `SECURITY.md` were compared by reading, not line by line by tool.
+
+## Author response
+
+- **B1:** fixed, `docs/DEPLOYMENT.md` row 12b.
+- **S1, S2:** fixed in `AGENTS.md` sections 1 and 4.1.
+- **S3:** restored in "Decided", with "Claude" reworded to "an author". Seif can retire it.
+- **S4:** all added to `docs/WORKBOARD.md`.
+- **Nits:** all four fixed. The questionnaire behind the Paymob, Bosta and Odoo pointer is not in git, so `AGENTS.md` says so.
+- **Unmerged boards:** added the real Redis check, sign-up email verification, production hosting, the email-changed notice and, from checking PR #14 (closed, not merged), the empty-image item. The rest of `claude/workboard-cleanup-2` duplicates rows already on the board or finished work.
