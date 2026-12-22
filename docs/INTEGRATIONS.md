@@ -68,13 +68,13 @@ Do not hard-code undocumented statuses. Verify current provider documentation be
 
 Shipment creation must be idempotent where duplicate requests are possible.
 
-## Meilisearch
+## Search
 
-Meilisearch is a derived search index.
+Medusa's Search module on PostgreSQL (`apps/backend/src/search/product.ts`). No Meilisearch. The index is derived data: a search failure must not corrupt commerce data. Contract: `CATALOG-CONTRACT.md`.
 
-It must tolerate retries, duplicate indexing events, temporary downtime, and reindexing.
+## Email (Resend)
 
-Search failure must not corrupt commerce data.
+`apps/backend/src/modules/resend-notification`, on when `RESEND_API_KEY` and `RESEND_FROM` are set. Sends invites, password resets, email-change links and order emails.
 
 ## Storage
 

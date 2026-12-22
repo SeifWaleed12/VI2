@@ -26,7 +26,7 @@ Test:
 - Medusa ↔ Odoo
 - Medusa ↔ Paymob
 - Medusa ↔ Bosta
-- Medusa ↔ Meilisearch
+- Medusa ↔ PostgreSQL search index
 
 ## E2E
 
@@ -79,6 +79,6 @@ If a test is wrong, fix it and document why.
 
 ## Validation
 
-Use repository-configured commands for unit, integration, E2E, type, lint, and build checks.
+Commands are in `AGENTS.md` section 5. There is no E2E suite; critical flows are covered by the HTTP specs in `apps/backend/integration-tests/http`.
 
 If validation cannot run, report exactly what was not run, why, and what was verified instead.
