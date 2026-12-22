@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { absoluteBase, escapeHtml } from "./email-html"
+import { brandedEmail } from "./email-layout"
 
 export type EmailChange = { customer_id: string, from: string, to: string, credential_stamp: string }
 // When the link was made (ms); a link older than the customer's last email
@@ -45,20 +46,40 @@ export function confirmEmailUrl(storefrontUrl: string | undefined, token: string
 // Sent to the new address: the link that makes the change.
 export function confirmEmailContent(url: string) {
   return {
-    subject: "Confirm your new email for Vi2",
-    text: `Confirm this email address for your Vi2 account:\n${url}\n\nThe link expires in ${EMAIL_CHANGE_LINK_MINUTES} minutes. If you did not ask for this, ignore this email; nothing changes.`,
-    html: `<p>Confirm this email address for your Vi2 account.</p>`
-      + `<p><a href="${escapeHtml(url)}">Confirm my new email</a></p>`
-      + `<p>The link expires in ${EMAIL_CHANGE_LINK_MINUTES} minutes. If you did not ask for this, ignore this email; nothing changes.</p>`,
+    subject: "Vi2: confirm your new email | تأكيد بريدك الإلكتروني الجديد",
+    text: `أكّد هذا البريد الإلكتروني لحسابك في Vi2:\n${url}\n\nتنتهي صلاحية الرابط خلال ${EMAIL_CHANGE_LINK_MINUTES} دقيقة. إذا لم تطلب ذلك، فتجاهل هذه الرسالة؛ لن يتغير شيء.`
+      + `\n\nConfirm this email address for your Vi2 account:\n${url}\n\nThe link expires in ${EMAIL_CHANGE_LINK_MINUTES} minutes. If you did not ask for this, ignore this email; nothing changes.`,
+    html: brandedEmail({
+      arabic: {
+        title: "تأكيد بريدك الإلكتروني الجديد",
+        lines: ["أكّد هذا البريد الإلكتروني لحسابك في Vi2.", `تنتهي صلاحية الرابط خلال ${EMAIL_CHANGE_LINK_MINUTES} دقيقة. إذا لم تطلب ذلك، فتجاهل هذه الرسالة؛ لن يتغير شيء.`],
+        action: { label: "تأكيد البريد الجديد", url },
+      },
+      english: {
+        title: "Confirm your new email",
+        lines: ["Confirm this email address for your Vi2 account.", `The link expires in ${EMAIL_CHANGE_LINK_MINUTES} minutes. If you did not ask for this, ignore this email; nothing changes.`],
+        action: { label: "Confirm my new email", url },
+      },
+    }),
   }
 }
 
 // Sent to the current address, so the owner notices a change they did not ask for.
 export function emailChangeNoticeContent(newEmail: string) {
+  const address = `<strong dir="ltr">${escapeHtml(newEmail)}</strong>`
   return {
-    subject: "Your Vi2 email change was requested",
-    text: `Someone asked to change your Vi2 account email to ${newEmail}. It changes only after the link sent to that address is opened.\n\nIf this was not you, change your password now.`,
-    html: `<p>Someone asked to change your Vi2 account email to <strong>${escapeHtml(newEmail)}</strong>. It changes only after the link sent to that address is opened.</p>`
-      + `<p>If this was not you, change your password now.</p>`,
+    subject: "Vi2: your email change was requested | طلب تغيير بريدك الإلكتروني",
+    text: `طلب شخص ما تغيير البريد الإلكتروني لحسابك في Vi2 إلى ${newEmail}. لن يتغير البريد إلا بعد فتح الرابط المرسل إلى العنوان الجديد.\n\nإذا لم تكن أنت، فغيّر كلمة المرور الآن.`
+      + `\n\nSomeone asked to change your Vi2 account email to ${newEmail}. It changes only after the link sent to that address is opened.\n\nIf this was not you, change your password now.`,
+    html: brandedEmail({
+      arabic: {
+        title: "طلب تغيير بريدك الإلكتروني",
+        lines: [`طلب شخص ما تغيير البريد الإلكتروني لحسابك في Vi2 إلى ${address}. لن يتغير البريد إلا بعد فتح الرابط المرسل إلى العنوان الجديد.`, "إذا لم تكن أنت، فغيّر كلمة المرور الآن."],
+      },
+      english: {
+        title: "Your email change was requested",
+        lines: [`Someone asked to change your Vi2 account email to ${address}. It changes only after the link sent to that address is opened.`, "If this was not you, change your password now."],
+      },
+    }),
   }
 }

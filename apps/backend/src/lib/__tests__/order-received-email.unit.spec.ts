@@ -39,7 +39,7 @@ it("adds up: subtotal minus discount plus delivery is the total, for item and de
 it("escapes what the shopper typed", () => {
   const { html } = orderReceivedContent({ ...order, shipping_address: { first_name: "<b>Sara</b>", address_1: "<img src=x>", city: "Cairo" } })
   expect(html).not.toContain("<b>Sara")
-  expect(html).not.toContain("<img")
+  expect(html).not.toContain("<img src=x")
   expect(html).toContain("&lt;b&gt;Sara&lt;/b&gt;")
 })
 
