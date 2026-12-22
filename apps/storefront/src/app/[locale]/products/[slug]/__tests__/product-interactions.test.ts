@@ -22,6 +22,7 @@ jest.mock("react", () => ({
   },
 }));
 jest.mock("../ProductDetail.module.css", () => ({ __esModule: true, default: new Proxy({}, { get: (_, key) => String(key) }) }));
+jest.mock("../Pack.module.css", () => ({ __esModule: true, default: new Proxy({}, { get: (_, key) => String(key) }) }));
 jest.mock("@/components/CatalogImage", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/components/VariantSelector", () => ({ __esModule: true, default: () => null }));
 jest.mock("lucide-react", () => new Proxy({}, { get: () => () => null }));
