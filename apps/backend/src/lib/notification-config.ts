@@ -14,6 +14,8 @@ import { MedusaError } from "@medusajs/framework/utils"
 export function notificationModule(env: NodeJS.ProcessEnv = process.env) {
   const apiKey = env.RESEND_API_KEY?.trim()
   const from = env.RESEND_FROM?.trim()
+  // Optional: where customer replies go, since the sender is a no-reply address.
+  const replyTo = env.RESEND_REPLY_TO?.trim()
   if (Boolean(apiKey) !== Boolean(from)) {
     throw new MedusaError(MedusaError.Types.INVALID_DATA, "Set both RESEND_API_KEY and RESEND_FROM, or neither.")
   }
@@ -32,7 +34,7 @@ export function notificationModule(env: NodeJS.ProcessEnv = process.env) {
           ? [{
             resolve: "./src/modules/resend-notification",
             id: "resend",
-            options: { channels: ["email"], api_key: apiKey, from },
+            options: { channels: ["email"], api_key: apiKey, from, ...(replyTo ? { reply_to: replyTo } : {}) },
           }]
           : []),
       ],
