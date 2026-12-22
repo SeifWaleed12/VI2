@@ -82,7 +82,8 @@ npm run test:integration:modules
 ## 6. How we work
 
 - One Claude session is the reviewer. Every other session is an author. The reviewer does not edit the author's code.
-- Authors work on `claude/<task>` from `origin/full-stack`, never on `full-stack` or `main`. `full-stack` is the main branch.
+- A task that changes files starts in your own worktree, on `claude/<task>` from a freshly fetched `origin/full-stack`, without being asked. Never switch the main `vi2` folder's branch. `full-stack` is the main branch; never commit to it or to `main`.
+- After the merge, check the worktree has nothing uncommitted, unpushed or linked, then ask Seif before removing it.
 - When done: run the checks, commit only your files, write `docs/reviews/<task>.md` (branch, base commit, commits, checks, what was not checked, data changed outside git, a prompt for the reviewer), push.
 - The reviewer writes `docs/reviews/<task>-review-<round>.md` on the same branch. The author fixes, answers in that file and pushes again.
 - Only Seif merges.
