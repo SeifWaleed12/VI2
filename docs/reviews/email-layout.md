@@ -55,3 +55,9 @@ Run from apps/backend: npm test, npm run typecheck, npm run lint.
 Write docs/reviews/email-layout-review-1.md (file:line, what goes wrong, blocker / should-fix /
 nit, smallest fix), commit only that file to claude/email-layout and push it.
 ```
+
+## Update: merged with the latest full-stack
+Seif asked for the branch to be full-stack plus the email work. `f55b610` merges
+`origin/full-stack` (`7f15083`, includes PRs #39 to #42), no conflicts, no package changes.
+The email code is unchanged since review 1. After the merge: backend 458/458 and storefront
+610/610 unit tests, both typechecks and backend lint clean. HTTP tests not rerun (CI runs them).
