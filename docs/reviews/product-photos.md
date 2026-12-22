@@ -1,0 +1,42 @@
+# Product photo list, and a nutrition label for each flavor
+
+- Branch `claude/product-photos`, base `b66f2ed` (`origin/full-stack`). Author: Claude.
+- Seif approved the per-flavor label with a note on 2026-12-22. The photo upload is not in this branch yet.
+
+## Commits
+1. `8ce2740`: `apps/backend/src/scripts/product-photos.json`, which photo belongs to which product and variant.
+2. `196ee2d`: the list matched to the corrected Opti-Men and Stomp sizes.
+3. `feat: show the chosen flavor's nutrition label`:
+   - A variant's public `metadata.nutrition_label_url` is shown instead of the product's label.
+   - Without one, the product's label is shown with a note when the product has several flavors.
+     The note names the flavor when a variant uses the same URL (`nutritionLabelFor`, `lib/product-variants.ts`).
+   - The Admin label route keeps a replaced or removed file while a variant still uses its URL.
+     Before, it would have deleted a file a flavor was showing.
+   - The photo list has a label per flavor. Damaged, blank and wrong-flavor labels are left out.
+4. This file.
+
+## Checks
+- Backend: 459 unit tests, typecheck and lint pass. HTTP `nutrition-label.spec.ts` passes, 5 tests.
+- Storefront: 611 tests, typecheck and lint pass. Jest's `testMatch` finds no tests in a folder under
+  `.claude`, so they were run with the same config and a `testRegex`.
+- Browser, `/en` and `/ar` product page of the Red Rex beef isolate: two flavors showed their own label,
+  the third the Vanilla label with the note. The label data was added by a local proxy, not the database.
+
+## Not checked
+- The other HTTP and module integration tests. The new hint line in the Admin widget was not opened in Admin.
+- No real photo has been uploaded to R2.
+
+## Known limits
+- Admin uploads one label per product. A flavor's own label is set by the import (or the variant's metadata).
+- A flavor's file is not deleted when that flavor's label changes (storage only).
+- The note text is in the page's `COPY` object like its other text, not in `i18n.ts`.
+
+## Data changed outside git
+- Dev database: Opti-Men sizes and size lines, Stomp from 25 to 26 servings (5 variants).
+- The same rows in Seif's import workbook, with a backup beside it.
+
+## Prompt for the reviewer
+Review `claude/product-photos` against `origin/full-stack`. Read `docs/reviews/product-photos.md` first.
+Check that the label route never deletes a file a variant shows, that the note appears only when the label
+may be for another flavor, and that unsafe URLs in variant metadata are ignored. Do not change code. Write
+findings to `docs/reviews/product-photos-review-1.md`.
