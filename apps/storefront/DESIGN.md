@@ -128,6 +128,10 @@ The palette uses warm neutrals rather than a saturated brand accent. Frontmatter
 - **White:** search surfaces and the light-button hover state.
 - **Border:** translucent ink for understated separation.
 
+### Pack colors (product page only)
+
+- The top of a product page, its buy bar and each similar-product tile take the color of the pack's flavor (`PACK_COLORS` in `src/lib/pack.ts`). Text on a pack color is always ink, never gray or red. A pack color is content, not an accent: do not use it on other pages or controls.
+
 **The Tonal Hierarchy Rule.** Use the incumbent warm neutral relationships to separate regions before adding new accent colors.
 
 ## Typography
