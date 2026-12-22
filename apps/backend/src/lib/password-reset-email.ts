@@ -1,5 +1,6 @@
 import type { ActorType } from "./login-attempts"
-import { absoluteBase, escapeHtml, tokenFingerprint } from "./email-html"
+import { absoluteBase, tokenFingerprint } from "./email-html"
+import { brandedEmail } from "./email-layout"
 
 export type ResetLinkTargets = {
   // Where the storefront is served, from STOREFRONT_URL.
@@ -26,10 +27,20 @@ export const resetEmailKey = (token: string) => `password-reset-email:${tokenFin
 // Medusa's reset token expires after 15 minutes.
 export function resetEmailContent(url: string) {
   return {
-    subject: "Reset your password",
-    text: `We received a request to reset your password.\n\nChoose a new password:\n${url}\n\nThe link expires in 15 minutes. If you did not ask for this, ignore this email; your password has not changed.`,
-    html: `<p>We received a request to reset your password.</p>`
-      + `<p><a href="${escapeHtml(url)}">Choose a new password</a></p>`
-      + `<p>The link expires in 15 minutes. If you did not ask for this, ignore this email; your password has not changed.</p>`,
+    subject: "Vi2: reset your password | إعادة تعيين كلمة المرور",
+    text: `تلقينا طلبًا لإعادة تعيين كلمة المرور الخاصة بك.\n\nاختر كلمة مرور جديدة:\n${url}\n\nتنتهي صلاحية الرابط خلال 15 دقيقة. إذا لم تطلب ذلك، فتجاهل هذه الرسالة؛ لم تتغير كلمة المرور.`
+      + `\n\nWe received a request to reset your password.\n\nChoose a new password:\n${url}\n\nThe link expires in 15 minutes. If you did not ask for this, ignore this email; your password has not changed.`,
+    html: brandedEmail({
+      arabic: {
+        title: "إعادة تعيين كلمة المرور",
+        lines: ["تلقينا طلبًا لإعادة تعيين كلمة المرور الخاصة بك.", "تنتهي صلاحية الرابط خلال 15 دقيقة. إذا لم تطلب ذلك، فتجاهل هذه الرسالة؛ لم تتغير كلمة المرور."],
+        action: { label: "اختر كلمة مرور جديدة", url },
+      },
+      english: {
+        title: "Reset your password",
+        lines: ["We received a request to reset your password.", "The link expires in 15 minutes. If you did not ask for this, ignore this email; your password has not changed."],
+        action: { label: "Choose a new password", url },
+      },
+    }),
   }
 }

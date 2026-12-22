@@ -1,4 +1,5 @@
 import { escapeHtml } from "./email-html"
+import { brandedEmail } from "./email-layout"
 
 export type ReceivedOrder = {
   id: string
@@ -52,20 +53,27 @@ export function orderReceivedContent(order: ReceivedOrder) {
   ].join("\n")
 
   const row = (label: string, value: string, bold = false) =>
-    `<tr><td style="padding:4px 0">${label}</td><td style="padding:4px 0;text-align:right${bold ? ";font-weight:700" : ""}">${escapeHtml(value)}</td></tr>`
-  const html = `<div style="font-family:Arial,sans-serif;color:#11110f;max-width:560px">`
-    + `<p dir="rtl" style="text-align:right">${name ? `أهلاً ${escapeHtml(name)}، ` : ""}استلمنا طلبك رقم <strong>#${escapeHtml(number)}</strong>. شكراً لاختيارك Vi2.</p>`
-    + `<p>${name ? `Hi ${escapeHtml(name)}, ` : ""}we've received your order <strong>#${escapeHtml(number)}</strong>. Thank you for shopping with Vi2.</p>`
-    + `<table style="width:100%;border-collapse:collapse;border-top:1px solid #ddd">`
-    + items.map((item) => row(`${item.quantity} × ${escapeHtml(item.name)}`, item.total)).join("")
-    + `</table><table style="width:100%;border-collapse:collapse;border-top:1px solid #ddd;margin-top:8px">`
-    + row("Subtotal / المجموع", money(order.original_item_total, currency))
-    + (discount > 0 ? row("Discount / الخصم", `-${money(discount, currency)}`) : "")
-    + row("Delivery / التوصيل", money(order.original_shipping_total, currency))
-    + row("Total / الإجمالي", money(order.total, currency), true)
-    + `</table>`
-    + (addressLine ? `<p>Delivery address / عنوان التوصيل:<br>${escapeHtml(addressLine)}</p>` : "")
-    + `</div>`
+    `<tr><td style="padding:6px 0">${label}</td><td style="padding:6px 0;text-align:right;white-space:nowrap${bold ? ";font-weight:700" : ""}">${escapeHtml(value)}</td></tr>`
+  const table = (rows: string) =>
+    `<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#11110f">${rows}</table>`
+  const reference = `<strong dir="ltr">#${escapeHtml(number)}</strong>`
+  const html = brandedEmail({
+    arabic: {
+      title: "تم استلام طلبك",
+      lines: [`${name ? `أهلاً ${escapeHtml(name)}، ` : ""}استلمنا طلبك رقم ${reference}. شكراً لاختيارك Vi2.`],
+    },
+    english: {
+      title: "Order received",
+      lines: [`${name ? `Hi ${escapeHtml(name)}, ` : ""}we've received your order ${reference}. Thank you for shopping with Vi2.`],
+    },
+    details: table(items.map((item) => row(`${item.quantity} × ${escapeHtml(item.name)}`, item.total)).join(""))
+      + `<div style="margin:8px 0;border-top:1px solid #ded9d2"></div>`
+      + table(row("Subtotal / المجموع", money(order.original_item_total, currency))
+        + (discount > 0 ? row("Discount / الخصم", `-${money(discount, currency)}`) : "")
+        + row("Delivery / التوصيل", money(order.original_shipping_total, currency))
+        + row("<strong>Total / الإجمالي</strong>", money(order.total, currency), true)
+        + (addressLine ? `<tr><td colspan="2" style="padding:16px 0 0;line-height:1.6">Delivery address / عنوان التوصيل:<br>${escapeHtml(addressLine)}</td></tr>` : "")),
+  })
 
   return { subject: `Vi2: order #${number} received | تم استلام طلبك #${number}`, text, html }
 }

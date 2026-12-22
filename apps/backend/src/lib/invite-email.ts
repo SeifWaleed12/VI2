@@ -1,4 +1,5 @@
 import { absoluteBase, escapeHtml, tokenFingerprint } from "./email-html"
+import { brandedEmail } from "./email-layout"
 
 type AdminLocation = { backendUrl?: string, path?: string }
 
@@ -18,13 +19,18 @@ export function inviteEmailKey(inviteId: string, token: string) {
   return `invite-email:${inviteId}:${tokenFingerprint(token)}`
 }
 
+// Staff only, so English only.
 export function inviteEmailContent(url: string, expiresAt: Date) {
   const expiry = expiresAt.toUTCString()
   return {
-    subject: "You have been invited to the store admin",
-    text: `You have been invited to the store admin.\n\nAccept the invite and choose your password:\n${url}\n\nThe link expires on ${expiry}.`,
-    html: `<p>You have been invited to the store admin.</p>`
-      + `<p><a href="${escapeHtml(url)}">Accept the invite and choose your password</a></p>`
-      + `<p>The link expires on ${escapeHtml(expiry)}.</p>`,
+    subject: "You have been invited to the Vi2 store admin",
+    text: `You have been invited to the Vi2 store admin.\n\nAccept the invite and choose your password:\n${url}\n\nThe link expires on ${expiry}.`,
+    html: brandedEmail({
+      english: {
+        title: "You have been invited to the Vi2 store admin",
+        lines: ["Accept the invite and choose your password.", `The link expires on ${escapeHtml(expiry)}.`],
+        action: { label: "Accept the invite", url },
+      },
+    }),
   }
 }
