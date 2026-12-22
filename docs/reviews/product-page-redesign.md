@@ -7,7 +7,7 @@ Requested by Seif on 2026-12-22: a full audit and a new, more engaging product p
 
 ## Audit of the old page
 
-Checked in the running app at 1440, 768, 375 and 320 px in English, and at 1440 and 375 px in Arabic, with the real dev catalog.
+Checked in the running app at 1440 and 375 px in English and 375 px in Arabic, with the real dev catalog, and by reading the code.
 
 | # | Severity | Finding | Now |
 |---|---|---|---|
