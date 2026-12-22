@@ -901,7 +901,8 @@
       "004_packshot_3775-v4-left.png"
     ],
     "nutrition_label": {
-      "file": "002_packshot_3775-v4-right.png"
+      "file": "002_packshot_3775-v4-right.png",
+      "second_file": "003_packshot_3775-v4-right202.png"
     },
     "variants": [],
     "notes": []

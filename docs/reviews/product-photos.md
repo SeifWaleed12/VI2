@@ -29,6 +29,8 @@
 ## Known limits
 - Admin uploads one label per product. A flavor's own label is set by the import (or the variant's metadata).
 - A flavor's file is not deleted when that flavor's label changes (storage only).
+- Daily Vits (product 33) has its table split over two photos (`file` and `second_file` in the map). The import
+  must join them into one label image; the product page shows only one.
 - The note text is in the page's `COPY` object like its other text, not in `i18n.ts`.
 
 ## Data changed outside git
