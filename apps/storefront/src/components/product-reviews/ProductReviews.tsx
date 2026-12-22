@@ -52,6 +52,8 @@ export default function ProductReviews({ productId, locale, initial }: Props) {
   }, [writing, own.busy, authLoading]);
   const number = (value: number) => new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-EG", { maximumFractionDigits: 1 }).format(value);
   const summary = reviews.page?.summary;
+  // Nothing to filter, sort or list yet.
+  const noReviews = summary?.count === 0 && !reviews.loading && !reviews.error;
   const page = Math.floor(reviews.query.offset / 10) + 1;
   const pageCount = Math.max(1, Math.ceil((reviews.page?.count ?? 0) / 10));
   const signIn = () => {
@@ -93,7 +95,7 @@ export default function ProductReviews({ productId, locale, initial }: Props) {
           </div>
         </> : !reviews.error && !reviews.loading ? <><h3>{copy.empty}</h3><p className={styles.muted}>{copy.emptyHint}</p></> : <p className={styles.muted}>{reviews.loading ? copy.loading : copy.unavailable}</p>}
       </aside>
-      <div className={styles.listColumn}>
+      {!noReviews && <div className={styles.listColumn}>
         <div className={styles.controls}>
           <label className={styles.control}>{copy.ratingFilter}
             <select value={reviews.query.rating ?? ""} onChange={event => void reviews.load({ ...reviews.query, rating: event.target.value ? Number(event.target.value) : undefined, offset: 0 })}>
@@ -127,7 +129,7 @@ export default function ProductReviews({ productId, locale, initial }: Props) {
             <button className={styles.secondary} disabled={reviews.query.offset + 10 >= reviews.page.count} onClick={() => changePage(reviews.query.offset + 10)}>{copy.next}</button>
           </nav>}
         </>}
-      </div>
+      </div>}
     </div>
   </section>;
 }

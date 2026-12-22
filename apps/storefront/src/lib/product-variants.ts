@@ -30,6 +30,17 @@ export function initialSelection(options: ProductOption[], variants: ProductVari
   }));
 }
 
+export const isFlavorOption = (title: string) => /^flavou?rs?$/i.test(title.trim());
+
+// What each choice of an option costs while the other choices stay as they are,
+// in the order of its values (0: no such variant). Empty when every choice
+// costs the same, so only an option that changes the price shows prices.
+export function choicePrices(option: ProductOption, variants: ProductVariant[], selection: Record<string, string>): number[] {
+  const prices = option.values.map((value) =>
+    variants.find((variant) => matchesSelection(variant, { ...selection, [option.title]: value }))?.price ?? 0);
+  return new Set(prices.filter((price) => price > 0)).size > 1 ? prices : [];
+}
+
 // Options shown in the picker: any with a real choice, and a single choice too
 // (pre-selected) so shoppers see the flavor and servings without scrolling.
 // A lone size not given in servings (e.g. "100 Capsules") is left out, by owner
@@ -46,5 +57,5 @@ export function pickerOptions(options: ProductOption[]): ProductOption[] {
     .map((option) => option.values.every((value) => Number.isFinite(count(value)) && unit(value) === unit(option.values[0]))
       ? { ...option, values: [...option.values].sort((a, b) => count(a) - count(b)) }
       : option)
-    .sort((a, b) => Number(/^flavou?rs?$/i.test(b.title.trim())) - Number(/^flavou?rs?$/i.test(a.title.trim())));
+    .sort((a, b) => Number(isFlavorOption(b.title)) - Number(isFlavorOption(a.title)));
 }

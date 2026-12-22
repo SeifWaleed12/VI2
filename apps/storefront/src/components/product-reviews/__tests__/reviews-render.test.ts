@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import ProductReviews from "../ProductReviews";
 import ReviewForm from "../ReviewForm";
+import { ProductReviewLink } from "../ProductReviewSection";
 import { ReviewStars } from "../ReviewStars";
 import { REVIEW_COPY } from "../copy";
 import type { ReviewPage } from "@/types/review";
@@ -31,6 +32,9 @@ it("shows a truthful empty state, not a zero-star rating", () => {
   const html = renderToString(createElement(ProductReviews, { productId: "p", locale: "en", initial: empty }));
   expect(html).toContain("No reviews yet");
   expect(html).not.toContain("0 out of 5");
+  // Nothing to filter or sort, and the invitation is said once.
+  expect(html).not.toContain(REVIEW_COPY.en.ratingFilter);
+  expect(html.split(REVIEW_COPY.en.emptyHint)).toHaveLength(2);
 });
 it("isolates review outages with retry", () => {
   const html = renderToString(createElement(ProductReviews, { productId: "p", locale: "ar", initial: null }));
@@ -63,4 +67,11 @@ it.each(["en", "ar"] as const)("keeps server markup independent of provider read
   expect(server).toContain(REVIEW_COPY[locale].accountLoading);
   expect(server).not.toContain(REVIEW_COPY[locale].signIn);
   expect(server).not.toContain(REVIEW_COPY[locale].yourReview);
+});
+
+it.each(["en", "ar"] as const)("says there are no reviews instead of counting zero in %s", async locale => {
+  const empty = { ...page, reviews: [], count: 0, summary: { ...page.summary, count: 0, average: null } };
+  const html = renderToString(await ProductReviewLink({ locale, data: Promise.resolve(empty) }));
+  expect(html).toContain(REVIEW_COPY[locale].empty);
+  expect(html).not.toContain(REVIEW_COPY[locale].reviewCount(0));
 });

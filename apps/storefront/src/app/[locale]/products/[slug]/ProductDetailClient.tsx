@@ -1,5 +1,4 @@
 "use client";
-import { categoryHref } from "@/lib/category-tree";
 
 import {
   BadgeCheck,
@@ -11,119 +10,35 @@ import {
   ShoppingBag,
   Truck,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 
+import CatalogImage from "@/components/CatalogImage";
 import Link from "@/components/LocaleLink";
 import VariantSelector from "@/components/VariantSelector";
-import { initialSelection, isPurchasableVariant, matchesSelection, pickerOptions } from "@/lib/product-variants";
 import { useCart } from "@/context/CartContext";
-import { isLowStock } from "@/lib/catalogMeta";
-import { listProducts } from "@/lib/medusa/services/products";
 import { useLanguage } from "@/context/LanguageContext";
-import { useLocaleRouter } from "@/hooks/use-locale-router";
-import type { Product, ProductOption, ProductVariant } from "@/types/product";
+import { useOutOfView } from "@/hooks/use-out-of-view";
+import { isLowStock } from "@/lib/catalogMeta";
+import { categoryHref } from "@/lib/category-tree";
+import { message, type MessageKey } from "@/lib/i18n";
+import { isFlavorOption, pickerOptions } from "@/lib/product-variants";
+import type { Product } from "@/types/product";
 
 import styles from "./ProductDetail.module.css";
-import CatalogImage from "@/components/CatalogImage";
+import { useProductPurchase } from "./use-product-purchase";
 
-// Product-page copy lives here so the shared dictionary stays with its owner.
-const COPY = {
-  en: {
-    breadcrumb: "Breadcrumb",
-    home: "Home",
-    shop: "Shop",
-    by: "By",
-    currency: "EGP",
-    priceUnavailable: "Price unavailable",
-    unavailable: "Not available",
-    inStock: "In stock",
-    lowStock: (left: number) => `Only ${left} in stock`,
-    outOfStock: "Out of stock",
-    unconfirmed: "Availability unconfirmed",
-    quantity: "Quantity",
-    decrease: "Decrease quantity",
-    increase: "Increase quantity",
-    addToCart: "Add to cart",
-    adding: "Adding…",
-    added: "Added to cart",
-    addFailed: "Could not add to cart. Please try again.",
-    soldOutNow: "Sorry, this just sold out.",
-    allInCart: (count: number) => count === 1 ? "You already have the last one in your cart." : `You already have all ${count} available in your cart.`,
-    onlyMore: (count: number) => `Only ${count} more available.`,
-    viewCart: "View cart",
-    buyNow: "Buy now",
-    share: "Share product",
-    photo: "Show photo",
-    linkCopied: "Link copied",
-    delivery: "Delivery across Egypt",
-    deliveryFee: "The delivery fee is shown at checkout, before you place the order.",
-    details: "Product details",
-    brand: "Brand",
-    categories: "Categories",
-    invalidSelection: "This combination is not available. Choose another option.",
-    optionUnavailable: "Unavailable",
-    eda: "EDA registration",
-    edaApproved: "EDA approved",
-    description: "Description",
-    noDescription: "No description yet.",
-    nutrition: "Nutrition facts",
-    nutritionAlt: "Nutrition facts label",
-    enlarge: "Tap to enlarge",
-    similar: "Similar products",
-    viewAll: "View all",
-  },
-  ar: {
-    breadcrumb: "مسار التصفح",
-    home: "الرئيسية",
-    shop: "المتجر",
-    by: "من",
-    currency: "ج.م",
-    priceUnavailable: "السعر غير متاح",
-    unavailable: "غير متاح",
-    inStock: "متوفر",
-    lowStock: (left: number) => `متبقي ${left} فقط في المخزون`,
-    outOfStock: "غير متوفر",
-    unconfirmed: "التوفر غير مؤكد",
-    quantity: "الكمية",
-    decrease: "تقليل الكمية",
-    increase: "زيادة الكمية",
-    addToCart: "أضف إلى السلة",
-    adding: "جارٍ الإضافة…",
-    added: "تمت الإضافة إلى السلة",
-    addFailed: "لم نتمكن من إضافة المنتج. حاول مرة أخرى.",
-    soldOutNow: "للأسف نفدت الكمية.",
-    allInCart: (count: number) => count === 1 ? "آخر قطعة موجودة في سلتك بالفعل." : `كل القطع المتاحة (${count}) موجودة في سلتك بالفعل.`,
-    onlyMore: (count: number) => `يمكنك إضافة ${count} فقط.`,
-    viewCart: "عرض السلة",
-    buyNow: "اشترِ الآن",
-    share: "مشاركة المنتج",
-    photo: "عرض الصورة",
-    linkCopied: "تم نسخ الرابط",
-    delivery: "توصيل لكل مصر",
-    deliveryFee: "تظهر رسوم التوصيل في صفحة الدفع قبل تأكيد الطلب.",
-    details: "تفاصيل المنتج",
-    brand: "الماركة",
-    categories: "الأقسام",
-    invalidSelection: "هذا الاختيار غير متاح. جرّب نكهة أو حجمًا آخر.",
-    optionUnavailable: "غير متاح",
-    eda: "تسجيل هيئة الدواء المصرية",
-    edaApproved: "معتمد من هيئة الدواء",
-    description: "الوصف",
-    noDescription: "لا يوجد وصف بعد.",
-    nutrition: "القيم الغذائية",
-    nutritionAlt: "ملصق القيم الغذائية",
-    enlarge: "اضغط للتكبير",
-    similar: "منتجات مشابهة",
-    viewAll: "عرض الكل",
-  },
-};
-
-// Medusa gives products without real options one placeholder option.
-const isPlaceholderOption = (option: ProductOption) =>
-  option.title === "Default option" || option.values.every((value) => value === "Default option value");
+// A longer description gets its own section instead of the line under the title.
+const LEAD_MAX_LENGTH = 220;
 
 const formatPrice = (value: number) => new Intl.NumberFormat("en-EG", { maximumFractionDigits: 2 }).format(value);
 const shopHref = (category?: { id: string; handle: string }) => category ? categoryHref(category.id, category.handle) : "/shop";
+
+// The photo grows around the pointer, so small print on the pack can be read.
+function followPointer(event: PointerEvent<HTMLElement>) {
+  const box = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--zoom-x", `${((event.clientX - box.left) / box.width) * 100}%`);
+  event.currentTarget.style.setProperty("--zoom-y", `${((event.clientY - box.top) / box.height) * 100}%`);
+}
 
 export default function ProductDetailClient({
   product,
@@ -136,156 +51,92 @@ export default function ProductDetailClient({
   reviewContent?: ReactNode;
   reviewSummary?: ReactNode;
 }) {
-  const router = useLocaleRouter();
-  const { addItem, items, openCart } = useCart();
+  const { openCart } = useCart();
   const { language } = useLanguage();
-  const copy = COPY[language === "ar" ? "ar" : "en"];
+  const locale = language === "ar" ? "ar" : "en";
+  const text = (key: MessageKey, count?: number) => message(locale, key).replace("{count}", String(count));
+  const money = (value: number) => `${formatPrice(value)} ${text("nav.egp")}`;
 
-  const [picked, setQuantity] = useState(1);
-  // A variant's limit read fresh after Medusa refused an add.
-  const [fresh, setFresh] = useState<{ variantId?: string; limit?: number }>();
-  const [cartState, setCartState] = useState<"idle" | "pending" | "added" | "failed">("idle");
+  const {
+    options, variants, selectedOptions, selectedVariant, invalidSelection,
+    price, compareAtPrice, stock, inventoryKnown, priced, inStock, canBuy, soldOut,
+    inCart, addable, allInCart, fewerLeft, canAdd, maxQuantity, quantity, cartState,
+    setQuantity, selectOption, addToCart, buyNow,
+  } = useProductPurchase(product, locale);
+
   const [shareCopied, setShareCopied] = useState(false);
-  // The first photo slot shows the chosen flavor's own photo when it has one.
-  const photos = product.images ?? [product.image];
   const [photo, setPhoto] = useState(0);
-  const addInFlight = useRef(false);
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => {
-    if (resetTimer.current) clearTimeout(resetTimer.current);
-  }, []);
+  // The stage only moves in answer to a choice, never on page load.
+  const [stageChanged, setStageChanged] = useState(false);
+  const addButton = useRef<HTMLButtonElement>(null);
+  const addButtonOutOfView = useOutOfView(addButton);
 
-  const options = useMemo(
-    () => (product.options ?? []).filter((option) => !isPlaceholderOption(option)),
-    [product.options],
-  );
   const choices = pickerOptions(options);
   const fixedOptions = options.filter((option) => option.values.length === 1 && !choices.some((choice) => choice.title === option.title));
-  const variants: ProductVariant[] = useMemo(() => product.variants ?? [], [product.variants]);
-
-  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() =>
-    initialSelection(options, variants),
-  );
-
-  const selectedVariant = useMemo(
-    () => options.length === 0
-      ? variants.find(isPurchasableVariant) ?? variants[0]
-      : variants.find((variant) => matchesSelection(variant, selectedOptions)),
-    [options.length, variants, selectedOptions],
-  );
-  const invalidSelection = variants.length > 0 && !selectedVariant;
+  // The first photo slot shows the chosen flavor's own photo when it has one.
+  const photos = product.images ?? [product.image];
   const shownPhoto = (photo === 0 && selectedVariant?.image) || photos[photo] || product.image;
-  const price = variants.length ? selectedVariant?.price ?? 0 : product.price;
-  const compareAtPrice = variants.length ? selectedVariant?.compareAtPrice : product.compareAtPrice;
-  const stock = variants.length ? selectedVariant?.stock ?? 0 : product.stock;
-  const inventoryKnown = variants.length ? selectedVariant?.inventoryKnown : product.inventoryKnown;
-  const priced = Number.isFinite(price) && price > 0;
-  const inStock = !invalidSelection && (selectedVariant ? (selectedVariant.inStock ?? stock > 0) : product.inStock === true);
-  const canBuy = priced && inStock;
-  // What the cart may still take: Medusa's limit (or the fresh one) less what
-  // it already holds of this variant. No limit means up to 10 at a time.
-  const variantId = selectedVariant?.id ?? product.variantId;
-  const limit = fresh && fresh.variantId === variantId ? fresh.limit : (variants.length ? selectedVariant?.maxQuantity : product.maxQuantity);
-  const inCart = items.reduce((sum, item) => (item.product.variantId === variantId ? sum + item.quantity : sum), 0);
-  const addable = limit === undefined ? 10 : Math.max(0, limit - inCart);
-  const soldOut = limit === 0;
-  const allInCart = !soldOut && inCart > 0 && addable === 0;
-  const canAdd = canBuy && !soldOut && addable > 0;
-  const maxQuantity = Math.max(1, Math.min(addable, 10));
-  const quantity = Math.min(picked, maxQuantity);
-  const stockNote = !canBuy ? "" : soldOut ? copy.soldOutNow : allInCart ? copy.allInCart(inCart)
-    : fresh?.variantId === variantId && addable < picked ? copy.onlyMore(addable) : "";
+  const flavor = options.find((option) => isFlavorOption(option.title));
+  const stageTitle = (flavor ? selectedOptions[flavor.title] : Object.values(selectedOptions)[0]) || product.name;
+  const contents = selectedVariant?.description;
 
-  const availability = invalidSelection ? copy.invalidSelection : !inStock || soldOut
-    ? (inventoryKnown === false ? copy.unconfirmed : copy.outOfStock)
-    : isLowStock(stock)
-      ? copy.lowStock(stock)
-      : copy.inStock;
+  const optionLabel = (title: string) =>
+    isFlavorOption(title) ? text("pdp.flavor") : title.trim().toLowerCase() === "size" ? text("pdp.size") : title;
+
+  const stockNote = !canBuy ? ""
+    : soldOut ? text("pdp.soldOutNow")
+      : allInCart ? (inCart === 1 ? text("pdp.lastInCart") : text("pdp.allInCart", inCart))
+        : fewerLeft ? text("pdp.onlyMore", addable) : "";
+  const availability = invalidSelection ? text("pdp.invalidSelection")
+    : !inStock || soldOut ? text(inventoryKnown === false ? "pdp.unconfirmed" : "pdp.outOfStock")
+      : isLowStock(stock) ? text("pdp.lowStock", stock) : text("pdp.inStock");
+  const priceText = priced ? money(price) : text("pdp.priceUnavailable");
+  const addLabel = !canBuy || soldOut
+    ? (invalidSelection ? text("pdp.unavailable") : !priced ? text("pdp.priceUnavailable") : availability)
+    : text(cartState === "pending" ? "pdp.adding" : cartState === "added" ? "pdp.added" : "pdp.addToCart");
 
   const firstCategory = product.categories?.[0];
+  const brandHref = product.brandId ? `/shop?brand_id=${encodeURIComponent(product.brandId)}` : null;
+  const brandName = brandHref ? <Link href={brandHref} className={styles.textLink}>{product.brand}</Link> : product.brand;
+  const longDescription = product.description.length > LEAD_MAX_LENGTH;
 
   const facts: { label: string; value: ReactNode }[] = [
-    ...(product.brand ? [{ label: copy.brand, value: product.brand }] : []),
+    ...(contents ? [{ label: text("pdp.contents"), value: <bdi>{contents}</bdi> }] : []),
+    ...choices.map((option) => ({ label: optionLabel(option.title), value: <bdi>{selectedOptions[option.title]}</bdi> })),
+    ...fixedOptions.map((option) => ({ label: optionLabel(option.title), value: <bdi>{option.values[0]}</bdi> })),
+    ...(product.brand ? [{ label: text("pdp.brand"), value: brandName }] : []),
     ...(product.categories?.length
       ? [{
-          label: copy.categories,
-          value: (
-            <span className={styles.chips}>
-              {product.categories.map((category) => (
-                <Link key={category.id} href={shopHref(category)} className={styles.chip}>
-                  {category.name}
-                </Link>
-              ))}
-            </span>
-          ),
+          label: text("pdp.categories"),
+          value: product.categories.map((category) => (
+            <Link key={category.id} href={shopHref(category)} className={styles.textLink}>{category.name}</Link>
+          )),
         }]
       : []),
-    ...fixedOptions.map((option) => ({ label: option.title, value: option.values[0] })),
-
     // Seif (2026-10-24): only the approval is shown, never the registration number.
     ...(product.eda?.approved
       ? [{
-          label: copy.eda,
+          label: text("pdp.eda"),
           value: (
             <span className={styles.edaBadge}>
-              <BadgeCheck size={16} strokeWidth={1.6} aria-hidden="true" />
-              {copy.edaApproved}
+              <BadgeCheck size={18} strokeWidth={1.6} aria-hidden="true" />
+              {text("pdp.edaApproved")}
             </span>
           ),
         }]
       : []),
   ];
 
-  function selectOption(title: string, value: string) {
-    setSelectedOptions((current) => ({ ...current, [title]: value }));
-    setQuantity(1);
+  function choose(title: string, value: string) {
+    selectOption(title, value);
     setPhoto(0);
+    setStageChanged(true);
   }
 
-  // Adds the selected variant; Buy now does it quietly and goes to checkout,
-  // so the order, its totals and any promo code all use the one cart.
-  async function addSelected(buyNow: boolean) {
-    if (!canAdd || addInFlight.current) return;
-    addInFlight.current = true;
-    if (resetTimer.current) clearTimeout(resetTimer.current);
-    setCartState("pending");
-    try {
-      const selected = {
-        ...product,
-        variantId: selectedVariant?.id ?? product.variantId,
-        price,
-        compareAtPrice,
-        size: selectedOptions.Size ?? product.size,
-        flavor: selectedOptions.Flavor ?? product.flavor,
-        stock,
-      };
-      const success = buyNow ? await addItem(selected, quantity, { quiet: true }) : await addItem(selected, quantity);
-      if (success && buyNow) return router.push("/checkout");
-      if (!success && await stockChanged()) return setCartState("idle");
-      setCartState(success ? "added" : "failed");
-      if (success) resetTimer.current = setTimeout(() => setCartState("idle"), 1400);
-    } catch {
-      setCartState("failed");
-    } finally {
-      addInFlight.current = false;
-    }
+  function showPhoto(index: number) {
+    setPhoto(index);
+    setStageChanged(true);
   }
-
-  // After a refusal, reads this variant's stock fresh: when less is left than
-  // was asked for, the page says so instead of "try again".
-  async function stockChanged() {
-    try {
-      const { products } = await listProducts({ locale: language === "ar" ? "ar" : "en", id: [product.id], limit: 1, fresh: true });
-      const latest = products[0]?.variants?.find((variant) => variant.id === variantId)?.maxQuantity;
-      setFresh({ variantId, limit: latest });
-      return latest !== undefined && latest - inCart < quantity;
-    } catch {
-      return false;
-    }
-  }
-
-  const addToCart = () => addSelected(false);
-  const buyNow = () => addSelected(true);
 
   async function share() {
     try {
@@ -301,193 +152,208 @@ export default function ProductDetailClient({
     }
   }
 
-  const priceText = priced ? `${formatPrice(price)} ${copy.currency}` : copy.priceUnavailable;
-  const unavailableLabel = invalidSelection ? copy.unavailable : !priced ? copy.priceUnavailable : availability;
-
   return (
-    <>
-      <main className={styles.page} data-no-translate>
-        <div className={styles.shell}>
-          <nav className={styles.breadcrumbs} aria-label={copy.breadcrumb}>
-            <ol>
-              <li><Link href="/">{copy.home}</Link></li>
-              <li><ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" /><Link href="/shop">{copy.shop}</Link></li>
-              {firstCategory && (
-                <li><ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" /><Link href={shopHref(firstCategory)}>{firstCategory.name}</Link></li>
-              )}
-              <li><ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" /><span aria-current="page">{product.name}</span></li>
-            </ol>
-          </nav>
+    <main className={styles.page} data-no-translate>
+      <div className={styles.hero}>
+        <nav className={styles.breadcrumbs} aria-label={text("pdp.breadcrumb")}>
+          <ol>
+            <li><Link href="/">{text("pdp.home")}</Link></li>
+            <li><ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" /><Link href="/shop">{text("pdp.shop")}</Link></li>
+            {firstCategory && (
+              <li><ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" /><Link href={shopHref(firstCategory)}>{firstCategory.name}</Link></li>
+            )}
+            <li><ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" /><span aria-current="page">{product.name}</span></li>
+          </ol>
+        </nav>
 
-          <section className={styles.product}>
-            <div className={styles.head}>
-              {product.brand && <p className={styles.brand}>{copy.by} <strong>{product.brand}</strong></p>}
-              <h1 className={styles.title}>{product.name}</h1>
+        <div className={styles.gallery}>
+          <div className={styles.stage} data-changed={stageChanged || undefined}>
+            {product.badge && <span className={styles.badge}>{product.badge}</span>}
+            <button type="button" className={styles.shareButton} onClick={share} aria-label={text(shareCopied ? "pdp.linkCopied" : "pdp.share")}>
+              {shareCopied ? <Check size={18} strokeWidth={1.6} /> : <Share2 size={18} strokeWidth={1.6} />}
+            </button>
+            <div className={styles.photo} onPointerMove={followPointer}>
+              <CatalogImage
+                key={shownPhoto || stageTitle}
+                src={shownPhoto}
+                alt={product.name}
+                fetchPriority="high"
+                className={styles.image}
+                placeholderClassName={styles.poster}
+                placeholder={(
+                  <>
+                    <span className={styles.posterNote}>{text("pdp.noPhoto")}</span>
+                    <bdi className={styles.posterTitle}>{stageTitle}</bdi>
+                  </>
+                )}
+              />
+            </div>
+            {photos.length > 1 && (
+              <div className={styles.thumbs}>
+                {photos.map((src, index) => (
+                  <button key={src} type="button" className={styles.thumb} aria-pressed={index === photo}
+                    aria-label={`${text("pdp.photo")} ${index + 1} / ${photos.length}`} onClick={() => showPhoto(index)}>
+                    <CatalogImage src={src} alt="" className={styles.thumbImage} />
+                  </button>
+                ))}
+              </div>
+            )}
+            <span className={styles.srOnly} aria-live="polite">{shareCopied ? text("pdp.linkCopied") : ""}</span>
+          </div>
+        </div>
+
+        <div className={styles.panel}>
+          <div className={styles.head}>
+            <h1 className={styles.title} dir="auto">{product.name}</h1>
+            <div className={styles.byline}>
+              {product.brand && <p>{text("pdp.by")} <strong>{brandName}</strong></p>}
               {reviewSummary}
             </div>
+            {product.description && !longDescription && <p className={styles.lead} dir="auto">{product.description}</p>}
+            {contents && <p className={styles.contents} dir="auto">{contents}</p>}
+          </div>
 
-            <div className={styles.gallery}>
-              <div className={styles.stage}>
-                {product.badge && <span className={styles.badge}>{product.badge}</span>}
-                <button type="button" className={styles.shareButton} onClick={share} aria-label={shareCopied ? copy.linkCopied : copy.share}>
-                  {shareCopied ? <Check size={18} strokeWidth={1.6} /> : <Share2 size={18} strokeWidth={1.6} />}
-                </button>
-                <CatalogImage key={shownPhoto} src={shownPhoto} alt={product.name} className={styles.image} placeholderClassName={styles.imagePlaceholder} />
-              </div>
-              {photos.length > 1 && (
-                <div className={styles.thumbs}>
-                  {photos.map((src, index) => (
-                    <button key={src} type="button" className={styles.thumb} aria-pressed={index === photo}
-                      aria-label={`${copy.photo} ${index + 1} / ${photos.length}`} onClick={() => setPhoto(index)}>
-                      <CatalogImage src={src} alt="" className={styles.thumbImage} />
-                    </button>
-                  ))}
-                </div>
-              )}
-              <span className={styles.srOnly} aria-live="polite">{shareCopied ? copy.linkCopied : ""}</span>
-            </div>
+          {choices.length > 0 && (
+            <VariantSelector
+              options={choices}
+              variants={variants}
+              selectedOptions={selectedOptions}
+              onSelectOption={choose}
+              outOfStockLabel={text("pdp.optionUnavailable")}
+              optionLabel={optionLabel}
+              formatPrice={money}
+            />
+          )}
 
-            <div className={styles.options}>
-              {choices.length > 0 && (
-                <VariantSelector
-                  options={choices}
-                  variants={variants}
-                  selectedOptions={selectedOptions}
-                  onSelectOption={selectOption}
-                  outOfStockLabel={copy.optionUnavailable}
-                />
-              )}
-            </div>
-
-            <aside className={styles.buy} aria-label={product.name}>
+          <section className={styles.buy} aria-label={product.name}>
+            <div className={styles.offer}>
               <div className={styles.priceRow} role="status" aria-atomic="true">
                 <strong className={priced ? styles.price : styles.priceMissing}>{priceText}</strong>
                 {priced && compareAtPrice !== undefined && compareAtPrice > price && (
-                  <s className={styles.comparePrice}>{formatPrice(compareAtPrice)} {copy.currency}</s>
+                  <s className={styles.comparePrice}>{money(compareAtPrice)}</s>
                 )}
               </div>
               <p className={inStock && !soldOut ? styles.stock : styles.stockOut} role="status" aria-atomic="true">
                 <span className={styles.stockDot} aria-hidden="true" />
                 {availability}
               </p>
-
-              <div className={styles.buyRow}>
-                <div className={styles.quantity} role="group" aria-label={copy.quantity}>
-                  <button type="button" aria-label={copy.decrease} onClick={() => setQuantity(Math.max(1, quantity - 1))} disabled={!canAdd || quantity <= 1}>
-                    <Minus size={16} />
-                  </button>
-                  <output aria-live="polite">{quantity}</output>
-                  <button type="button" aria-label={copy.increase} onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))} disabled={!canAdd || quantity >= maxQuantity}>
-                    <Plus size={16} />
-                  </button>
-                </div>
-                <button type="button" className={styles.addButton} disabled={!canAdd || cartState === "pending"} onClick={addToCart}>
-                  {canBuy && (cartState === "added" ? <Check size={18} /> : <ShoppingBag size={18} />)}
-                  {!canBuy || soldOut ? unavailableLabel : cartState === "pending" ? copy.adding : cartState === "added" ? copy.added : copy.addToCart}
-                </button>
-              </div>
-              {cartState === "failed" && <p className={styles.error} role="alert">{copy.addFailed}</p>}
-              {stockNote && (
-                <p className={styles.stockNote} role="status">
-                  {stockNote}
-                  {inCart > 0 && <button type="button" onClick={openCart}>{copy.viewCart}</button>}
-                </p>
-              )}
-              <button type="button" className={styles.buyNow} disabled={!canAdd || cartState === "pending"} onClick={buyNow}>
-                {copy.buyNow}
-              </button>
-
-              <p className={styles.delivery}>
-                <Truck size={20} strokeWidth={1.5} aria-hidden="true" />
-                <span><strong>{copy.delivery}</strong>{copy.deliveryFee}</span>
-              </p>
-            </aside>
-
-            <div className={styles.info}>
-              {facts.length > 0 && (
-                <section className={styles.block} aria-labelledby="product-details">
-                  <h2 id="product-details" className={styles.blockTitle}>{copy.details}</h2>
-                  <dl className={styles.facts}>
-                    {facts.map((fact) => (
-                      <div key={fact.label}>
-                        <dt>{fact.label}</dt>
-                        <dd>{fact.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              )}
-
-              <section className={styles.block} aria-labelledby="product-description">
-                <h2 id="product-description" className={styles.blockTitle}>{copy.description}</h2>
-                {!product.description && !selectedVariant?.description ? (
-                  <p className={styles.muted}>{copy.noDescription}</p>
-                ) : (
-                  <>
-                    {product.description && <p className={styles.prose}>{product.description}</p>}
-                    {selectedVariant?.description && <p className={styles.prose}>{selectedVariant.description}</p>}
-                  </>
-                )}
-              </section>
-
-              {product.nutritionLabel && (
-                <section className={styles.block} aria-labelledby="product-nutrition">
-                  <h2 id="product-nutrition" className={styles.blockTitle}>{copy.nutrition}</h2>
-                  {/* The full-size photo in a new tab, where it can be zoomed to read the small print. */}
-                  <a href={product.nutritionLabel} target="_blank" rel="noopener" className={styles.nutritionLabel}>
-                    <CatalogImage src={product.nutritionLabel} alt={copy.nutritionAlt} loading="lazy" decoding="async" />
-                    <span className={styles.muted}>{copy.enlarge}</span>
-                  </a>
-                </section>
-              )}
             </div>
 
-          </section>
-
-          {reviewContent}
-
-          {similar.length > 0 && (
-            <section className={styles.similar} aria-labelledby="similar-products">
-              <div className={styles.similarHead}>
-                <h2 id="similar-products">{copy.similar}</h2>
-                <Link href={shopHref(firstCategory)} className={styles.viewAll}>
-                  {copy.viewAll}
-                  <ChevronRight size={16} strokeWidth={1.6} aria-hidden="true" />
-                </Link>
+            <div className={styles.buyRow}>
+              <div className={styles.quantity} role="group" aria-label={text("pdp.quantity")}>
+                <button type="button" aria-label={text("pdp.decrease")} onClick={() => setQuantity(Math.max(1, quantity - 1))} disabled={!canAdd || quantity <= 1}>
+                  <Minus size={16} />
+                </button>
+                <output aria-live="polite">{quantity}</output>
+                <button type="button" aria-label={text("pdp.increase")} onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))} disabled={!canAdd || quantity >= maxQuantity}>
+                  <Plus size={16} />
+                </button>
               </div>
-              <ul className={styles.similarGrid}>
-                {similar.map((item) => (
-                  <li key={item.id}>
-                    <Link href={`/products/${item.slug}`} className={styles.similarCard}>
-                      <div className={styles.similarStage}>
-                        <CatalogImage src={item.image} alt={item.name} loading="lazy" decoding="async" placeholderClassName={styles.imagePlaceholder} />
-                      </div>
-                      {item.brand && <span className={styles.similarBrand}>{item.brand}</span>}
-                      <span className={styles.similarName}>{item.name}</span>
-                      <span className={styles.similarPrice}>
-                        {item.price > 0 ? `${formatPrice(item.price)} ${copy.currency}` : copy.priceUnavailable}
-                      </span>
-                    </Link>
-                  </li>
+              <button ref={addButton} type="button" className={styles.addButton} disabled={!canAdd || cartState === "pending"} onClick={addToCart}>
+                {canBuy && (cartState === "added" ? <Check size={18} /> : <ShoppingBag size={18} />)}
+                {addLabel}
+              </button>
+              <button type="button" className={styles.buyNow} disabled={!canAdd || cartState === "pending"} onClick={buyNow}>
+                {text("pdp.buyNow")}
+              </button>
+            </div>
+            {cartState === "failed" && <p className={styles.error} role="alert">{text("pdp.addFailed")}</p>}
+            {stockNote && (
+              <p className={styles.stockNote} role="status">
+                {stockNote}
+                {inCart > 0 && <button type="button" onClick={openCart}>{text("pdp.viewCart")}</button>}
+              </p>
+            )}
+
+            <p className={styles.delivery}>
+              <Truck size={20} strokeWidth={1.5} aria-hidden="true" />
+              <span><strong>{text("pdp.delivery")}</strong> {text("pdp.deliveryFee")}</span>
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <div className={styles.shell}>
+        <div className={styles.label}>
+          {facts.length > 0 && (
+            <section className={styles.block} aria-labelledby="product-details">
+              <h2 id="product-details" className={styles.blockTitle}>{text("pdp.pack")}</h2>
+              <dl className={styles.facts}>
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
+            </section>
+          )}
+
+          {longDescription && (
+            <section className={styles.block} aria-labelledby="product-description">
+              <h2 id="product-description" className={styles.blockTitle}>{text("pdp.description")}</h2>
+              <p className={styles.prose} dir="auto">{product.description}</p>
+            </section>
+          )}
+
+          {product.nutritionLabel && (
+            <section className={styles.block} aria-labelledby="product-nutrition">
+              <h2 id="product-nutrition" className={styles.blockTitle}>{text("pdp.nutrition")}</h2>
+              {/* The full-size photo in a new tab, where it can be zoomed to read the small print. */}
+              <a href={product.nutritionLabel} target="_blank" rel="noopener" className={styles.nutritionLabel}>
+                <CatalogImage src={product.nutritionLabel} alt={text("pdp.nutritionAlt")} loading="lazy" decoding="async" />
+                <span>{text("pdp.enlarge")}</span>
+              </a>
             </section>
           )}
         </div>
-      </main>
 
-      <div className={styles.mobileBar} data-no-translate>
-        <div className={styles.mobileSummary}>
-          <span>{[...Object.values(selectedOptions), `${copy.quantity}: ${quantity}`].join(" · ")}</span>
-          <strong>{priced ? `${formatPrice(price * quantity)} ${copy.currency}` : copy.priceUnavailable}</strong>
-          {invalidSelection && <span>{copy.unavailable}</span>}
-        </div>
-        <button type="button" disabled={!canAdd || cartState === "pending"} onClick={addToCart}>
-          {!canBuy || soldOut ? unavailableLabel : cartState === "pending" ? copy.adding : cartState === "added" ? copy.added : copy.addToCart}
-        </button>
-        {cartState === "failed" && <p className={styles.mobileError} role="alert">{copy.addFailed}</p>}
-        {stockNote && <p className={styles.mobileError} role="status">{stockNote}</p>}
+        {reviewContent}
       </div>
-    </>
+
+      {similar.length > 0 && (
+        <section className={styles.similar} aria-labelledby="similar-products">
+          <div className={styles.shell}>
+            <div className={styles.similarHead}>
+              <h2 id="similar-products">{text("pdp.similar")}</h2>
+              <Link href={shopHref(firstCategory)} className={styles.viewAll}>
+                {text("pdp.viewAll")}
+                <ChevronRight size={16} strokeWidth={1.6} aria-hidden="true" />
+              </Link>
+            </div>
+            <ul className={styles.similarGrid}>
+              {similar.map((item) => (
+                <li key={item.id}>
+                  <Link href={`/products/${item.slug}`} className={styles.similarCard}>
+                    <div className={styles.similarStage}>
+                      <CatalogImage src={item.image} alt={item.name} loading="lazy" decoding="async"
+                        placeholderClassName={styles.similarPlaceholder} placeholder={item.name} />
+                    </div>
+                    {item.brand && <span className={styles.similarBrand}>{item.brand}</span>}
+                    <span className={styles.similarName}>{item.name}</span>
+                    <span className={styles.similarPrice}>
+                      {item.price > 0 ? money(item.price) : text("pdp.priceUnavailable")}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* Shown while the page's own Add to cart button is off screen. */}
+      <div className={styles.buyBar} inert={!addButtonOutOfView}>
+        <strong className={styles.buyBarName}>{product.name}</strong>
+        <div className={styles.buyBarSummary}>
+          <span dir="auto">{[...Object.values(selectedOptions), ...(quantity > 1 ? [`${text("pdp.quantity")}: ${quantity}`] : [])].join(" · ")}</span>
+          <strong>{priced ? money(price * quantity) : text("pdp.priceUnavailable")}</strong>
+          {invalidSelection && <span>{text("pdp.unavailable")}</span>}
+        </div>
+        <button type="button" disabled={!canAdd || cartState === "pending"} onClick={addToCart}>{addLabel}</button>
+        {cartState === "failed" && <p className={styles.buyBarNote} role="alert">{text("pdp.addFailed")}</p>}
+        {stockNote && <p className={styles.buyBarNote} role="status">{stockNote}</p>}
+      </div>
+    </main>
   );
 }

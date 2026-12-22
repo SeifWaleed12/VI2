@@ -1,15 +1,21 @@
-/* Product page (RD-4). Type uses the RD-0 roles in globals.css. */
+/* Product page. Type uses the shared roles in globals.css; ink, cream and paper only. */
 
 .page {
+  --gutter: max(32px, calc((100% - var(--page-width)) / 2));
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-ui);
 }
 
+.page ::selection {
+  color: var(--paper);
+  background: var(--ink);
+}
+
 .shell {
   width: min(calc(100% - 64px), var(--page-width));
   margin: 0 auto;
-  padding-bottom: 96px;
 }
 
 .srOnly {
@@ -21,19 +27,43 @@
   white-space: nowrap;
 }
 
-.muted {
-  margin: 0;
-  color: var(--text-muted);
+.textLink {
+  text-decoration: underline;
+  text-decoration-color: var(--stone);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.textLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Hero: a cream stage that runs to the window's edge, and the purchase beside it. */
+
+.hero {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr) minmax(0, 1fr) var(--gutter);
+}
+
+/* Breadcrumbs sit on the stage. */
+
+.breadcrumbs {
+  z-index: 1;
+  grid-area: 1 / 2;
+  align-self: start;
+  padding: 24px 72px 0 0;
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
 }
 
-/* Breadcrumbs */
-
-.breadcrumbs {
-  padding: 24px 0 28px;
-  font-size: var(--text-ui);
-  line-height: var(--leading-ui);
+[dir="rtl"] .breadcrumbs {
+  padding: 24px 0 0 72px;
 }
 
 .breadcrumbs ol {
@@ -55,10 +85,11 @@
 
 .breadcrumbs svg {
   flex: none;
-  color: var(--olive);
+  color: var(--olive-deep);
 }
 
 .breadcrumbs a {
+  padding-block: 4px;
   color: var(--text-muted);
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -72,70 +103,120 @@
 }
 
 .breadcrumbs [aria-current] {
-  max-width: 32ch;
+  max-width: 28ch;
   overflow: hidden;
-  color: var(--ink);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* Identity, choices and purchase actions share one desktop reading column. */
-.product {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-  grid-template-rows: auto auto 1fr auto;
-  grid-template-areas:
-    "gallery head"
-    "gallery options"
-    "gallery buy"
-    "info info";
-  align-items: start;
-  gap: 24px 64px;
-}
+/* Stage: stays in view while the choices beside it scroll. */
 
-.gallery { grid-area: gallery; min-width: 0; }
-.head { grid-area: head; min-width: 0; }
-.options { grid-area: options; min-width: 0; }
-.options:empty { display: none; }
-.info {
-  grid-area: info;
+.gallery {
+  grid-area: 1 / 1 / 2 / 3;
   min-width: 0;
-  margin-top: 24px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: subgrid;
+  background: var(--cream);
 }
-.buy { grid-area: buy; }
-
-/* Gallery */
 
 .stage {
-  position: relative;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
+  position: sticky;
+  top: 73px;
+  grid-column: 2;
+  min-width: 0;
+  height: clamp(560px, calc(100svh - 179px), 860px);
+  padding: 80px 32px 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+[dir="rtl"] .stage {
+  padding: 80px 0 32px 32px;
+}
+
+.photo {
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   background: var(--cream);
 }
 
+/* Multiply lets a white photo background melt into the cream. */
 .image {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 8%;
+  mix-blend-mode: multiply;
+  transition: transform 300ms var(--settle);
 }
 
-/* One row of thumbnails under the main photo; scrolls sideways when it overflows. */
+@media (hover: hover) and (pointer: fine) {
+  .photo:hover img.image {
+    cursor: zoom-in;
+    transform: scale(1.9);
+    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+  }
+}
+
+/* No photo: the chosen flavor or size, set like the front of a pack. */
+.poster {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px;
+  color: var(--ink);
+  background: var(--cream);
+  mix-blend-mode: normal;
+}
+
+.posterNote {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  text-transform: none;
+}
+
+.posterTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-brand-statement);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* The one authored movement: a new choice rises into the stage. */
+.stage[data-changed] :is(.image, .posterTitle) {
+  animation: settle 560ms var(--settle);
+}
+
+@keyframes settle {
+  from {
+    clip-path: inset(100% 0 0 0);
+    translate: 0 10%;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
 .thumbs {
+  flex: none;
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+  padding: 2px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
+  scrollbar-color: var(--stone) transparent;
 }
 
 .thumb {
@@ -143,40 +224,28 @@
   aspect-ratio: 1;
   padding: 0;
   border: 1px solid var(--border);
-  background: var(--cream);
+  background: var(--cream-soft);
   cursor: pointer;
   scroll-snap-align: start;
+  transition: border-color 150ms ease;
 }
 
+.thumb:hover { border-color: var(--ink); }
 .thumb[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.thumb:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .thumbImage {
   width: 100%;
   height: 100%;
   object-fit: contain;
   padding: 6px;
-}
-
-.imagePlaceholder {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  color: var(--olive);
-  background: var(--cream);
-  font-family: var(--font-heading);
-  font-size: var(--text-editorial-mobile);
-  font-weight: var(--weight-display);
-  line-height: 1;
-  text-transform: uppercase;
+  mix-blend-mode: multiply;
 }
 
 .badge {
   position: absolute;
   z-index: 1;
-  inset-block-start: 16px;
-  inset-inline-start: 16px;
+  inset-block-start: 72px;
+  inset-inline-start: 0;
   padding: 6px 10px;
   color: var(--paper);
   background: var(--ink);
@@ -188,164 +257,107 @@
 
 .shareButton {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   inset-block-start: 16px;
-  inset-inline-end: 16px;
+  inset-inline-end: 24px;
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 999px;
-  color: var(--ink);
   background: var(--paper);
   cursor: pointer;
-  transition: background 150ms ease;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 .shareButton:hover {
+  border-color: var(--ink);
   background: var(--white);
 }
 
-/* Summary */
+/* Purchase column */
 
-.brand {
-  margin: 0 0 12px;
-  color: var(--text-muted);
-  font-size: var(--text-ui);
-  line-height: var(--leading-ui);
-}
-
-.brand strong {
-  color: var(--ink);
-  font-weight: 700;
+.panel {
+  grid-area: 1 / 3;
+  min-width: 0;
+  padding-block: 28px 48px;
+  padding-inline-start: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .title {
   margin: 0;
   font-synthesis: none;
   font-family: var(--font-heading);
-  font-size: var(--text-page-title-mobile);
+  font-size: var(--text-page-title);
   font-weight: var(--weight-display);
   line-height: var(--leading-display);
+  text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-.block {
-  min-width: 0;
-}
-
-.blockTitle {
-  margin: 0 0 20px;
-  font-family: var(--font-ui);
-  font-size: var(--text-section);
-  font-weight: 700;
-  line-height: var(--leading-ui);
-}
-
-.facts {
-  margin: 0;
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: minmax(120px, 0.45fr) 1fr;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.facts > div:last-child {
-  border-bottom: 0;
-}
-
-.facts dt {
-  color: var(--text-muted);
-  font-size: var(--text-body);
-  line-height: var(--leading-ui);
-}
-
-.facts dd {
-  margin: 0;
-  min-width: 0;
-  font-size: var(--text-body);
-  font-weight: 600;
-  line-height: var(--leading-ui);
-  overflow-wrap: anywhere;
-}
-
-.chips {
+.byline {
+  margin-top: 4px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 0 24px;
+  color: var(--text-muted);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+/* The review link brings its own top margin; here it shares a line with the brand. */
+.byline > :is(p, a) { margin: 0; font-size: inherit; line-height: inherit; }
+.byline > p { min-height: 44px; display: flex; align-items: center; gap: 0.4em; }
+
+.byline strong {
   color: var(--ink);
-  font-size: var(--text-body);
-  font-weight: 600;
-  transition: background 150ms ease, border-color 150ms ease;
-}
-
-.chip:hover {
-  border-color: var(--ink);
-  background: var(--white);
-}
-
-.edaBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  font-size: var(--text-body);
   font-weight: 700;
 }
 
-.nutritionLabel {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 420px;
-  color: inherit;
-  text-decoration: none;
-}
+/* A finger-sized target without moving the line. */
+.byline .textLink { padding-block: 13px; }
 
-.nutritionLabel img {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
-  background: var(--white);
-}
-
+.lead,
 .prose {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
   max-width: 65ch;
   margin: 0;
   color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
   font-size: var(--text-body);
   line-height: var(--leading-body);
 }
 
-/* Buy panel */
+.contents {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: var(--leading-body);
+}
 
 .buy {
   min-width: 0;
-  padding: 28px;
+  padding-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  border: 1px solid var(--border);
-  background: var(--white);
+  gap: 14px;
+  border-top: 1px solid var(--ink);
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
 .priceRow {
@@ -363,7 +375,8 @@
 }
 
 .price {
-  font-size: calc(var(--text-section) * 1.75);
+  font-size: calc(var(--text-section) * 2);
+  font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
 }
 
@@ -389,47 +402,43 @@
   line-height: var(--leading-ui);
 }
 
-.stockOut {
-  color: var(--text-muted);
-}
+.stockOut { color: var(--text-muted); }
 
 .stockDot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 999px;
   background: #3f6b45;
 }
 
-.stockOut .stockDot {
-  background: var(--olive);
-}
+.stockOut .stockDot { background: var(--olive); }
 
 .buyRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.buyRow .addButton {
-  flex: 1 1 150px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 8px;
 }
 
 .quantity {
   display: grid;
-  grid-template-columns: 44px 40px 44px;
+  grid-template-columns: 44px 32px 44px;
   align-items: center;
   border: 1px solid var(--border);
+  background: var(--white);
 }
 
 .quantity button {
-  height: 52px;
+  height: 100%;
+  min-height: 54px;
   display: grid;
   place-items: center;
   border: 0;
-  color: var(--ink);
   background: transparent;
   cursor: pointer;
 }
+
+.quantity button:hover:not(:disabled) { background: var(--cream); }
 
 .quantity button:disabled {
   color: var(--olive-soft);
@@ -444,10 +453,10 @@
 }
 
 .addButton,
-.buyNow {
-  min-height: 52px;
+.buyNow,
+.buyBar button {
+  min-height: 56px;
   padding: 0 16px;
-  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -455,26 +464,26 @@
   border: 1px solid var(--ink);
   font-size: var(--text-ui);
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: var(--tracking-ui);
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 150ms ease, color 150ms ease;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
-.addButton {
+.addButton,
+.buyBar button {
   color: var(--paper);
   background: var(--ink);
 }
 
-.addButton:hover:not(:disabled) {
+.addButton:hover:not(:disabled),
+.buyBar button:hover:not(:disabled) {
   background: var(--olive-deep);
   border-color: var(--olive-deep);
 }
 
-.buyNow {
-  color: var(--ink);
-  background: transparent;
-}
+.buyNow { background: transparent; }
 
 .buyNow:hover:not(:disabled) {
   color: var(--paper);
@@ -482,27 +491,50 @@
 }
 
 .addButton:disabled,
-.buyNow:disabled {
+.buyNow:disabled,
+.buyBar button:disabled {
   border-color: var(--stone);
   color: var(--text-muted);
   background: var(--cream);
   cursor: not-allowed;
 }
 
+.error,
+.buyBarNote[role="alert"] { color: #8a2c1f; }
+
 .error {
   margin: 0;
-  color: #8a2c1f;
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
 }
 
+/* Why the cart can't take more of this variant; links to the cart when it holds some. */
+.stockNote {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: var(--text-body);
+}
+
+.stockNote button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 .delivery {
-  margin: 8px 0 0;
-  padding-top: 16px;
+  margin: 0;
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
@@ -514,17 +546,121 @@
 }
 
 .delivery strong {
-  display: block;
   color: var(--ink);
   font-weight: 700;
 }
+
+/* The pack's label: heavy rules like a facts panel. Alone, the facts run across
+   the page; beside a description or the nutrition photo, they stack as rows. */
+
+.label {
+  padding-top: 72px;
+  display: grid;
+  gap: 64px;
+}
+
+.label:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.block {
+  min-width: 0;
+  border-top: 10px solid var(--ink);
+}
+
+.blockTitle,
+.similarHead h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-page-title-mobile);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+}
+
+.blockTitle { padding-block: 16px 12px; }
+
+.facts {
+  margin: 0;
+  border-top: 4px solid var(--ink);
+}
+
+.facts > div {
+  padding: 14px 0;
+  display: grid;
+  grid-template-columns: minmax(110px, 0.4fr) 1fr;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.facts dt {
+  color: var(--text-muted);
+  font-size: var(--text-ui);
+  line-height: 1.7;
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-weight: 700;
+  line-height: var(--leading-ui);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 861px) {
+  .block:only-child .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .block:only-child .facts > div {
+    padding: 16px 24px 20px 0;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    border-bottom: 0;
+  }
+
+  [dir="rtl"] .block:only-child .facts > div { padding: 16px 0 20px 24px; }
+}
+
+.edaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prose { padding-top: 16px; border-top: 4px solid var(--ink); }
+
+.nutritionLabel {
+  padding-top: 16px;
+  display: grid;
+  gap: 12px;
+  border-top: 4px solid var(--ink);
+  color: var(--text-muted);
+  font-size: var(--text-ui);
+}
+
+.nutritionLabel img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border: 1px solid var(--border);
+  background: var(--white);
+  transition: border-color 150ms ease;
+}
+
+.nutritionLabel:hover img { border-color: var(--ink); }
+.nutritionLabel span { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Similar products */
 
 .similar {
   margin-top: 96px;
-  padding-top: 40px;
-  border-top: 1px solid var(--border);
+  padding-block: 56px 72px;
+  background: var(--cream);
 }
 
 .similarHead {
@@ -535,16 +671,9 @@
   gap: 16px;
 }
 
-.similarHead h2 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--text-page-title-mobile);
-  font-weight: var(--weight-display);
-  line-height: var(--leading-display);
-}
-
 .viewAll {
   flex: none;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -556,10 +685,7 @@
   text-underline-offset: 6px;
 }
 
-[dir="rtl"] .viewAll svg,
-[dir="rtl"] .breadcrumbs svg {
-  transform: scaleX(-1);
-}
+[dir="rtl"] :is(.viewAll, .breadcrumbs) svg { transform: scaleX(-1); }
 
 .similarGrid {
   margin: 0;
@@ -574,29 +700,43 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: var(--ink);
 }
 
 .similarStage {
   aspect-ratio: 1;
   margin-bottom: 10px;
-  display: grid;
-  place-items: center;
   overflow: hidden;
-  background: var(--cream);
+  background: var(--paper);
 }
 
 .similarStage img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
   padding: 10%;
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 300ms var(--settle);
 }
 
-.similarCard:hover .similarStage img {
-  transform: scale(1.03);
+.similarCard:hover .similarStage img { transform: scale(1.04); }
+
+.similarPlaceholder {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: flex-end;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+  transition: background 200ms ease;
 }
+
+.similarCard:hover .similarPlaceholder { background: var(--white); }
 
 .similarBrand {
   color: var(--text-muted);
@@ -618,168 +758,136 @@
   unicode-bidi: isolate;
 }
 
-/* Shared focus */
+/* Buy bar: sticks to the window's bottom edge and rests above the footer. */
 
-.shell a:focus-visible,
-.shell button:focus-visible,
-.mobileBar button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+.buyBar {
+  position: sticky;
+  z-index: 100;
+  bottom: 0;
+  padding: 12px var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(200px, auto);
+  align-items: center;
+  gap: 8px 32px;
+  border-top: 1px solid var(--ink);
+  background: var(--paper);
+  transition: transform 320ms var(--settle), visibility 0s;
 }
 
-/* Phone buy bar */
+.buyBar[inert] {
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform 200ms ease-in, visibility 0s 200ms;
+}
 
-.mobileBar {
-  display: none;
+.buyBar button { min-height: 48px; }
+
+.buyBarName {
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: var(--text-section);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.buyBarSummary {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 4px 24px;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
+.buyBarSummary span { color: var(--text-muted); }
+
+.buyBarSummary strong {
+  font-size: var(--text-body);
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+
+.buyBarNote {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--text-ui);
 }
 
 @media (max-width: 1100px) {
-  .product { gap: 24px 32px; }
-  .buy { padding: 20px; }
+  .panel { padding-inline-start: 32px; }
+  .buyRow { grid-template-columns: auto minmax(0, 1fr); }
+  .buyNow { grid-column: 1 / -1; }
   .similarGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 700px) {
-  .shell {
-    width: calc(100% - 32px);
-    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+/* One column: the stage first, then the name and the choices. */
+@media (max-width: 860px) {
+  .page { --gutter: 16px; }
+  .shell { width: calc(100% - 32px); }
+  .hero { grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter); }
+
+  /* Only the way back to the category; the full path takes three lines here. */
+  .breadcrumbs,
+  [dir="rtl"] .breadcrumbs { padding: 6px 56px 0 0; }
+  [dir="rtl"] .breadcrumbs { padding: 6px 0 0 56px; }
+  .breadcrumbs li:not(:nth-last-child(2)) { display: none; }
+  .breadcrumbs a { min-height: 44px; display: inline-flex; align-items: center; }
+  .breadcrumbs svg { transform: scaleX(-1); }
+  [dir="rtl"] .breadcrumbs svg { transform: none; }
+
+  .gallery { grid-area: 1 / 1 / 2 / 4; }
+
+  .stage,
+  [dir="rtl"] .stage {
+    position: relative;
+    top: 0;
+    height: min(100vw, 62svh);
+    padding: 56px 0 16px;
   }
 
-  .breadcrumbs {
-    padding: 16px 0 20px;
+  .stage:has(.poster) { height: clamp(220px, 34svh, 320px); }
+  .shareButton { inset-block-start: 8px; inset-inline-end: 0; }
+  .badge { inset-block-start: 56px; }
+  .posterTitle { font-size: var(--text-brand-statement-mobile); }
+
+  .panel {
+    grid-area: 2 / 2;
+    padding: 24px 0 0;
   }
 
-  .breadcrumbs [aria-current] {
-    max-width: 22ch;
+  .title { font-size: var(--text-page-title-mobile); }
+
+  .label {
+    padding-top: 56px;
+    gap: 48px;
   }
 
-  .product {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas:
-      "head"
-      "gallery"
-      "options"
-      "buy"
-      "info";
-    gap: 24px;
-  }
-
-  .head {
-    margin-top: 0;
-  }
-
-  .buy {
-    margin-top: 0;
-  }
-
-  .title {
-    margin-bottom: 0;
-  }
-
-  .buy {
-    position: static;
-    padding: 20px;
-  }
-
-  .info { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 8px; }
-  .stage:has(.imagePlaceholder) { aspect-ratio: auto; height: 160px; }
-  .buy .error { display: none; }
-  .mobileError { grid-column: 1 / -1; margin: 0; color: #8a2c1f; font-size: var(--text-ui); }
-
-  .facts > div {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .similar {
-    margin-top: 64px;
-  }
+  .label:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1fr); }
+  .similar { margin-top: 64px; padding-block: 40px 56px; }
 
   .similarGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 16px;
   }
 
-  .mobileBar {
-    position: fixed;
-    z-index: 135;
-    inset-inline: 0;
-    bottom: 0;
-    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
-    display: grid;
+  .similarPlaceholder { padding: 14px; }
+
+  .buyBar {
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 12px;
-    border-top: 1px solid var(--border);
-    background: var(--paper);
-    box-shadow: 0 -8px 24px rgba(17, 17, 15, 0.08);
+    gap: 8px 16px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 
-  .mobileSummary {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+  .buyBarName { display: none; }
+  .buyBarSummary { flex-direction: column; }
+
+  .buyBarSummary span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-
-  .mobileBar span {
-    color: var(--text-muted);
-    font-size: var(--text-ui);
-    line-height: var(--leading-ui);
-    overflow-wrap: anywhere;
-  }
-
-  .mobileBar strong {
-    font-size: var(--text-body);
-    font-weight: 700;
-    unicode-bidi: isolate;
-  }
-
-  .mobileBar button {
-    min-height: 48px;
-    padding: 0 16px;
-    border: 0;
-    color: var(--paper);
-    background: var(--ink);
-    font-size: var(--text-ui);
-    font-weight: 700;
-    letter-spacing: var(--tracking-ui);
-    text-transform: uppercase;
-  }
-
-  .mobileBar button:disabled {
-    color: var(--text-muted);
-    background: var(--cream);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .similarStage img {
-    transition: none;
-  }
-}
-
-/* Why the cart can't take more of this variant; links to the cart when it holds some. */
-.stockNote {
-  margin: 8px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  color: var(--ink);
-  font-size: var(--text-body);
-}
-
-.stockNote button {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
 }

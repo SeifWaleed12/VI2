@@ -1,4 +1,4 @@
-import { initialSelection, matchesSelection, pickerOptions } from "../product-variants";
+import { choicePrices, initialSelection, matchesSelection, pickerOptions } from "../product-variants";
 import type { ProductVariant } from "@/types/product";
 
 const variants: ProductVariant[] = [
@@ -71,4 +71,14 @@ it("puts the flavor first and orders numbered sizes smallest first", () => {
 it("keeps the given order when sizes use different units", () => {
   const sizes = { id: "Size", title: "Size", values: ["500 g", "1 kg"] };
   expect(pickerOptions([sizes])[0].values).toEqual(["500 g", "1 kg"]);
+});
+
+it("prices each choice with the rest of the selection kept, only when the option changes the price", () => {
+  const variant = (Size: string, Flavor: string, price: number) => ({ ...variants[0], id: `${Size}${Flavor}`, options: { Size, Flavor }, price });
+  const all = [variant("S", "Vanilla", 100), variant("M", "Vanilla", 150), variant("S", "Mango", 100), variant("M", "Mango", 170)];
+  const size = { id: "s", title: "Size", values: ["S", "M", "L"] };
+  const flavor = { id: "f", title: "Flavor", values: ["Vanilla", "Mango"] };
+  expect(choicePrices(size, all, { Size: "S", Flavor: "Mango" })).toEqual([100, 170, 0]);
+  expect(choicePrices(flavor, all, { Size: "S", Flavor: "Mango" })).toEqual([]);
+  expect(choicePrices(size, [], { Size: "S" })).toEqual([]);
 });

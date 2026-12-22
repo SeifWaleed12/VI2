@@ -1,5 +1,5 @@
 import { listReviews } from "@/lib/medusa/services/reviews";
-import ProductPage from "../page";
+import ProductPage, { generateMetadata } from "../page";
 import { getProductByHandle, listProducts } from "@/lib/medusa";
 import { notFound } from "next/navigation";
 
@@ -51,4 +51,17 @@ it("streams one shared review read without blocking the product on a slow review
   expect(page.props.product.id).toBe("p0");
   expect(listReviews).toHaveBeenCalledTimes(1);
   expect(listReviews).toHaveBeenCalledWith("p0", "ar");
+});
+
+it("names the browser tab and the shared link after the product, and leaves failures to the page", async () => {
+  const params = Promise.resolve({ slug: "whey", locale: "en" });
+  jest.mocked(getProductByHandle).mockResolvedValueOnce({ id: "p0", name: "Whey", description: "24 g of protein.", image: "https://cdn.test/a.jpg" } as never);
+  expect(await generateMetadata({ params })).toEqual({
+    title: "Whey | Vi2", description: "24 g of protein.",
+    openGraph: { title: "Whey | Vi2", description: "24 g of protein.", images: ["https://cdn.test/a.jpg"] },
+  });
+  jest.mocked(getProductByHandle).mockResolvedValueOnce(null);
+  expect(await generateMetadata({ params })).toEqual({});
+  jest.mocked(getProductByHandle).mockRejectedValueOnce(new Error("Catalog temporarily unavailable."));
+  expect(await generateMetadata({ params })).toEqual({});
 });

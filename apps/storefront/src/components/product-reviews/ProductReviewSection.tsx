@@ -17,7 +17,7 @@ export async function ProductReviewLink({ locale, data }: { locale: Locale; data
   const label = typeof average === "number" ? new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-EG", { maximumFractionDigits: 1 }).format(average) : null;
   return <a className={styles.ratingLink} href="#customer-reviews">
     {label && <ReviewStars rating={average!} label={copy.ratingLabel(label)} />}
-    <span>{page ? copy.reviewCount(page.summary.count) : copy.heading}</span>
+    <span>{!page ? copy.heading : page.summary.count > 0 ? copy.reviewCount(page.summary.count) : copy.empty}</span>
   </a>;
 }
 export function ProductReviewLoading({ locale }: { locale: Locale }) {

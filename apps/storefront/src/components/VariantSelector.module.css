@@ -1,10 +1,9 @@
 /* Product option choices (RD-4): ink and warm paper, RD-0 type roles. */
 
 .variantSection {
-  margin: 0 0 8px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .optionGroup {
@@ -39,6 +38,27 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* Choices that change the price: equal cells, so the prices line up. */
+.priceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+.priceGrid .pill {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+}
+
+.choicePrice {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
 }
 
 .pill {
@@ -99,4 +119,34 @@
   clip-path: inset(50%);
 }
 .headerRow { margin-bottom: 12px; padding: 0; }
-.headerRow > span + span { margin-inline-start: 8px; }
+.headerRow > .currentValue { margin-inline-start: 8px; }
+
+/* Long lists (14 flavors) become three rows that scroll sideways on a phone,
+   so the price and the button stay close. The last column fades to show there is more. */
+@media (max-width: 860px) {
+  .pillGrid:has(> :nth-child(9)) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-columns: max-content;
+    margin-inline-end: -16px;
+    padding: 4px 32px 8px 4px;
+    margin-inline-start: -4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--stone) transparent;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+
+  [dir="rtl"] .pillGrid:has(> :nth-child(9)) {
+    padding: 4px 4px 8px 32px;
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+  }
+
+  .pillGrid:has(> :nth-child(9)) .choice { scroll-snap-align: start; }
+  .pillGrid:has(> :nth-child(9)) .pill { width: 100%; }
+}

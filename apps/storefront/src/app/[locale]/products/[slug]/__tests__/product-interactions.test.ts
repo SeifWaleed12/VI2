@@ -95,25 +95,25 @@ it("guards repeated cart activation while the native cart request is pending", a
   expect(byClass(render(), "addButton").props.disabled).toBe(false);
 });
 
-it("uses Add to cart in the mobile bar with the selected quantity and reports failure there", async () => {
+it("uses Add to cart in the buy bar with the selected quantity and reports failure there", async () => {
   let tree = render();
   select(tree, "Size", "M");
   select(render(), "Flavor", "Chocolate");
   tree = render();
   tree.find((element) => element.props["aria-label"] === "Increase quantity")!.props.onClick!();
   tree = render();
-  const mobile = byClass(tree, "mobileBar");
-  const button = elements(mobile).find((element) => element.type === "button")!;
+  const bar = byClass(tree, "buyBar");
+  const button = elements(bar).find((element) => element.type === "button")!;
   expect(button.props.children).toBe("Add to cart");
   addItem.mockResolvedValueOnce(false);
   await button.props.onClick!();
   expect(addItem).toHaveBeenCalledWith(expect.objectContaining({ variantId: "medium", price: 150 }), 2);
   expect(push).not.toHaveBeenCalled();
-  const summary = byClass(render(), "mobileSummary");
+  const summary = byClass(render(), "buyBarSummary");
   expect(JSON.stringify(summary.props.children)).toContain("M · Chocolate · Quantity: 2");
   expect(JSON.stringify(summary.props.children)).toContain("300 EGP");
-  expect(byClass(render(), "mobileError").props.children).toContain("Could not add to cart");
-  expect(byClass(render(), "mobileError").props.role).toBe("alert");
+  expect(byClass(render(), "buyBarNote").props.children).toContain("Could not add to cart");
+  expect(byClass(render(), "buyBarNote").props.role).toBe("alert");
 });
 
 it("never overrides an explicit sold-out selection with the preferred purchasable variant", async () => {
@@ -146,11 +146,11 @@ it("explains a refusal from fresh stock instead of asking to try again", async (
   // Someone else bought the last ones meanwhile: Medusa refuses, and fresh stock says none are left.
   addItem.mockResolvedValueOnce(false);
   listProducts.mockResolvedValueOnce({ products: [{ variants: [{ id: "medium", maxQuantity: 0 }] }] });
-  await elements(byClass(tree, "mobileBar")).find((element) => element.type === "button")!.props.onClick!();
+  await elements(byClass(tree, "buyBar")).find((element) => element.type === "button")!.props.onClick!();
   tree = draw();
   expect(JSON.stringify(tree.map((element) => element.props.children))).toContain("Sorry, this just sold out.");
   expect(JSON.stringify(tree.map((element) => element.props.children))).not.toContain("Could not add to cart");
-  expect(elements(byClass(tree, "mobileBar")).find((element) => element.type === "button")!.props.disabled).toBe(true);
+  expect(elements(byClass(tree, "buyBar")).find((element) => element.type === "button")!.props.disabled).toBe(true);
 });
 
 it("counts what the cart already holds, so the last one can't be added twice", () => {
@@ -162,6 +162,6 @@ it("counts what the cart already holds, so the last one can't be added twice", (
   select(tree, "Flavor", "Chocolate");
   tree = draw();
   expect(JSON.stringify(tree.map((element) => element.props.children))).toContain("You already have all 4 available in your cart.");
-  expect(elements(byClass(tree, "mobileBar")).find((element) => element.type === "button")!.props.disabled).toBe(true);
+  expect(elements(byClass(tree, "buyBar")).find((element) => element.type === "button")!.props.disabled).toBe(true);
   expect(addItem).not.toHaveBeenCalled();
 });

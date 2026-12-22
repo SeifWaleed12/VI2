@@ -132,3 +132,27 @@ it("says the last one is already in the cart, offers the cart, and limits nothin
   // Untracked stock or backorders: no limit, so nothing is blocked.
   expect(render({ variantId: "v1", stock: 0 })).not.toContain("already have");
 });
+
+it("sets the chosen flavor on the stage when there is no photo, and says so", () => {
+  const options = [{ id: "s", title: "Size", values: ["15 Servings"] }, { id: "f", title: "Flavors", values: ["Vanilla", "Mango"] }];
+  const variants = [{ id: "v1", title: "Vanilla", options: { Size: "15 Servings", Flavors: "Vanilla" }, price: 300, stock: 20, inStock: true, description: "450 g · 15 servings" }];
+  const html = render({ options, variants });
+  expect(html).toContain("No photo yet");
+  expect(html).toMatch(/<bdi class="posterTitle">Vanilla<\/bdi>/);
+  // The pack line stands under the description and in the pack facts.
+  expect(html.match(/450 g · 15 servings/g)).toHaveLength(2);
+  expect(render({ image: "https://cdn.test/a.jpg", options, variants })).not.toContain("No photo yet");
+});
+
+it("puts a short description under the title and a long one in its own section", () => {
+  const short = render({ description: "Whey protein powder." });
+  expect(short).toContain('class="lead"');
+  expect(short).not.toContain("product-description");
+  const long = render({ description: "Protein ".repeat(40) });
+  expect(long).not.toContain('class="lead"');
+  expect(long).toContain('id="product-description"');
+});
+
+it("keeps the buy bar out of reach until the page's own button leaves the screen", () => {
+  expect(render({})).toMatch(/class="buyBar" inert=""/);
+});

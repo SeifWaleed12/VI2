@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ImgHTMLAttributes } from "react";
+import { useState, type ImgHTMLAttributes, type ReactNode } from "react";
 
 import styles from "./CatalogImage.module.css";
 
@@ -9,6 +9,8 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & {
   alt: string;
   // Extra class for the letter shown instead of the photo (for example a larger size).
   placeholderClassName?: string;
+  // Shown instead of the letter when there is no photo.
+  placeholder?: ReactNode;
 };
 
 // The failure belongs to the URL that failed, so a new photo URL on the same
@@ -18,12 +20,12 @@ export const showsPhoto = (src: string | undefined, failedSrc: string | undefine
 
 // A product photo, or the product's first letter when it has no photo or the
 // photo fails to load. An empty src would make the browser fetch the page again.
-export default function CatalogImage({ src, alt, className, placeholderClassName, ...img }: Props) {
+export default function CatalogImage({ src, alt, className, placeholderClassName, placeholder, ...img }: Props) {
   const [failedSrc, setFailedSrc] = useState<string>();
   if (!showsPhoto(src, failedSrc)) {
     return (
       <div className={[styles.placeholder, className, placeholderClassName].filter(Boolean).join(" ")} role="img" aria-label={alt}>
-        {alt.trim().charAt(0) || "V"}
+        {placeholder ?? (alt.trim().charAt(0) || "V")}
       </div>
     );
   }

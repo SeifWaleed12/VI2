@@ -36,3 +36,22 @@ it("uses neutral unavailable wording for both sold-out variants and impossible c
   expect(html).toContain('aria-label="M (Unavailable)"');
   expect(html).toContain('aria-label="L (Unavailable)"');
 });
+
+it("shows and announces the price of each choice that has one", () => {
+  const html = renderToStaticMarkup(createElement(VariantSelector, {
+    options: [{ id: "size", title: "Size", values: ["S", "M", "L"] }],
+    selectedOptions: { Size: "S" },
+    variants: [
+      { id: "s", title: "S", options: { Size: "S" }, price: 100, stock: 1, inStock: true },
+      { id: "m", title: "M", options: { Size: "M" }, price: 200, stock: 0, inStock: false },
+    ],
+    onSelectOption: jest.fn(),
+    optionLabel: () => "الحجم",
+    formatPrice: (price: number) => `${price} EGP`,
+  }));
+  expect(html).toContain("الحجم");
+  expect(html).toContain('aria-label="S, 100 EGP"');
+  expect(html).toContain('aria-label="M, 200 EGP (Unavailable)"');
+  expect(html).toContain('aria-label="L (Unavailable)"');
+  expect(html.match(/class="choicePrice"/g)).toHaveLength(2);
+});
