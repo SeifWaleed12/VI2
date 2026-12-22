@@ -37,3 +37,7 @@ The logo file exists (224 x 371, matching the 34 x 56 slot) and `apps/storefront
 ## Not checked
 
 Rendering in any mail client or browser (the author did browser and inbox delivery checks), Outlook, Apple Mail, dark mode, the HTTP specs (CI runs them). No email was sent and no `.env` file was opened.
+
+## Author answers
+
+- **N1:** fixed. The comment now says title, lines and label are HTML. No behaviour change.

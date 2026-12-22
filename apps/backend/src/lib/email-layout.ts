@@ -1,6 +1,6 @@
 import { absoluteBase, escapeHtml } from "./email-html"
 
-// One language's part of an email. Lines are HTML: escape any value put in them.
+// One language's part of an email. Title, lines and label are HTML: escape any value put in them.
 type Section = { title: string, lines: string[], action?: { label: string, url: string } }
 
 type BrandedEmail = {
