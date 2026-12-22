@@ -6,6 +6,7 @@ Open work and owner decisions only. Claim a task (Owner, Status) before editing 
 
 | Task | Owner | Branch | Status |
 |---|---|---|---|
+| Product page audit and redesign | Claude | `claude/product-page-redesign` | in review, handoff `docs/reviews/product-page-redesign.md` |
 | Docs and instruction cleanup | Claude | `claude/docs-detox` | in review, handoff `docs/reviews/docs-detox.md` |
 
 ## Waiting on Seif or the client
