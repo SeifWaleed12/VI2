@@ -13,6 +13,8 @@ export type ProductVariant = {
   maxQuantity?: number;
   options?: Record<string, string>; // e.g. { "Flavor": "Caramel", "Size": "2.27 KG" }
   image?: string;
+  // A line only this variant has, e.g. "450 g · 15 servings", shown under the product description.
+  description?: string;
 };
 
 export type ProductOption = {

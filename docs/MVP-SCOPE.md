@@ -67,6 +67,8 @@ Production readiness
 - Mobile apps
 - Advanced marketing automation
 
+Seif has since approved basic product reviews and Vi2 Points (earning and removal only), and both are built. The "advanced" items above stay out.
+
 Do not implement Phase-2 functionality unless explicitly requested.
 
 The MVP timeline never justifies skipping security, tests, architectural boundaries, or inventing business rules.

@@ -49,7 +49,7 @@ Outcomes:
 | `eda` | `{ registrationNumber, approved }` when an EDA number is recorded; absent otherwise. Show the approval badge only when `approved` is `true`; approval never blocks buying (owner decision 2026-10-09). |
 | Prices, stock, variants, options, images | Unchanged: Medusa's calculated EGP prices for the Egypt region, and real inventory. |
 
-Not part of the contract: ratings and reviews (always 0), supplement facts, serving data, and anything from product `metadata` beyond what is already mapped. RD-4 omits facts that have no field.
+Not part of the contract: ratings and reviews (`Product.rating` and `reviewCount` stay 0; reviews come from `GET /store/products/:id/reviews`), supplement facts, serving data, and anything from product `metadata` beyond what is already mapped. RD-4 omits facts that have no field.
 
 ## Backend (Medusa 2.21)
 
@@ -63,6 +63,7 @@ Native `GET /store/products` supplies `category_id`, `q`, `id`, `limit`, `offset
    - `eda_registration.registration_number`, `eda_registration.is_approved`;
    - `categories.id`, `categories.name`, `categories.handle`. Medusa otherwise drops these silently;
    - `variants.variant_rank`, so native default browsing and uncached page hydration expose the same ordering used by the ranking projection.
+   - `variants.metadata` and `variants.images.url`: a variant's own size line (`metadata.description`, shown under the product description) and its photos (the first one replaces the main photo while that variant is chosen). Variant metadata is public, so nothing private goes there.
 
 Text search runs through `GET /store/catalog?q=…` (below), on the same `product` index (Medusa's Search module, Postgres engine, `src/search/product.ts`).
 - **Searched:** English and Arabic names, brand, categories, variant names (flavor and size) and health-goal words. Not SKU, barcode or description.
@@ -78,9 +79,8 @@ The product–brand link is one brand to many products (`src/links/product-brand
 
 ## Known gaps (not in RD-1)
 
-- **No admin screen or API assigns a brand to a product yet.** Brand filters return nothing until products are linked, either by the catalog import (Core 4) or by a future admin task.
+- Brands are assigned on the "New product (Vi2)" admin page. Products created any other way have none until the catalog import (Core 4).
 - Categories have no product counts per filter option.
-- Search is Medusa's basic text match. Meilisearch stays a separate task.
 
 
 ## Shared catalog ordering — 2026-10-24

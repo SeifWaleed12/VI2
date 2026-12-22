@@ -15,6 +15,12 @@ it("posts the email to Resend with the key and the configured sender", async () 
   expect(JSON.parse(init.body)).toEqual({ from: "Vi2 <orders@example.com>", to: ["sara@example.com"], subject: "Order received", text: "Thanks", html: "<p>Thanks</p>" })
 })
 
+it("sends replies to the configured reply-to inbox", async () => {
+  fetchMock.mockResolvedValue(Response.json({ id: "email_2" }))
+  await new ResendNotificationService({}, { api_key: "re_test", from: "Vi2 <noreply@example.com>", reply_to: "info@example.com" }).send(email)
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body).reply_to).toBe("info@example.com")
+})
+
 it("reports Resend's refusal without the key", async () => {
   fetchMock.mockResolvedValue(Response.json({ message: "The example.com domain is not verified." }, { status: 403 }))
   const sent = service.send(email)

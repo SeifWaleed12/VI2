@@ -127,3 +127,10 @@ export const catalogProductsSchema = z.object({
   limit: z.coerce.number().int().min(1).max(24).default(24),
   offset: z.coerce.number().int().min(0).max(0).default(0),
 }).strict()
+
+// Extra filters for Medusa's own Products list (api/admin-product-filters.ts):
+// it has no brand or stock filter.
+export const adminProductFilterSchema = z.object({
+  brand_id: searchIds.optional(),
+  stock: z.enum(["in_stock", "out_of_stock"]).optional(),
+}).strict()

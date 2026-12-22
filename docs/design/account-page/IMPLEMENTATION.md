@@ -36,7 +36,7 @@ Password change retains the existing `changePassword(currentPassword, newPasswor
 
 Orders retain `getCustomerOrders(20)` through `/api/orders` and the existing authenticated Medusa order read. Result state is associated with the current customer and request attempt; stale responses are ignored after effect cleanup. Detail is a lookup within that returned list, never a guest confirmation lookup by arbitrary ID. This does not promise complete history, pagination, shipment tracking or a new detail contract. Prices/statuses/totals are displayed from returned order data; no delivery status is inferred from order completion.
 
-Rewards explicitly remain unavailable throughout the dashboard, points destination and dropdown. No invented zero, tier, earning rate, expiry or loyalty source of truth is introduced. Backend contracts and integration acceptance remain as recorded in `docs/account-page-handoff.md`.
+Rewards explicitly remain unavailable throughout the dashboard, points destination and dropdown. No invented zero, tier, earning rate, expiry or loyalty source of truth is introduced. Backend contracts and integration acceptance remain as recorded in `docs/archive/account-page-handoff.md`.
 
 ## Evidence checked and practical limits
 

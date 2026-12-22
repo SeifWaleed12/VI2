@@ -9,4 +9,4 @@ FIRST VIEWPORT: desktop sidebar at left, identity/main heading in the main regio
 FORM: iHerb-informed task launchpad, revision 3 superseding the rejected nested overview; seed 57ad8b0c. Information uses readable edit rows, orders their own list/detail, points an unavailable state until contracted.
 FINISH: independent manual finish review and ordinary-extension documentation; preserve global DESIGN.md and source tokens. No new production raster assets.
 
-Boundaries: frontend only; backend requirements and exact ownership in ../../account-page-handoff.md. Current source fonts/tokens and current site chrome outrank small generated-image discrepancies. Core UI text/controls are semantic, never rasterized. No comp thumbnails are production product/customer evidence.
+Boundaries: frontend only; backend requirements and exact ownership in ../../archive/account-page-handoff.md. Current source fonts/tokens and current site chrome outrank small generated-image discrepancies. Core UI text/controls are semantic, never rasterized. No comp thumbnails are production product/customer evidence.

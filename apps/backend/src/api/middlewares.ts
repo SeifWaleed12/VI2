@@ -9,6 +9,7 @@ import { limitRegistrationAttempts } from "./registration-rate-limit"
 import { managerLayoutView } from "./manager-layouts"
 import { assignOrderOwner, cartOwnerOnly, noEmailOnNewGuestCart } from "./cart-access"
 import { filterProductsByBrand } from "./catalog-filters"
+import { filterAdminProducts } from "./admin-product-filters"
 import { storeProductRoutesMiddlewares } from "@medusajs/medusa/api/store/products/middlewares"
 import { boundCatalogHydration } from "./catalog-products"
 import { cacheStoreGet, invalidateStoreCacheAfterWrite } from "../lib/store-cache"
@@ -25,8 +26,9 @@ const emailPassRoutes = [{
 
 // Product data the storefront may request beyond Medusa's defaults: the brand,
 // the EDA number with its approval (shown to customers by owner decision,
-// 2026-10-09), category fields Medusa only allows as a whole relation, and native variant order.
-const STORE_PRODUCT_EXTRA_FIELDS = ["brand.id", "brand.name", "brand.status", "eda_registration.registration_number", "eda_registration.is_approved", "categories.id", "categories.name", "categories.handle", "variants.variant_rank"]
+// 2026-10-09), category fields Medusa only allows as a whole relation, native variant order, and each
+// variant's photos and metadata (its size line, metadata.description; nothing private is kept there).
+const STORE_PRODUCT_EXTRA_FIELDS = ["brand.id", "brand.name", "brand.status", "eda_registration.registration_number", "eda_registration.is_approved", "categories.id", "categories.name", "categories.handle", "variants.variant_rank", "variants.metadata", "variants.images.url"]
 
 const nativeProductListMiddlewares = storeProductRoutesMiddlewares.find(route => route.matcher === "/store/products")?.middlewares
 if (!nativeProductListMiddlewares) throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE, "Native product list middleware is unavailable")
@@ -105,6 +107,8 @@ export default defineMiddlewares({
         invalidateStoreCacheAfterWrite,
       ],
     },
+    // After the admin guard above, so only signed-in staff reach the lookups.
+    { matcher: "/admin/products", method: "GET", middlewares: [filterAdminProducts] },
     {
       // Medusa stores export files at a public address (R2, or the local
       // static folder), and order exports hold customer names, emails and
