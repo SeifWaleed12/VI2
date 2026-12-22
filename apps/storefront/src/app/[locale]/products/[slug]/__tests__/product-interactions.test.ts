@@ -165,3 +165,26 @@ it("counts what the cart already holds, so the last one can't be added twice", (
   expect(elements(byClass(tree, "mobileBar")).find((element) => element.type === "button")!.props.disabled).toBe(true);
   expect(addItem).not.toHaveBeenCalled();
 });
+
+it("shows the chosen flavor's own nutrition label, and says so when the label is another flavor's", () => {
+  const [vanilla, chocolate] = product.variants!;
+  const show = (over: Partial<Product>, flavor: string) => {
+    states.length = 0; refs.length = 0;
+    const draw = () => { stateIndex = 0; refIndex = 0; return elements(ProductDetailClient({ product: { ...product, ...over }, similar: [] })); };
+    let tree = draw();
+    select(tree, "Size", flavor === "Vanilla" ? "S" : "M");
+    select(draw(), "Flavor", flavor);
+    tree = draw();
+    const link = byClass(tree, "nutritionLabel") as ReactElement<Props & { href: string }> | undefined;
+    return [link?.props.href, tree.find((element) => element.type === "p" && /^This label/.test(String(element.props.children)))?.props.children];
+  };
+  const own = { nutritionLabel: "https://cdn.test/v.webp", variants: [{ ...vanilla, nutritionLabel: "https://cdn.test/v.webp" }, { ...chocolate, nutritionLabel: "https://cdn.test/c.webp" }] };
+  expect(show(own, "Chocolate")).toEqual(["https://cdn.test/c.webp", undefined]);
+  const vanillaOnly = { ...own, variants: [own.variants[0], chocolate] };
+  expect(show(vanillaOnly, "Vanilla")).toEqual(["https://cdn.test/v.webp", undefined]);
+  expect(show(vanillaOnly, "Chocolate")).toEqual(["https://cdn.test/v.webp", "This label is for Vanilla. Ingredients and values can differ in other flavors."]);
+  expect(show({ nutritionLabel: "https://cdn.test/x.webp" }, "Chocolate")).toEqual(["https://cdn.test/x.webp", "This label may be for another flavor. Ingredients and values can differ."]);
+  const oneFlavor = { nutritionLabel: "https://cdn.test/x.webp", options: [product.options![0], { id: "f", title: "Flavor", values: ["Vanilla"] }] };
+  expect(show(oneFlavor, "Vanilla")).toEqual(["https://cdn.test/x.webp", undefined]);
+  expect(show({}, "Vanilla")).toEqual([undefined, undefined]);
+});

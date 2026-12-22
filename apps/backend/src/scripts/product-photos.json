@@ -109,9 +109,7 @@
         "note": "photo shows the 2 lb tub"
       }
     ],
-    "notes": [
-      "One label per product: this one is Vanilla Ice Cream. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "micronised-creatine-powder",
@@ -159,12 +157,18 @@
       {
         "sku": "ON-CREATINE-187-UF",
         "title": "Unflavored / 55 Servings",
-        "photo": "002_packshot_eu-on-creatinebenelux-187g-55sv-unflavoured-6079615-aligned.png"
+        "photo": "002_packshot_eu-on-creatinebenelux-187g-55sv-unflavoured-6079615-aligned.png",
+        "nutrition_label": {
+          "file": "999_back-label_micronized-creatine-300g-unflavored.png"
+        }
       },
       {
         "sku": "ON-CREATINE-317-UF",
         "title": "Unflavored / 93 Servings",
-        "photo": "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png"
+        "photo": "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png",
+        "nutrition_label": {
+          "file": "999_back-label_micronized-creatine-300g-unflavored.png"
+        }
       }
     ],
     "notes": [
@@ -345,9 +349,7 @@
         "photo": "003_packshot_us-serious-mass-12lb-6064793-vanilla-1-2000x2000-064a3d6.png"
       }
     ],
-    "notes": [
-      "Label is hard to read and shows an older bag (Chocolate Peanut Butter)."
-    ]
+    "notes": []
   },
   {
     "handle": "iso-100-hydrolyzed-whey-protein",
@@ -498,7 +500,10 @@
       {
         "sku": "ON-ISO100-650-GCHOC",
         "title": "Gourmet Chocolate / 20 Servings",
-        "photo": "005_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetchocolate.png"
+        "photo": "005_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetchocolate.png",
+        "nutrition_label": {
+          "file": "999_back-label_iso100-gourmet-chocolate.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-VAN",
@@ -549,8 +554,7 @@
       }
     ],
     "notes": [
-      "Front photos are only 540 x 678 px.",
-      "One label per product: this one is Gourmet Chocolate. Other flavors can differ slightly."
+      "Front photos are only 540 x 678 px."
     ]
   },
   {
@@ -578,7 +582,6 @@
       }
     ],
     "notes": [
-      "The back photo (999) has no nutrition table.",
       "Front photos are only 540 x 678 px."
     ]
   },
@@ -588,9 +591,7 @@
     "gallery": [
       "003_reference_super-mass-gainer-rich-chocolate-product-thumbnail-product-detail-page-540x678.png"
     ],
-    "nutrition_label": {
-      "file": "999_back-label_super-mass-gainer-gourmet-vanilla.png"
-    },
+    "nutrition_label": null,
     "variants": [
       {
         "sku": "EN-SUPER-MASS-5400-PEBBLES",
@@ -626,9 +627,7 @@
       }
     ],
     "notes": [
-      "Label photo is too small to read (386 x 500 px). Replace it.",
-      "Front photos are only 540 x 678 px.",
-      "One label per product: this one is Gourmet Vanilla. Other flavors can differ slightly."
+      "Front photos are only 540 x 678 px."
     ]
   },
   {
@@ -970,27 +969,41 @@
       {
         "sku": "EN-CITRULLINE-LM-30",
         "title": "Lemon Mint / 30 Servings",
-        "photo": "001_packshot_citru-lemonmint-f-150gm-website-copy.png"
+        "photo": "001_packshot_citru-lemonmint-f-150gm-website-copy.png",
+        "nutrition_label": {
+          "file": "021_reference_supplement-facts-citru-lemone-150-gm.png",
+          "background": "#101a4a"
+        }
       },
       {
         "sku": "EN-CITRULLINE-ORG-30",
         "title": "Orange / 30 Servings",
-        "photo": "005_reference_citru-orange-f-150gm-website-.png"
+        "photo": "005_reference_citru-orange-f-150gm-website-.png",
+        "nutrition_label": {
+          "file": "022_reference_supplement-facts-citru-orange-150-gm.png",
+          "background": "#101a4a"
+        }
       },
       {
         "sku": "EN-CITRULLINE-STRAW-30",
         "title": "Strawberry / 30 Servings",
-        "photo": "009_reference_citru-strawberry-f-150gm-website-.png"
+        "photo": "009_reference_citru-strawberry-f-150gm-website-.png",
+        "nutrition_label": {
+          "file": "023_reference_supplement-facts-strawberry-lemone-150-gm.png",
+          "background": "#101a4a"
+        }
       },
       {
         "sku": "EN-CITRULLINE-WATER-30",
         "title": "Watermelon / 30 Servings",
-        "photo": "013_reference_citru-watermelon-f-150gm-website-.png"
+        "photo": "013_reference_citru-watermelon-f-150gm-website-.png",
+        "nutrition_label": {
+          "file": "024_reference_supplement-facts-watermelon-lemone-150-gm.png",
+          "background": "#101a4a"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Lemon Mint. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "whey-protein-concentrate",
@@ -1007,17 +1020,23 @@
       {
         "sku": "EN-WHEY-CONC-25-BAN",
         "title": "Banana / 25 Servings",
-        "photo": "001_packshot_whey-con-banana-f-mockup.png"
+        "photo": "001_packshot_whey-con-banana-f-mockup.png",
+        "nutrition_label": {
+          "file": "011_reference_supplement-facts-whey-con-banana-lemone-150-gm.png",
+          "background": "#101a4a"
+        }
       },
       {
         "sku": "EN-WHEY-CONC-25-STRAW",
         "title": "Strawberry / 25 Servings",
-        "photo": "005_reference_whey-con-strawberry-f-mockup.png"
+        "photo": "005_reference_whey-con-strawberry-f-mockup.png",
+        "nutrition_label": {
+          "file": "013_reference_supplement-facts-whey-con-strawberry-lemone-150-gm.png",
+          "background": "#101a4a"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Banana. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "whey-protein-isolate",
@@ -1054,9 +1073,7 @@
       "001_packshot_chocolate-1.png",
       "002_packshot_chocolate-2.png"
     ],
-    "nutrition_label": {
-      "file": "006_packshot_vanilla-2.png"
-    },
+    "nutrition_label": null,
     "variants": [
       {
         "sku": "EN-WHEYX-29-CHOC",
@@ -1074,10 +1091,7 @@
         "photo": "005_packshot_vanilla-1.png"
       }
     ],
-    "notes": [
-      "Label is the back of the tub, in Arabic and small.",
-      "One label per product: this one is Vanilla. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "nutri-nations-glutamine",
@@ -1137,22 +1151,32 @@
       {
         "sku": "FG-RO-079",
         "title": "Fruit Punch / 26 Servings",
-        "photo": "001_packshot_REDREX_-_EXPORT_-_STOMP_-_FRUIT_PUNCH_-_234gm_Front.png"
+        "photo": "001_packshot_REDREX_-_EXPORT_-_STOMP_-_FRUIT_PUNCH_-_234gm_Front.png",
+        "nutrition_label": {
+          "file": "007_reference_Stomp_fruit_punch.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-080",
         "title": "Mango / 26 Servings",
-        "photo": "003_packshot_REDREX_-_EXPORT_-_STOMP_-_MANGO_-_234gm_Front.png"
+        "photo": "003_packshot_REDREX_-_EXPORT_-_STOMP_-_MANGO_-_234gm_Front.png",
+        "nutrition_label": {
+          "file": "006_reference_Stomp_Mango.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-063",
         "title": "Watermelon / 26 Servings",
-        "photo": "002_packshot_REDREX_-_EXPORT_-_STOMP_-_WATERMELON_-_234gm_Front.png"
+        "photo": "002_packshot_REDREX_-_EXPORT_-_STOMP_-_WATERMELON_-_234gm_Front.png",
+        "nutrition_label": {
+          "file": "008_reference_Stomp_watermelon.png",
+          "background": "#000000"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Fruit Punch. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-bcaa-5000mg",
@@ -1168,22 +1192,29 @@
       {
         "sku": "FG-RO-088",
         "title": "Fruit Punch / 30 Servings",
-        "photo": "001_packshot_REDREX_-_LOCAL_-_BCAA_-_FRUIT_PUNCH_-_300gm_Front.png"
+        "photo": "001_packshot_REDREX_-_LOCAL_-_BCAA_-_FRUIT_PUNCH_-_300gm_Front.png",
+        "nutrition_label": {
+          "file": "008_reference_REDREX_-_LOCAL_-_BCAA_-_FRUIT_PUNCH_-_300gm_Back.png"
+        }
       },
       {
         "sku": "FG-RO-086",
         "title": "Green Apple / 30 Servings",
-        "photo": "003_packshot_REDREX_-_LOCAL_-_BCAA_-_GREEN_APPLE_-_300gm_Front.png"
+        "photo": "003_packshot_REDREX_-_LOCAL_-_BCAA_-_GREEN_APPLE_-_300gm_Front.png",
+        "nutrition_label": {
+          "file": "006_reference_REDREX_-_LOCAL_-_BCAA_-_GREEN_APPLE_-_300gm_Back_001.png"
+        }
       },
       {
         "sku": "FG-RO-087",
         "title": "Lemon Lime / 30 Servings",
-        "photo": "002_packshot_REDREX_-_LOCAL_-_BCAA_-_LEMON_LIME_-_300gm_Front.png"
+        "photo": "002_packshot_REDREX_-_LOCAL_-_BCAA_-_LEMON_LIME_-_300gm_Front.png",
+        "nutrition_label": {
+          "file": "007_reference_REDREX_-_LOCAL_-_BCAA_-_LEMON_LIME_-_300gm_Back_001.png"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Fruit Punch. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-glutamine-5000mg-flavored",
@@ -1199,17 +1230,21 @@
       {
         "sku": "FG-RO-083",
         "title": "Fruit Punch / 50 Servings",
-        "photo": "001_packshot_REDREX_-_LOCAL_-_GLUTAMINE_-_FRUIT_PUNCH_-_305gm_Front.png"
+        "photo": "001_packshot_REDREX_-_LOCAL_-_GLUTAMINE_-_FRUIT_PUNCH_-_305gm_Front.png",
+        "nutrition_label": {
+          "file": "003_reference_REDREX_-_LOCAL_-_GLUTAMINE_-_FRUIT_PUNCH_-_305gm_Back_001.png"
+        }
       },
       {
         "sku": "FG-RO-082",
         "title": "Lemon Lime / 50 Servings",
-        "photo": "002_packshot_REDREX_-_LOCAL_-_GLUTAMINE_-_LEMON_LIME_-_305gm_Front.png"
+        "photo": "002_packshot_REDREX_-_LOCAL_-_GLUTAMINE_-_LEMON_LIME_-_305gm_Front.png",
+        "nutrition_label": {
+          "file": "004_reference_REDREX_-_LOCAL_-_GLUTAMINE_-_LEMON_LIME_-_305gm_Back.png"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Fruit Punch. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-citrulline-90-gm",
@@ -1295,13 +1330,9 @@
     "gallery": [
       "001_packshot_REDREX_-_EXPORT_-_CREATINE_-_MANGO_-_300g_Front.png"
     ],
-    "nutrition_label": {
-      "file": "999_back-label_redrex-creatine-orange-official-reference.png"
-    },
+    "nutrition_label": null,
     "variants": [],
-    "notes": [
-      "Label file is named Orange; your product is Mango."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-creatine-hcl-750mg-fruit-punch",
@@ -1336,17 +1367,23 @@
       {
         "sku": "FG-RO-069",
         "title": "Chocolate Peanut Butter / 60 Servings",
-        "photo": "001_packshot_BEEF_protein_isolate_CPB.png"
+        "photo": "001_packshot_BEEF_protein_isolate_CPB.png",
+        "nutrition_label": {
+          "file": "006_packshot_Beef_protein_isolate_CPB.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-054",
         "title": "Vanilla / 60 Servings",
-        "photo": "002_packshot_BEEF_protein_isolate_VAN.png"
+        "photo": "002_packshot_BEEF_protein_isolate_VAN.png",
+        "nutrition_label": {
+          "file": "007_packshot_Beef_protein_isolate_vanilla.png",
+          "background": "#000000"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Vanilla. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-all-in-isolate",
@@ -1362,27 +1399,41 @@
       {
         "sku": "FG-RO-258",
         "title": "Chocolate / 30 Servings",
-        "photo": "001_packshot_REDREX_-_EXPORT_-_ALL_IN_ISOLATE_-_CHOCOLATE_-1020_gm_Front.png"
+        "photo": "001_packshot_REDREX_-_EXPORT_-_ALL_IN_ISOLATE_-_CHOCOLATE_-1020_gm_Front.png",
+        "nutrition_label": {
+          "file": "011_reference_all_in_isolate_chocolate.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-261",
         "title": "Cookies & Cream / 30 Servings",
-        "photo": "003_packshot_REDREX_-_EXPORT_-_ALL_IN_ISOLATE_-_COOKIES_CREAM_-_1020_gm_Front.png"
+        "photo": "003_packshot_REDREX_-_EXPORT_-_ALL_IN_ISOLATE_-_COOKIES_CREAM_-_1020_gm_Front.png",
+        "nutrition_label": {
+          "file": "013_reference_all_in_isolate_C_C.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-259",
         "title": "Strawberry / 30 Servings",
-        "photo": "002_packshot_REDREX_-_EXPORT_-_ALL_IN_ISOLATE_-_STRAWBERRY_-_1020_gm_Front.png"
+        "photo": "002_packshot_REDREX_-_EXPORT_-_ALL_IN_ISOLATE_-_STRAWBERRY_-_1020_gm_Front.png",
+        "nutrition_label": {
+          "file": "010_reference_all_in_isolate_strawberry.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-260",
         "title": "Vanilla / 30 Servings",
-        "photo": "004_packshot_REDREX_-_EXPORT_-_ALL_IN_ISOLATE_-_VANILLA_-_1020_gm_Front.png"
+        "photo": "004_packshot_REDREX_-_EXPORT_-_ALL_IN_ISOLATE_-_VANILLA_-_1020_gm_Front.png",
+        "nutrition_label": {
+          "file": "012_reference_all_in_isolate_VANILLA.png",
+          "background": "#000000"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Chocolate. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-all-in-protein",
@@ -1398,7 +1449,11 @@
       {
         "sku": "FG-RO-250",
         "title": "Chocolate / 30 Servings",
-        "photo": "001_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_CHOCOLATE_-_960_gm_Front.png"
+        "photo": "001_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_CHOCOLATE_-_960_gm_Front.png",
+        "nutrition_label": {
+          "file": "010_reference_all_in_protein_chocolate.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-253",
@@ -1408,17 +1463,23 @@
       {
         "sku": "FG-RO-251",
         "title": "Strawberry / 30 Servings",
-        "photo": "002_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_STRAWBERRY_-_960_gm_Front.png"
+        "photo": "002_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_STRAWBERRY_-_960_gm_Front.png",
+        "nutrition_label": {
+          "file": "012_reference_all_in_protein_strawberry.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-252",
         "title": "Vanilla / 30 Servings",
-        "photo": "004_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_VANILLA_-_960_gm_Front.png"
+        "photo": "004_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_VANILLA_-_960_gm_Front.png",
+        "nutrition_label": {
+          "file": "011_reference_All_in_protein_vanilla.png",
+          "background": "#000000"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Chocolate. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-big-whey",
@@ -1440,7 +1501,11 @@
       {
         "sku": "FG-RO-180",
         "title": "Chocolate Peanut Butter / 60 Servings",
-        "photo": "003_packshot_BIGWHEYcpb.png"
+        "photo": "003_packshot_BIGWHEYcpb.png",
+        "nutrition_label": {
+          "file": "015_reference_big_whey_CPB.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-181",
@@ -1450,17 +1515,23 @@
       {
         "sku": "FG-RO-151",
         "title": "Strawberry / 60 Servings",
-        "photo": "006_packshot_BIGWHEYstraw.png"
+        "photo": "006_packshot_BIGWHEYstraw.png",
+        "nutrition_label": {
+          "file": "016_reference_big_whey_Straw.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-152",
         "title": "Vanilla / 60 Servings",
-        "photo": "004_packshot_BIGWHEYvan.png"
+        "photo": "004_packshot_BIGWHEYvan.png",
+        "nutrition_label": {
+          "file": "014_reference_big_whey_vanilla.png",
+          "background": "#000000"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Vanilla. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-hydro-big",
@@ -1511,23 +1582,32 @@
       {
         "sku": "FG-RO-274",
         "title": "Choco Nova / 25 Servings",
-        "photo": "003_packshot_Oats_protein_2lb_choco_nova.png"
+        "photo": "003_packshot_Oats_protein_2lb_choco_nova.png",
+        "nutrition_label": {
+          "file": "008_reference_oats_protein_choco_nova.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-276",
         "title": "Golden Banana / 25 Servings",
-        "photo": "001_packshot_REDREX_-_LOCAL_-_OAT_PROTEIN_-_GOLDEN_BANANA_-_900_gm_Front.png"
+        "photo": "001_packshot_REDREX_-_LOCAL_-_OAT_PROTEIN_-_GOLDEN_BANANA_-_900_gm_Front.png",
+        "nutrition_label": {
+          "file": "009_reference_oats_protein_Golden_banana.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-275",
         "title": "Strawberry Cremé / 25 Servings",
-        "photo": "002_packshot_Oats_protein_2lb_strawberry_creme.png"
+        "photo": "002_packshot_Oats_protein_2lb_strawberry_creme.png",
+        "nutrition_label": {
+          "file": "010_reference_oats_protein_Strawberry_creme.png",
+          "background": "#000000"
+        }
       }
     ],
-    "notes": [
-      "Label says 15 servings, product says 25. Check which is right.",
-      "One label per product: this one is Choco Nova. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-cream-of-rice",
@@ -1544,22 +1624,32 @@
       {
         "sku": "FG-RO-269",
         "title": "Apple Cinnamon / 30 Servings",
-        "photo": "002_packshot_REDREX_-_LOCAL_-_CREAM_OF_RICE_-_APPLE_CINNAMON_-_900_gm_Front.png"
+        "photo": "002_packshot_REDREX_-_LOCAL_-_CREAM_OF_RICE_-_APPLE_CINNAMON_-_900_gm_Front.png",
+        "nutrition_label": {
+          "file": "012_reference_Cream_of_rice_apple_cinnamon.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-268",
         "title": "Banana Cream / 30 Servings",
-        "photo": "004_packshot_REDREX_-_LOCAL_-_CREAM_OF_RICE_-_BANANA_CREAMPIE_-_900_gm_Front.png"
+        "photo": "004_packshot_REDREX_-_LOCAL_-_CREAM_OF_RICE_-_BANANA_CREAMPIE_-_900_gm_Front.png",
+        "nutrition_label": {
+          "file": "011_reference_Cream_of_rice_Banana_Cream_Pie.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-267",
         "title": "Strawberry Ripple / 30 Servings",
-        "photo": "003_packshot_REDREX_-_LOCAL_-_CREAM_OF_RICE_-_STRAWBERRY_RIPPLE_-_900_gm_Front.png"
+        "photo": "003_packshot_REDREX_-_LOCAL_-_CREAM_OF_RICE_-_STRAWBERRY_RIPPLE_-_900_gm_Front.png",
+        "nutrition_label": {
+          "file": "010_reference_Cream_of_rice_strawberry_ripple.png",
+          "background": "#000000"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Apple Cinnamon. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-beef-mass-gainer",
@@ -1576,7 +1666,11 @@
       {
         "sku": "FG-RO-094",
         "title": "Chocolate / 14 Servings",
-        "photo": "001_packshot_REDREX_-_LOCAL_-_BEEF_MASS_-_CHOCOLATE_-_6lb_Front.png"
+        "photo": "001_packshot_REDREX_-_LOCAL_-_BEEF_MASS_-_CHOCOLATE_-_6lb_Front.png",
+        "nutrition_label": {
+          "file": "009_reference_Beef_Mass_Choco.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-095",
@@ -1586,17 +1680,23 @@
       {
         "sku": "FG-RO-101",
         "title": "Strawberry / 14 Servings",
-        "photo": "004_packshot_REDREX_-_LOCAL_-_BEEF_MASS_-_STRAWBERRY_-_6lb_Front.png"
+        "photo": "004_packshot_REDREX_-_LOCAL_-_BEEF_MASS_-_STRAWBERRY_-_6lb_Front.png",
+        "nutrition_label": {
+          "file": "007_reference_Beef_Mass_Strawberry.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-096",
         "title": "Vanilla / 14 Servings",
-        "photo": "002_packshot_REDREX_-_LOCAL_-_BEEF_MASS_-_VANILLA_-_6lb_Front.png"
+        "photo": "002_packshot_REDREX_-_LOCAL_-_BEEF_MASS_-_VANILLA_-_6lb_Front.png",
+        "nutrition_label": {
+          "file": "008_reference_Beef_Mass_vanilla.png",
+          "background": "#000000"
+        }
       }
     ],
-    "notes": [
-      "One label per product: this one is Vanilla. Other flavors can differ slightly."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-big-mass-gainer",
@@ -1613,12 +1713,20 @@
       {
         "sku": "FG-RO-187",
         "title": "Chocolate / 16 Servings",
-        "photo": "001_packshot_REDREX_-_EXPORT_-_BIG_MASS_-_CHOCOLATE_-_12lb_Front.png"
+        "photo": "001_packshot_REDREX_-_EXPORT_-_BIG_MASS_-_CHOCOLATE_-_12lb_Front.png",
+        "nutrition_label": {
+          "file": "006_reference_Big_Mass_Choco.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-188",
         "title": "Strawberry / 16 Servings",
-        "photo": "003_packshot_REDREX_-_EXPORT_-_BIG_MASS_-_STRAWBERRY_-_12lb_Front.png"
+        "photo": "003_packshot_REDREX_-_EXPORT_-_BIG_MASS_-_STRAWBERRY_-_12lb_Front.png",
+        "nutrition_label": {
+          "file": "007_reference_Big_Mass_Strawberry.png",
+          "background": "#000000"
+        }
       },
       {
         "sku": "FG-RO-189",
@@ -1626,8 +1734,6 @@
         "photo": "002_packshot_REDREX_-_EXPORT_-_BIG_MASS_-_VANILLA_-_12lb_Front.png"
       }
     ],
-    "notes": [
-      "One label per product: this one is Chocolate. Other flavors can differ slightly."
-    ]
+    "notes": []
   }
 ]

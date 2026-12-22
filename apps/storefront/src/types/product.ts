@@ -15,6 +15,8 @@ export type ProductVariant = {
   image?: string;
   // A line only this variant has, e.g. "450 g · 15 servings", shown under the product description.
   description?: string;
+  // This flavor's own nutrition facts label; without one the product's is shown.
+  nutritionLabel?: string;
 };
 
 export type ProductOption = {

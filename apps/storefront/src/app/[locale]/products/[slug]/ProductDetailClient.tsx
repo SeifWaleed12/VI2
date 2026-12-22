@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import Link from "@/components/LocaleLink";
 import VariantSelector from "@/components/VariantSelector";
-import { initialSelection, isPurchasableVariant, matchesSelection, pickerOptions } from "@/lib/product-variants";
+import { initialSelection, isPurchasableVariant, matchesSelection, nutritionLabelFor, pickerOptions } from "@/lib/product-variants";
 import { useCart } from "@/context/CartContext";
 import { isLowStock } from "@/lib/catalogMeta";
 import { listProducts } from "@/lib/medusa/services/products";
@@ -68,6 +68,9 @@ const COPY = {
     noDescription: "No description yet.",
     nutrition: "Nutrition facts",
     nutritionAlt: "Nutrition facts label",
+    labelOtherFlavor: (flavor?: string) => flavor
+      ? `This label is for ${flavor}. Ingredients and values can differ in other flavors.`
+      : "This label may be for another flavor. Ingredients and values can differ.",
     enlarge: "Tap to enlarge",
     similar: "Similar products",
     viewAll: "View all",
@@ -112,6 +115,9 @@ const COPY = {
     noDescription: "لا يوجد وصف بعد.",
     nutrition: "القيم الغذائية",
     nutritionAlt: "ملصق القيم الغذائية",
+    labelOtherFlavor: (flavor?: string) => flavor
+      ? `هذا الملصق لنكهة ${flavor}. قد تختلف المكونات والقيم في النكهات الأخرى.`
+      : "قد يكون هذا الملصق لنكهة أخرى، وقد تختلف المكونات والقيم الغذائية.",
     enlarge: "اضغط للتكبير",
     similar: "منتجات مشابهة",
     viewAll: "عرض الكل",
@@ -174,6 +180,7 @@ export default function ProductDetailClient({
     [options.length, variants, selectedOptions],
   );
   const invalidSelection = variants.length > 0 && !selectedVariant;
+  const nutritionLabel = nutritionLabelFor(product, selectedVariant);
   const shownPhoto = (photo === 0 && selectedVariant?.image) || photos[photo] || product.image;
   const price = variants.length ? selectedVariant?.price ?? 0 : product.price;
   const compareAtPrice = variants.length ? selectedVariant?.compareAtPrice : product.compareAtPrice;
@@ -430,12 +437,13 @@ export default function ProductDetailClient({
                 )}
               </section>
 
-              {product.nutritionLabel && (
+              {nutritionLabel && (
                 <section className={styles.block} aria-labelledby="product-nutrition">
                   <h2 id="product-nutrition" className={styles.blockTitle}>{copy.nutrition}</h2>
+                  {nutritionLabel.otherFlavor && <p className={styles.muted}>{copy.labelOtherFlavor(nutritionLabel.flavor)}</p>}
                   {/* The full-size photo in a new tab, where it can be zoomed to read the small print. */}
-                  <a href={product.nutritionLabel} target="_blank" rel="noopener" className={styles.nutritionLabel}>
-                    <CatalogImage src={product.nutritionLabel} alt={copy.nutritionAlt} loading="lazy" decoding="async" />
+                  <a href={nutritionLabel.url} target="_blank" rel="noopener" className={styles.nutritionLabel}>
+                    <CatalogImage key={nutritionLabel.url} src={nutritionLabel.url} alt={copy.nutritionAlt} loading="lazy" decoding="async" />
                     <span className={styles.muted}>{copy.enlarge}</span>
                   </a>
                 </section>

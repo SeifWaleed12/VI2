@@ -13,11 +13,11 @@ const NOT_AN_IMAGE = "The label must be a PNG, JPG or WebP image up to 10 MB."
 const LABEL_URL = "nutrition_label_url"
 const LABEL_FILE_ID = "nutrition_label_file_id"
 
-type Product = { id: string, handle: string, metadata: Record<string, unknown> | null }
+type Product = { id: string, handle: string, metadata: Record<string, unknown> | null, variants?: { metadata: Record<string, unknown> | null }[] }
 
 async function product(req: MedusaRequest): Promise<Product> {
   const { data: [found] } = await req.scope.resolve(ContainerRegistrationKeys.QUERY)
-    .graph({ entity: "product", fields: ["id", "handle", "metadata"], filters: { id: req.params.id } })
+    .graph({ entity: "product", fields: ["id", "handle", "metadata", "variants.metadata"], filters: { id: req.params.id } })
   if (!found) throw new MedusaError(MedusaError.Types.NOT_FOUND, `Product ${req.params.id} was not found`)
   return found as Product
 }
@@ -30,6 +30,14 @@ async function deleteFile(container: MedusaContainer, fileId: unknown) {
   } catch {
     container.resolve(ContainerRegistrationKeys.LOGGER).warn(`Could not delete nutrition label file ${fileId}`)
   }
+}
+
+// A flavor can show the same file (variant metadata nutrition_label_url), so the
+// product's old file is deleted only when no variant still uses it.
+async function deleteOldLabel(container: MedusaContainer, before: Product) {
+  const url = before.metadata?.[LABEL_URL]
+  if (before.variants?.some((variant) => url && variant.metadata?.[LABEL_URL] === url)) return
+  await deleteFile(container, before.metadata?.[LABEL_FILE_ID])
 }
 
 // Only the label keys are sent: Medusa merges them into the stored metadata, so
@@ -72,7 +80,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     throw error
   }
   // The file provider gives every upload its own key; the check guards a provider that does not.
-  if (current.metadata?.[LABEL_FILE_ID] !== file.id) await deleteFile(req.scope, current.metadata?.[LABEL_FILE_ID])
+  if (current.metadata?.[LABEL_FILE_ID] !== file.id) await deleteOldLabel(req.scope, current)
   res.json({ nutrition_label: { url: file.url } })
 }
 
@@ -81,6 +89,6 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 export async function DELETE(req: MedusaRequest, res: MedusaResponse) {
   const current = await product(req)
   await saveLabel(req, current.id, "", "")
-  await deleteFile(req.scope, current.metadata?.[LABEL_FILE_ID])
+  await deleteOldLabel(req.scope, current)
   res.json({ nutrition_label: null })
 }
