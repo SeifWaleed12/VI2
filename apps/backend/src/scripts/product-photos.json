@@ -117,9 +117,7 @@
     "gallery": [
       "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png"
     ],
-    "nutrition_label": {
-      "file": "999_back-label_micronized-creatine-300g-unflavored.png"
-    },
+    "nutrition_label": null,
     "variants": [
       {
         "sku": "ON-CREATINE-187-BLUE",
@@ -157,23 +155,15 @@
       {
         "sku": "ON-CREATINE-187-UF",
         "title": "Unflavored / 55 Servings",
-        "photo": "002_packshot_eu-on-creatinebenelux-187g-55sv-unflavoured-6079615-aligned.png",
-        "nutrition_label": {
-          "file": "999_back-label_micronized-creatine-300g-unflavored.png"
-        }
+        "photo": "002_packshot_eu-on-creatinebenelux-187g-55sv-unflavoured-6079615-aligned.png"
       },
       {
         "sku": "ON-CREATINE-317-UF",
         "title": "Unflavored / 93 Servings",
-        "photo": "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png",
-        "nutrition_label": {
-          "file": "999_back-label_micronized-creatine-300g-unflavored.png"
-        }
+        "photo": "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png"
       }
     ],
-    "notes": [
-      "Label is the US version (5 g per serving); the front photos are the EU version (3 g)."
-    ]
+    "notes": []
   },
   {
     "handle": "gold-standard-pre-workout-powder",
