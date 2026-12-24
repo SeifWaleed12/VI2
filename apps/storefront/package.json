@@ -11,7 +11,9 @@
     "test": "jest --runInBand"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@medusajs/js-sdk": "^2.21.0",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.37.0",
     "next": "16.3.3",
     "react": "19.2.8",

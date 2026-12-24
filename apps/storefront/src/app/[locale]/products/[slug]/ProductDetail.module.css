@@ -56,7 +56,7 @@
 
 .top,
 .stage,
-.card { grid-area: 1 / 1; }
+.side { grid-area: 1 / 1; }
 
 .top {
   z-index: 1;
@@ -118,7 +118,7 @@
   overflow: hidden;
 }
 
-/* The space beside the card. */
+/* The space beside the column of card and panels. */
 .set {
   position: absolute;
   inset-block: 0;
@@ -208,6 +208,35 @@
   object-fit: contain;
 }
 
+/* The label photo waits over the pack photo, cut away until the nutrition panel is reached (use-label-turn.ts). */
+.label {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0 calc(var(--gutter) + var(--card) + 32px);
+  padding: 68px 0 112px;
+  padding-inline-start: var(--gutter);
+  overflow: hidden;
+  background: var(--cream);
+  clip-path: inset(100% 0% 0% 0%);
+  /* A wide pack fades out before the text instead of being cut. */
+  mask-image: linear-gradient(90deg, transparent, #000 72px calc(100% - 72px), transparent);
+}
+
+/* On nearly every pack the facts are printed a little left of and above the middle. */
+.labelPhoto {
+  height: 100%;
+  transform-origin: 42% 46%;
+}
+
+/* The photo is already moved in on, so the glass needs less. */
+.labelPhoto .labelGlass {
+  --glass: 150px;
+  --power: 2.4;
+  height: 100%;
+}
+
+.phoneLabel { display: none; }
+
 /* Motion: short and soft. The photo is set down at each choice. */
 @media (prefers-reduced-motion: no-preference) {
   .setDown { animation: setDown 640ms var(--settle); }
@@ -219,8 +248,6 @@
 
   /* Sections ease in as they are scrolled to, where the browser can tie motion to scrolling. */
   @supports (animation-timeline: view()) {
-    .details > *,
-    .nutrition h2,
     .similarHead,
     .tiles > li {
       animation: ease linear both;
@@ -244,14 +271,16 @@
 
 /* Order card. */
 
-.card {
+.side {
   position: relative;
   z-index: 1;
-  align-self: start;
   justify-self: end;
   width: var(--card);
   min-width: 0;
-  margin: 16px var(--gutter) 56px;
+  margin: 16px var(--gutter) 0;
+}
+
+.card {
   padding: 24px 32px;
   display: flex;
   flex-direction: column;
@@ -541,41 +570,22 @@
   font-weight: 700;
 }
 
-/* What is inside: the size counted out and the facts, beside the nutrition label. */
+/* The panels under the card, beside the photo. */
 
-.details {
-  width: min(calc(100% - 64px), var(--page-width));
-  margin: 0 auto;
-  padding-block: 104px;
+.panel {
+  padding-block: 112px;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 48px 96px;
-  align-items: start;
+  gap: 32px;
 }
 
-.withLabel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.withLabel .details {
-  width: auto;
-  margin: 0;
-  padding-inline: var(--gutter) clamp(32px, 6vw, 96px);
-  grid-template-columns: minmax(0, 1fr);
+.nutrition {
+  min-height: calc(100svh - var(--header));
   align-content: center;
+  justify-items: start;
+  gap: 20px;
 }
 
-.count {
-  margin: 0 0 28px;
-  font-family: var(--font-heading);
-  font-size: var(--text-page-title);
-  font-weight: var(--weight-display);
-  line-height: var(--leading-display);
-  text-transform: uppercase;
-}
-
-[dir="rtl"] .count { line-height: 1.2; }
+.nutrition p { margin: 0; }
 
 @property --count {
   syntax: "<integer>";
@@ -590,13 +600,6 @@
 }
 
 .number::before { content: counter(count); }
-
-.dotsNote {
-  margin: 20px 0 0;
-  color: var(--text-muted);
-  font-size: var(--text-ui);
-  line-height: var(--leading-ui);
-}
 
 .facts { margin: 0; border-top: 1px solid var(--ink); }
 
@@ -630,8 +633,7 @@
   gap: 6px;
 }
 
-.blockTitle,
-.nutrition h2 {
+.blockTitle {
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--text-page-title);
@@ -640,10 +642,10 @@
   text-transform: uppercase;
 }
 
-[dir="rtl"] :is(.blockTitle, .nutrition h2) { line-height: 1.2; }
+[dir="rtl"] .blockTitle { line-height: 1.2; }
 
 .description {
-  padding-bottom: 104px;
+  padding-block: 104px;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 24px 64px;
@@ -660,35 +662,8 @@
   line-height: var(--leading-body);
 }
 
-/* Nutrition label: large, with the glass to read it. */
-
-.nutrition {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--cream);
-}
-
-.nutrition a {
-  height: 100%;
-  padding: 72px var(--gutter) 56px clamp(32px, 6vw, 96px);
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.nutritionPhoto { flex: 1; min-height: clamp(420px, 60svh, 600px); }
-
-.nutritionPhoto > :first-child {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .enlarge {
-  align-self: flex-start;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -853,7 +828,6 @@
   .page { --card: 420px; }
   .card { padding-inline: 24px; }
   .title { font-size: 2.75rem; }
-  .details { column-gap: 56px; }
 }
 
 /* One column: the photo on top, the card under it. */
@@ -862,7 +836,7 @@
   .shell { width: calc(100% - 32px); }
   .top,
   .stage,
-  .card { grid-area: auto; }
+  .side { grid-area: auto; }
 
   /* Only the way back to the category; the full path takes three lines here. */
   .breadcrumbs { min-height: 48px; max-width: none; }
@@ -894,10 +868,9 @@
 
   .thumb { width: 48px; height: 48px; padding: 4px; }
 
+  .side { justify-self: stretch; width: auto; margin: 0; background: var(--paper); }
+
   .card {
-    justify-self: stretch;
-    width: auto;
-    margin: 0;
     padding: 24px 16px 28px;
     box-shadow: none;
   }
@@ -905,17 +878,21 @@
   .title { font-size: clamp(2.5rem, 11.5vw, 3.5rem); }
   [dir="rtl"] .title { font-size: 1.875rem; }
 
-  .details,
-  .withLabel .details { width: auto; padding: 40px 16px 64px; gap: 40px; }
-  .details,
-  .withLabel,
-  .description { grid-template-columns: minmax(0, 1fr); }
-  .description { padding-bottom: 64px; }
-  .count,
-  .blockTitle,
-  .nutrition h2 { font-size: var(--text-page-title-mobile); }
-  .nutrition a { padding: 40px 16px; gap: 20px; }
-  .nutritionPhoto { min-height: 104vw; }
+  .label { display: none; }
+  .labelPhoto { transform-origin: 35% 46%; }
+  .panel { padding: 40px 16px 56px; }
+  .nutrition { min-height: 0; background: var(--cream); }
+
+  .phoneLabel {
+    justify-self: stretch;
+    height: 112vw;
+    margin-inline: -16px;
+    display: block;
+    overflow: hidden;
+  }
+
+  .description { grid-template-columns: minmax(0, 1fr); padding-block: 48px 64px; }
+  .blockTitle { font-size: var(--text-page-title-mobile); }
 
   .similar { padding-block: 24px 40px; }
   .tiles { width: auto; padding-inline: 16px; grid-auto-columns: 58vw; gap: 12px; scroll-padding-inline: 16px; }

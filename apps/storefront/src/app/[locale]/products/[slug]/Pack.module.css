@@ -1,14 +1,15 @@
-/* The glass over a photo, and the dots that count a pack. */
+/* The glass over a photo, and how long a pack lasts. */
 
-.magnifier {
+/* Gives way to the class passed in, whichever stylesheet loads first. */
+:where(.magnifier) {
+  --glass: 210px;
+  --power: 2.6;
   container-type: size;
   position: relative;
   display: block;
 }
 
 .lens {
-  --glass: 210px;
-  --power: 2.6;
   position: absolute;
   top: calc(var(--y, 0.5) * 100cqh - var(--glass) / 2);
   left: calc(var(--x, 0.5) * 100cqw - var(--glass) / 2);
@@ -41,11 +42,67 @@
   .magnifier:hover:has(img) .lens { opacity: 1; scale: 1; }
 }
 
+.days {
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.stepper {
+  composes: quantity from "./ProductDetail.module.css";
+}
+
+.lasts {
+  margin-inline-start: auto;
+  font-family: var(--font-heading);
+  font-size: var(--text-section);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+}
+
+.sizes {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sizes button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.sizes button:hover { border-color: var(--ink); }
+
+.sizes button[aria-pressed="true"] {
+  border-color: var(--ink);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.note {
+  margin: 20px 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
 .dots {
   display: flex;
   flex-wrap: wrap;
   gap: calc(var(--dot) * 0.34);
 }
+
+.day { display: flex; gap: inherit; }
+.day[data-grouped] { gap: calc(var(--dot) * 0.12); }
 
 .dot {
   width: calc(var(--dot) * 0.66);
@@ -63,4 +120,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .dot { transition-delay: var(--delay); }
+}
+
+/* A phone: the label and the stepper on one line, the answer on the next. */
+@media (max-width: 860px) {
+  .days > :first-child { flex: 1; }
+  .lasts { width: 100%; margin: 0; }
 }

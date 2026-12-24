@@ -159,7 +159,7 @@ it("counts out the chosen size against the largest, and only for a size that can
   const html = render({ options: [{ id: "s", title: "Size", values: ["76 Servings", "30 Servings"] }], variants });
   expect(html.match(/class="dot"/g)).toHaveLength(76);
   expect(html.match(/data-filled="true"/g)).toHaveLength(30);
-  expect(html).toContain("The lighter ones show what the largest size adds.");
+  expect(html).toContain("The lighter dots show what the largest size adds.");
   const one = render({ options: [{ id: "s", title: "Size", values: ["30 Servings"] }], variants });
   expect(one.match(/class="dot"/g)).toHaveLength(30);
   expect(one).not.toContain("lighter");
@@ -179,4 +179,17 @@ it("puts a short description under the title and a long one in its own section",
 
 it("keeps the buy bar out of reach until the page's own button leaves the screen", () => {
   expect(render({})).toMatch(/class="buyBar" inert=""/);
+});
+
+it("says the label can differ by flavor only when there are flavors to choose from", () => {
+  const nutritionLabel = "https://cdn.test/label.jpg";
+  const flavors = (values: string[]) => render({ nutritionLabel, options: [{ id: "f", title: "Flavors", values }] });
+  expect(flavors(["Banana", "Vanilla"])).toContain("It can differ by flavor.");
+  expect(flavors(["Banana"])).not.toContain("It can differ by flavor.");
+});
+
+it("starts the day count at one a day", () => {
+  const html = render({ options: [{ id: "s", title: "Size", values: ["30 Servings"] }], variants: [{ id: "v", title: "30", sku: "S", price: 300, stock: 20, options: { Size: "30 Servings" } }] });
+  expect(html).toContain("Servings a day");
+  expect(html).toContain("Lasts 30 days");
 });
