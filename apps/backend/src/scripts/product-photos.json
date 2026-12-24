@@ -18,7 +18,11 @@
       {
         "sku": "ON-WHEY-900-BAN",
         "title": "Banana Cream / 30 Servings",
-        "photo": "009_packshot_us-gsw-2lb-banana-fop-7fb5b1dc-cc29-4fed-a6fa-e8c9373348ac.png"
+        "photo": "009_packshot_us-gsw-2lb-banana-fop-7fb5b1dc-cc29-4fed-a6fa-e8c9373348ac.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "whey-gold-standard-banana-cream-2lb-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-2280-BAN",
@@ -34,7 +38,11 @@
       {
         "sku": "ON-WHEY-900-CHAZ",
         "title": "Chocolate Hazelnut / 30 Servings",
-        "photo": "006_packshot_us-gsw-2lb-chochazelnut-fop.png"
+        "photo": "006_packshot_us-gsw-2lb-chochazelnut-fop.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "whey-gold-standard-chocolate-hazelnut-2lb-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-2280-CHAZ",
@@ -56,7 +64,11 @@
       {
         "sku": "ON-WHEY-2280-PB",
         "title": "Chocolate Peanut Butter / 76 Servings",
-        "photo": "008_packshot_us-gsw-5lb-chocpb-fop.png"
+        "photo": "008_packshot_us-gsw-5lb-chocpb-fop.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "whey-gold-standard-chocolate-peanut-butter-5lb-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-450-COOK",
@@ -72,7 +84,11 @@
       {
         "sku": "ON-WHEY-2280-COOK",
         "title": "Cookies & Cream / 76 Servings",
-        "photo": "005_packshot_us-gsw-5lb-cookiescrm-main-image.png"
+        "photo": "005_packshot_us-gsw-5lb-cookiescrm-main-image.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "whey-gold-standard-cookies-and-cream-5lb-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-450-FVAN",

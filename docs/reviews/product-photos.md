@@ -34,10 +34,13 @@
 - The note text is in the page's `COPY` object like its other text, not in `i18n.ts`.
 
 ## Labels added on 2026-12-24
-The map now names 10 label files with `"dir": "vi2-prepared-images"`, a folder beside the client folders
+The map now names 14 label files with `"dir": "vi2-prepared-images"`, a folder beside the client folders
 (`D:\e commerce\VI2 FInal\`), outside git. The import must read `file` from that folder when `dir` is set.
 Seif chose each of them: Pre-Workout (2), Amino Energy (3), Super Mass vanilla (both sizes), Crea Power
 150 g and 250 g, Whey X (one label for the product).
+
+Also four Gold Standard Whey labels (US), each on the one size it was printed for: Banana and Hazelnut 2 lb,
+Peanut Butter and Cookies 5 lb. Their counts (29, 27, 68, 68) match the tubs; the list still says 30 and 76.
 
 Known differences, accepted or to check:
 - The Fruit Punch label is the 300 g one and says 3 g creatine; the product text says 3.4 g.
