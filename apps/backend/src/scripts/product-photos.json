@@ -17,7 +17,7 @@
       },
       {
         "sku": "ON-WHEY-900-BAN",
-        "title": "Banana Cream / 30 Servings",
+        "title": "Banana Cream / 29 Servings",
         "photo": "009_packshot_us-gsw-2lb-banana-fop-7fb5b1dc-cc29-4fed-a6fa-e8c9373348ac.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -26,7 +26,7 @@
       },
       {
         "sku": "ON-WHEY-2280-BAN",
-        "title": "Banana Cream / 76 Servings",
+        "title": "Banana Cream / 73 Servings",
         "photo": "004_packshot_us-gsw-5lb-banana-main-image.png"
       },
       {
@@ -37,7 +37,7 @@
       },
       {
         "sku": "ON-WHEY-900-CHAZ",
-        "title": "Chocolate Hazelnut / 30 Servings",
+        "title": "Chocolate Hazelnut / 27 Servings",
         "photo": "006_packshot_us-gsw-2lb-chochazelnut-fop.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -46,7 +46,7 @@
       },
       {
         "sku": "ON-WHEY-2280-CHAZ",
-        "title": "Chocolate Hazelnut / 76 Servings",
+        "title": "Chocolate Hazelnut / 71 Servings",
         "photo": "006_packshot_us-gsw-2lb-chochazelnut-fop.png",
         "note": "photo shows the 2 lb tub"
       },
@@ -58,12 +58,12 @@
       },
       {
         "sku": "ON-WHEY-900-PB",
-        "title": "Chocolate Peanut Butter / 30 Servings",
+        "title": "Chocolate Peanut Butter / 27 Servings",
         "photo": "003_packshot_us-gsw-2lb-chocpb-main-image.png"
       },
       {
         "sku": "ON-WHEY-2280-PB",
-        "title": "Chocolate Peanut Butter / 76 Servings",
+        "title": "Chocolate Peanut Butter / 68 Servings",
         "photo": "008_packshot_us-gsw-5lb-chocpb-fop.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -78,12 +78,12 @@
       },
       {
         "sku": "ON-WHEY-900-COOK",
-        "title": "Cookies & Cream / 30 Servings",
+        "title": "Cookies & Cream / 27 Servings",
         "photo": "007_packshot_us-gsw-2lb-cookiescream-fop.png"
       },
       {
         "sku": "ON-WHEY-2280-COOK",
-        "title": "Cookies & Cream / 76 Servings",
+        "title": "Cookies & Cream / 68 Servings",
         "photo": "005_packshot_us-gsw-5lb-cookiescrm-main-image.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -98,7 +98,7 @@
       },
       {
         "sku": "ON-WHEY-900-FVAN",
-        "title": "French Vanilla / 30 Servings",
+        "title": "French Vanilla / 29 Servings",
         "photo": "002_packshot_gsw-french-van-2lb-fop.png"
       },
       {
@@ -115,7 +115,7 @@
       },
       {
         "sku": "ON-WHEY-900-VAN",
-        "title": "Vanilla Ice Cream / 30 Servings",
+        "title": "Vanilla Ice Cream / 29 Servings",
         "photo": "001_packshot_gsw-van-ice-cream-2lb-fop-ebd2dd87-85d5-4d19-94db-ae3007990919.png"
       },
       {

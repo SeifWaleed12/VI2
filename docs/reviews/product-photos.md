@@ -40,7 +40,7 @@ Seif chose each of them: Pre-Workout (2), Amino Energy (3), Super Mass vanilla (
 150 g and 250 g, Whey X (one label for the product).
 
 Also four Gold Standard Whey labels (US), each on the one size it was printed for: Banana and Hazelnut 2 lb,
-Peanut Butter and Cookies 5 lb. Their counts (29, 27, 68, 68) match the tubs; the list still says 30 and 76.
+Peanut Butter and Cookies 5 lb. Their counts (29, 27, 68, 68) match the tubs.
 
 Known differences, accepted or to check:
 - The Fruit Punch label is the 300 g one and says 3 g creatine; the product text says 3.4 g.
@@ -48,6 +48,9 @@ Known differences, accepted or to check:
 - The Super Mass label says about 8 servings and is also set on the 16-serving variant. It is 231 x 391 px.
 
 ## Data changed outside git
+- 2026-12-24, dev database: 10 Gold Standard Whey variants lowered to the tub counts (2 lb: 29, 29, 29, 27, 27, 27;
+  5 lb: 73, 71, 68, 68). Backup: `backup-whey-servings-2026-12-24.json` beside the client folders.
+  The Excel import sheet is not changed yet: it was open.
 - Dev database: Opti-Men sizes and size lines, Stomp from 25 to 26 servings (5 variants).
 - The same rows in Seif's import workbook, with a backup beside it.
 
