@@ -178,12 +178,20 @@
       {
         "sku": "ON-PRE-330-FRUIT",
         "title": "Fruit Punch / 30 Servings",
-        "photo": null
+        "photo": null,
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "pre-workout-fruit-punch-label.png"
+        }
       },
       {
         "sku": "ON-PRE-330-WATER",
         "title": "Watermelon / 30 Servings",
-        "photo": null
+        "photo": null,
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "pre-workout-watermelon-label.png"
+        }
       }
     ],
     "notes": [
@@ -204,17 +212,29 @@
         "sku": "ON-AMINO-270-FUSION",
         "title": "Fruit Fusion / 30 Servings",
         "photo": "003_packshot_on-1043769-image-01.png",
-        "note": "photo shows 65 servings"
+        "note": "photo shows 65 servings",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "amino-energy-fruit-fusion-label.png"
+        }
       },
       {
         "sku": "ON-AMINO-270-LEMON",
         "title": "Lemon & Lime / 30 Servings",
-        "photo": null
+        "photo": null,
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "amino-energy-lemon-lime-label.png"
+        }
       },
       {
         "sku": "ON-AMINO-270-ORG",
         "title": "Orange / 30 Servings",
-        "photo": null
+        "photo": null,
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "amino-energy-orange-label.png"
+        }
       }
     ],
     "notes": []
@@ -597,12 +617,20 @@
         "sku": "EN-SUPER-MASS-5400-VAN",
         "title": "Gourmet Vanilla / 16 Servings",
         "photo": "002_packshot_super-mass-gainer-gourmet-vanilla-product-thumbnail-product-detail-page-540x678.png",
-        "note": "photo shows the 8-serving tub"
+        "note": "photo shows the 8-serving tub",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "super-mass-gourmet-vanilla-label.jpg"
+        }
       },
       {
         "sku": "EN-SUPER-MASS-2700-VAN",
         "title": "Gourmet Vanilla / 8 Servings",
-        "photo": "002_packshot_super-mass-gainer-gourmet-vanilla-product-thumbnail-product-detail-page-540x678.png"
+        "photo": "002_packshot_super-mass-gainer-gourmet-vanilla-product-thumbnail-product-detail-page-540x678.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "super-mass-gourmet-vanilla-label.jpg"
+        }
       },
       {
         "sku": "EN-SUPER-MASS-5400-CHOC",
@@ -913,13 +941,21 @@
         "sku": "EN-CREAPURE-150-30",
         "title": "30 Servings",
         "photo": "001_packshot_creapower-400-mg-frontside-.png",
-        "note": "photo shows the 400 g tub"
+        "note": "photo shows the 400 g tub",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "crea-power-150-label.png"
+        }
       },
       {
         "sku": "EN-CREAPURE-250-50",
         "title": "50 Servings",
         "photo": "001_packshot_creapower-400-mg-frontside-.png",
-        "note": "photo shows the 400 g tub"
+        "note": "photo shows the 400 g tub",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "crea-power-250-label.png"
+        }
       },
       {
         "sku": "EN-CREAPURE-400-80",
@@ -1064,7 +1100,10 @@
       "001_packshot_chocolate-1.png",
       "002_packshot_chocolate-2.png"
     ],
-    "nutrition_label": null,
+    "nutrition_label": {
+      "dir": "vi2-prepared-images",
+      "file": "whey-x-label.webp"
+    },
     "variants": [
       {
         "sku": "EN-WHEYX-29-CHOC",

@@ -33,6 +33,17 @@
   must join them into one label image; the product page shows only one.
 - The note text is in the page's `COPY` object like its other text, not in `i18n.ts`.
 
+## Labels added on 2026-12-24
+The map now names 10 label files with `"dir": "vi2-prepared-images"`, a folder beside the client folders
+(`D:\e commerce\VI2 FInal\`), outside git. The import must read `file` from that folder when `dir` is set.
+Seif chose each of them: Pre-Workout (2), Amino Energy (3), Super Mass vanilla (both sizes), Crea Power
+150 g and 250 g, Whey X (one label for the product).
+
+Known differences, accepted or to check:
+- The Fruit Punch label is the 300 g one and says 3 g creatine; the product text says 3.4 g.
+- The Crea Power 250 g file is the 150 g table with its "Servings Per Container: 30" line removed.
+- The Super Mass label says about 8 servings and is also set on the 16-serving variant. It is 231 x 391 px.
+
 ## Data changed outside git
 - Dev database: Opti-Men sizes and size lines, Stomp from 25 to 26 servings (5 variants).
 - The same rows in Seif's import workbook, with a backup beside it.
