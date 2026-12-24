@@ -48,10 +48,20 @@ Known differences, accepted or to check:
 - The Super Mass label says about 8 servings and is also set on the 16-serving variant. It is 231 x 391 px.
 
 ## Extra gallery photos added on 2026-12-24
-20 side and back photos in 15 products. A `gallery` entry is a file name in the product folder, or
+19 side and back photos in 14 products (the All-In Protein back was taken out: it says 60 servings, the bag 30). A `gallery` entry is a file name in the product folder, or
 `{ "dir", "file" }` with `dir` relative to `D:\e commerce\VI2 FInal\`. The import must read both forms.
 Left out: the Whey X cookies and vanilla backs (garbled text, placeholder address and barcode),
 other sizes, unsold flavors, damaged pictures, and pill-size pictures with a broken ruler.
+
+## Newer client photos and labels added on 2026-12-24
+- 28 variant photos that were missing or showed another size, 7 sharper copies, 32 nutrition labels.
+- Main photos of Pre-Workout (was an unsold flavor) and Amino Energy (was the 65-serving tub) replaced.
+- A variant `photo` is now a file name or `{ "dir", "file" }`, like a gallery entry.
+- Labels printed on a full tub wrap are cropped to the table, in `vi2-prepared-images` (outside git). Green printer
+  marks on 10 of the 12 wrap labels are left as they are: erasing them would damage the numbers under them.
+- Six variants have the note "photo shows N servings": the tub has fewer servings than the list.
+- Left out: five ISO100 tubs with more servings than the list, Super Mass Fruity Pebbles 16 (only the 8 exists)
+  and the All-In Peanut Butter label (60 servings, bag says 30).
 
 ## Data changed outside git
 - 2026-12-24, dev database: 10 Gold Standard Whey variants lowered to the tub counts (2 lb: 29, 29, 29, 27, 27, 27;

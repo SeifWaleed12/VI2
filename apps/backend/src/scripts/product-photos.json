@@ -12,8 +12,10 @@
       {
         "sku": "ON-WHEY-450-BAN",
         "title": "Banana Cream / 15 Servings",
-        "photo": "009_packshot_us-gsw-2lb-banana-fop-7fb5b1dc-cc29-4fed-a6fa-e8c9373348ac.png",
-        "note": "photo shows the 2 lb tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/01-gold-standard-whey",
+          "file": "ON-WHEY-450-BAN.png"
+        }
       },
       {
         "sku": "ON-WHEY-900-BAN",
@@ -47,14 +49,18 @@
       {
         "sku": "ON-WHEY-2280-CHAZ",
         "title": "Chocolate Hazelnut / 71 Servings",
-        "photo": "006_packshot_us-gsw-2lb-chochazelnut-fop.png",
-        "note": "photo shows the 2 lb tub"
+        "photo": {
+          "dir": "vi2-prepared-images",
+          "file": "on-whey-2270-chaz-71.webp"
+        }
       },
       {
         "sku": "ON-WHEY-450-PB",
         "title": "Chocolate Peanut Butter / 15 Servings",
-        "photo": "003_packshot_us-gsw-2lb-chocpb-main-image.png",
-        "note": "photo shows the 2 lb tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/01-gold-standard-whey",
+          "file": "ON-WHEY-450-PB.png"
+        }
       },
       {
         "sku": "ON-WHEY-900-PB",
@@ -73,8 +79,10 @@
       {
         "sku": "ON-WHEY-450-COOK",
         "title": "Cookies & Cream / 15 Servings",
-        "photo": "007_packshot_us-gsw-2lb-cookiescream-fop.png",
-        "note": "photo shows the 2 lb tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/01-gold-standard-whey",
+          "file": "ON-WHEY-450-COOK.png"
+        }
       },
       {
         "sku": "ON-WHEY-900-COOK",
@@ -104,14 +112,18 @@
       {
         "sku": "ON-WHEY-2280-FVAN",
         "title": "French Vanilla / 76 Servings",
-        "photo": "002_packshot_gsw-french-van-2lb-fop.png",
-        "note": "photo shows the 2 lb tub"
+        "photo": {
+          "dir": "vi2-prepared-images",
+          "file": "on-whey-2280-fvan.webp"
+        }
       },
       {
         "sku": "ON-WHEY-450-VAN",
         "title": "Vanilla Ice Cream / 15 Servings",
-        "photo": "001_packshot_gsw-van-ice-cream-2lb-fop-ebd2dd87-85d5-4d19-94db-ae3007990919.png",
-        "note": "photo shows the 2 lb tub"
+        "photo": {
+          "dir": "vi2-prepared-images",
+          "file": "on-whey-450-van.webp"
+        }
       },
       {
         "sku": "ON-WHEY-900-VAN",
@@ -121,8 +133,10 @@
       {
         "sku": "ON-WHEY-2280-VAN",
         "title": "Vanilla Ice Cream / 76 Servings",
-        "photo": "001_packshot_gsw-van-ice-cream-2lb-fop-ebd2dd87-85d5-4d19-94db-ae3007990919.png",
-        "note": "photo shows the 2 lb tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/01-gold-standard-whey",
+          "file": "ON-WHEY-2280-VAN.png"
+        }
       }
     ],
     "notes": []
@@ -158,8 +172,11 @@
       {
         "sku": "ON-CREATINE-317-FRUIT",
         "title": "Fruit Punch / 93 Servings",
-        "photo": "005_packshot_eu-on-creatine-2475g-55sv-flavoured-fruitpunch-6079618-angle1-aligned.png",
-        "note": "photo shows 55 servings"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/02-micronised-creatine",
+          "file": "ON-CREATINE-FRUIT-360G-80.png"
+        },
+        "note": "photo shows 80 servings"
       },
       {
         "sku": "ON-CREATINE-187-ORG",
@@ -175,12 +192,20 @@
       {
         "sku": "ON-CREATINE-187-UF",
         "title": "Unflavored / 55 Servings",
-        "photo": "002_packshot_eu-on-creatinebenelux-187g-55sv-unflavoured-6079615-aligned.png"
+        "photo": "002_packshot_eu-on-creatinebenelux-187g-55sv-unflavoured-6079615-aligned.png",
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/01_ON-Creatine-Unflavoured-187g-55",
+          "file": "back-label.jpg"
+        }
       },
       {
         "sku": "ON-CREATINE-317-UF",
         "title": "Unflavored / 93 Servings",
-        "photo": "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png"
+        "photo": "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-creatine-317-uf-label.png"
+        }
       }
     ],
     "notes": []
@@ -189,7 +214,10 @@
     "handle": "gold-standard-pre-workout-powder",
     "folder": "03_optimum-nutrition_gold-standard-pre-workout-powder",
     "gallery": [
-      "001_packshot_on-1146473-image-01.png"
+      {
+        "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
+        "file": "ON-Gold-Standard-Pre-Workout-Fruit-Punch-330g-30-front.png"
+      }
     ],
     "nutrition_label": {
       "file": "999_back-label_gold-standard-pre-workout.png"
@@ -198,7 +226,10 @@
       {
         "sku": "ON-PRE-330-FRUIT",
         "title": "Fruit Punch / 30 Servings",
-        "photo": null,
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
+          "file": "ON-Gold-Standard-Pre-Workout-Fruit-Punch-330g-30-front.png"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "pre-workout-fruit-punch-label.png"
@@ -207,22 +238,26 @@
       {
         "sku": "ON-PRE-330-WATER",
         "title": "Watermelon / 30 Servings",
-        "photo": null,
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
+          "file": "ON-Gold-Standard-Pre-Workout-Watermelon-330g-30-front.png"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "pre-workout-watermelon-label.png"
         }
       }
     ],
-    "notes": [
-      "Main photo is Blueberry Lemonade, which you do not sell. Replace it."
-    ]
+    "notes": []
   },
   {
     "handle": "amino-energy-powder",
     "folder": "04_optimum-nutrition_amino-energy-powder-with-amino-acids",
     "gallery": [
-      "003_packshot_on-1043769-image-01.png"
+      {
+        "dir": "myairbridge-atAID42j1EE/front/04-amino-energy",
+        "file": "ON-AMINO-270-FUSION.png"
+      }
     ],
     "nutrition_label": {
       "file": "999_back-label_amino-energy.png"
@@ -231,8 +266,10 @@
       {
         "sku": "ON-AMINO-270-FUSION",
         "title": "Fruit Fusion / 30 Servings",
-        "photo": "003_packshot_on-1043769-image-01.png",
-        "note": "photo shows 65 servings",
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/04-amino-energy",
+          "file": "ON-AMINO-270-FUSION.png"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "amino-energy-fruit-fusion-label.png"
@@ -241,7 +278,10 @@
       {
         "sku": "ON-AMINO-270-LEMON",
         "title": "Lemon & Lime / 30 Servings",
-        "photo": null,
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/04-amino-energy",
+          "file": "ON-AMINO-270-LEMON.png"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "amino-energy-lemon-lime-label.png"
@@ -250,7 +290,10 @@
       {
         "sku": "ON-AMINO-270-ORG",
         "title": "Orange / 30 Servings",
-        "photo": null,
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/04-amino-energy",
+          "file": "ON-AMINO-270-ORG.jpg"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "amino-energy-orange-label.png"
@@ -409,19 +452,39 @@
       {
         "sku": "ON-ISO100-650-PB137",
         "title": "Chocolate Peanut Butter / 45 Servings",
-        "photo": "014_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-chocopeanutbutter.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-CHOC-PB-3LB-43.jpg"
+        },
+        "note": "photo shows 43 servings",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-pb137-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-1370-PB",
         "title": "Chocolate Peanut Butter / 71 Servings",
-        "photo": "014_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-chocopeanutbutter.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-CHOC-PB-5LB-71.jpg"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-1370-pb-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-CIN",
         "title": "Cinnamon Cereal / 20 Servings",
-        "photo": "006_packshot_dyma-iso100cincereal-productthumb-540x678-new.png"
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/10_Dymatize-ISO100-Cinnamon-Cereal-20",
+          "file": "front.jpg"
+        },
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/10_Dymatize-ISO100-Cinnamon-Cereal-20",
+          "file": "nutrition-facts-high-resolution.jpg"
+        }
       },
       {
         "sku": "ON-ISO100-1370-CIN",
@@ -443,14 +506,27 @@
       {
         "sku": "ON-ISO100-1370-PEBBLES",
         "title": "Cocoa Pebbles / 45 Servings",
-        "photo": "004_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cocoapebbles.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-COCOA-3LB-42.jpg"
+        },
+        "note": "photo shows 42 servings",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-1370-pebbles-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-PEBBLES",
         "title": "Cocoa Pebbles / 71 Servings",
-        "photo": "004_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cocoapebbles.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-COCOA-5LB-71.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-pebbles-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-COOK",
@@ -472,7 +548,14 @@
       {
         "sku": "ON-ISO100-650-CAP",
         "title": "Dunkin Cappuccino / 20 Servings",
-        "photo": "012_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkincappucchino.png"
+        "photo": {
+          "dir": "vi2-prepared-images",
+          "file": "iso100-dunkin-cap-20.jpg"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-cap-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-1370-CAP",
@@ -489,7 +572,14 @@
       {
         "sku": "ON-ISO100-650-MOCHA",
         "title": "Dunkin Mocha Latte / 20 Servings",
-        "photo": "011_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkinmochalatte.png"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-DUNKIN-MOCHA-20.jpg"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-mocha-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-1370-MOCHA",
@@ -500,8 +590,15 @@
       {
         "sku": "ON-ISO100-2300-MOCHA",
         "title": "Dunkin Mocha Latte / 71 Servings",
-        "photo": "011_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkinmochalatte.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "vi2-prepared-images",
+          "file": "iso100-dunkin-mocha-5lb-70.png"
+        },
+        "note": "photo shows 70 servings",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-mocha-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-FRUIT",
@@ -511,8 +608,14 @@
       {
         "sku": "ON-ISO100-1370-FRUITY",
         "title": "Fruity Pebbles / 45 Servings",
-        "photo": "002_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fruitypebbles.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-FRUITY-3LB-45.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-1370-fruity-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-FRUITY",
@@ -528,14 +631,28 @@
       {
         "sku": "ON-ISO100-1370-BROW",
         "title": "Fudge Brownie / 45 Servings",
-        "photo": "013_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fudgebrownie.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-FUDGE-3LB-42.png"
+        },
+        "note": "photo shows 42 servings",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-1370-brow-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-BROW",
         "title": "Fudge Brownie / 71 Servings",
-        "photo": "013_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fudgebrownie.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-FUDGE-5LB-70.jpg"
+        },
+        "note": "photo shows 70 servings",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-brow-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-GCHOC",
@@ -548,17 +665,32 @@
       {
         "sku": "ON-ISO100-650-VAN",
         "title": "Gourmet Vanilla / 20 Servings",
-        "photo": "003_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetvanilla.png"
+        "photo": "003_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetvanilla.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-van-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-MINTCHOC",
         "title": "Mint Chocolate Chip / 20 Servings",
-        "photo": "001_packshot_dyma-iso100-mcc-20srv.png"
+        "photo": "001_packshot_dyma-iso100-mcc-20srv.png",
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/04_flavor-specific-labels",
+          "file": "Dymatize-ISO100-Mint-Chocolate-Chip-20-servings-back-label-Dropy.webp"
+        }
       },
       {
         "sku": "ON-ISO100-650-CAKE",
         "title": "Pebbles Birthday Cake / 20 Servings",
-        "photo": "010_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-birthdaycakepebbles.png"
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/11_Dymatize-ISO100-Pebbles-Birthday-Cake-20",
+          "file": "front.jpg"
+        },
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/11_Dymatize-ISO100-Pebbles-Birthday-Cake-20",
+          "file": "nutrition-facts-high-resolution.jpg"
+        }
       },
       {
         "sku": "ON-ISO100-1370-CAKE",
@@ -575,12 +707,22 @@
       {
         "sku": "ON-ISO100-650-CARAMEL",
         "title": "Salted Caramel / 20 Servings",
-        "photo": "009_packshot_iso-salted-thumb.png"
+        "photo": {
+          "dir": "vi2-prepared-images",
+          "file": "iso100-salted-caramel-20-front.png"
+        },
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/12_Dymatize-ISO100-Salted-Caramel-610g-20",
+          "file": "nutrition-facts-high-resolution.jpg"
+        }
       },
       {
         "sku": "ON-ISO100-650-STRAW",
         "title": "Strawberry / 20 Servings",
-        "photo": null
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
+          "file": "Dymatize-ISO100-Strawberry-20-servings-front.jpg"
+        }
       },
       {
         "sku": "ON-ISO100-1370-STRAW",
@@ -609,17 +751,38 @@
       {
         "sku": "EN-NERGYZE-PRE-400-LEMON",
         "title": "Lemon & Lime / 30 Servings",
-        "photo": null
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
+          "file": "Dymatize-Energyze-Lemon-Lime-front.png"
+        },
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/02_products-with-no-label",
+          "file": "Dymatize-Energyze-Lemon-Lime-supplement-facts-retailer.jpg"
+        }
       },
       {
         "sku": "EN-NERGYZE-PRE-400-PEACH",
         "title": "Peach Mango / 30 Servings",
-        "photo": "003_reference_dymatize-pdp-preworkout-peachmango-thumbnail-540x678-1.png"
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/04_Dymatize-Energyze-Peach-Mango-370g-30",
+          "file": "front.jpg"
+        },
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/04_Dymatize-Energyze-Peach-Mango-370g-30",
+          "file": "back-label.jpg"
+        }
       },
       {
         "sku": "EN-NERGYZE-PRE-400-STRAW",
         "title": "Strawberry Lemonade / 30 Servings",
-        "photo": "002_reference_dymatize-pdp-preworkout-strawberrylemonade-thumbnail-540x678-copy-2.png"
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/05_Dymatize-Energyze-Strawberry-Lemonade-400g-30",
+          "file": "front.jpg"
+        },
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/05_Dymatize-Energyze-Strawberry-Lemonade-400g-30",
+          "file": "back-label.jpg"
+        }
       }
     ],
     "notes": [
@@ -642,13 +805,22 @@
       {
         "sku": "EN-SUPER-MASS-2700-PEBBLES",
         "title": "Fruity Pebbles / 8 Servings",
-        "photo": null
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
+          "file": "Dymatize-Super-Mass-Gainer-Fruity-Pebbles-front.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "en-super-mass-2700-pebbles-label.png"
+        }
       },
       {
         "sku": "EN-SUPER-MASS-5400-VAN",
         "title": "Gourmet Vanilla / 16 Servings",
-        "photo": "002_packshot_super-mass-gainer-gourmet-vanilla-product-thumbnail-product-detail-page-540x678.png",
-        "note": "photo shows the 8-serving tub",
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/13-super-mass-gainer",
+          "file": "EN-SUPER-MASS-5400-VAN.jpg"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "super-mass-gourmet-vanilla-label.jpg"
@@ -666,8 +838,14 @@
       {
         "sku": "EN-SUPER-MASS-5400-CHOC",
         "title": "Rich Chocolate / 16 Servings",
-        "photo": "003_reference_super-mass-gainer-rich-chocolate-product-thumbnail-product-detail-page-540x678.png",
-        "note": "photo shows the 8-serving tub"
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/13-super-mass-gainer",
+          "file": "EN-SUPER-MASS-5400-CHOC.jpg"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "en-super-mass-5400-choc-label.png"
+        }
       },
       {
         "sku": "EN-SUPER-MASS-2700-CHOC",
@@ -973,8 +1151,10 @@
       {
         "sku": "EN-CREAPURE-150-30",
         "title": "30 Servings",
-        "photo": "001_packshot_creapower-400-mg-frontside-.png",
-        "note": "photo shows the 400 g tub",
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/34-crea-power-creapure",
+          "file": "EN-CREAPURE-150-30.png"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "crea-power-150-label.png"
@@ -983,8 +1163,10 @@
       {
         "sku": "EN-CREAPURE-250-50",
         "title": "50 Servings",
-        "photo": "001_packshot_creapower-400-mg-frontside-.png",
-        "note": "photo shows the 400 g tub",
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/34-crea-power-creapure",
+          "file": "EN-CREAPURE-250-50.png"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "crea-power-250-label.png"
@@ -1402,7 +1584,10 @@
     "gallery": [
       "001_packshot_REDREX_-_EXPORT_-_CREATINE_-_MANGO_-_300g_Front.png"
     ],
-    "nutrition_label": null,
+    "nutrition_label": {
+      "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/03_Red-Rex-Creatine-Mango-300g-50",
+      "file": "supplement-facts-official.jpg"
+    },
     "variants": [],
     "notes": []
   },
@@ -1434,7 +1619,11 @@
       {
         "sku": "FG-RO-055",
         "title": "Chocolate / 60 Servings",
-        "photo": "003_packshot_BEEF_protein_isolate_CHOCO.png"
+        "photo": "003_packshot_BEEF_protein_isolate_CHOCO.png",
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/01_damaged-label-replacements",
+          "file": "Red-Rex-Beef-Protein-Isolate-Chocolate-nutrition.jpg"
+        }
       },
       {
         "sku": "FG-RO-069",
@@ -1511,11 +1700,7 @@
     "handle": "red-rex-all-in-protein",
     "folder": "57_red-rex-all-in-protein",
     "gallery": [
-      "001_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_CHOCOLATE_-_960_gm_Front.png",
-      {
-        "dir": "myairbridge-7PeYbKeOu5a/01_damaged-label-replacements",
-        "file": "Red-Rex-All-In-Protein-Chocolate-Peanut-Butter-back-label.jpg"
-      }
+      "001_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_CHOCOLATE_-_960_gm_Front.png"
     ],
     "nutrition_label": {
       "file": "010_reference_all_in_protein_chocolate.png",
@@ -1573,7 +1758,11 @@
       {
         "sku": "FG-RO-150",
         "title": "Chocolate / 60 Servings",
-        "photo": "010_packshot_bigwheychoco.png"
+        "photo": "010_packshot_bigwheychoco.png",
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/01_damaged-label-replacements",
+          "file": "Red-Rex-Big-Whey-Chocolate-nutrition.jpg"
+        }
       },
       {
         "sku": "FG-RO-180",
@@ -1587,7 +1776,11 @@
       {
         "sku": "FG-RO-181",
         "title": "Cookies & Cream / 60 Servings",
-        "photo": "008_packshot_BIGWHEYC_C.png"
+        "photo": "008_packshot_BIGWHEYC_C.png",
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/01_damaged-label-replacements",
+          "file": "Red-Rex-Big-Whey-Cookies-and-Cream-nutrition.jpg"
+        }
       },
       {
         "sku": "FG-RO-151",
@@ -1626,22 +1819,38 @@
       {
         "sku": "FG-RO-288",
         "title": "Chocolate / 25 Servings",
-        "photo": "003_packshot_Hydrobig2lbChocolate.1.png"
+        "photo": "003_packshot_Hydrobig2lbChocolate.1.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "fg-ro-288-label.png"
+        }
       },
       {
         "sku": "FG-RO-290",
         "title": "Chocolate Peanut Butter / 25 Servings",
-        "photo": "005_packshot_Hydrobig2lbCPB.0.png"
+        "photo": "005_packshot_Hydrobig2lbCPB.0.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "fg-ro-290-label.png"
+        }
       },
       {
         "sku": "FG-RO-291",
         "title": "Cookies & Cream / 25 Servings",
-        "photo": "001_packshot_Hydrobig2lbC_C.2_17dc5b35-0a8b-46c4-b075-97b0161bb4b0.png"
+        "photo": "001_packshot_Hydrobig2lbC_C.2_17dc5b35-0a8b-46c4-b075-97b0161bb4b0.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "fg-ro-291-label.png"
+        }
       },
       {
         "sku": "FG-RO-289",
         "title": "Vanilla / 25 Servings",
-        "photo": "007_packshot_Hydrobig2lbVanilla.523.png"
+        "photo": "007_packshot_Hydrobig2lbVanilla.523.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "fg-ro-289-label.png"
+        }
       }
     ],
     "notes": []
@@ -1754,7 +1963,11 @@
       {
         "sku": "FG-RO-095",
         "title": "Chocolate Peanut Butter / 14 Servings",
-        "photo": "003_packshot_REDREX_-_LOCAL_-_BEEF_MASS_-_CHOCOLATE_PEANUT_BUTTER_-_6lb_Front.png"
+        "photo": "003_packshot_REDREX_-_LOCAL_-_BEEF_MASS_-_CHOCOLATE_PEANUT_BUTTER_-_6lb_Front.png",
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/01_damaged-label-replacements",
+          "file": "Red-Rex-Beef-Mass-Chocolate-Peanut-Butter-nutrition.jpg"
+        }
       },
       {
         "sku": "FG-RO-101",
@@ -1810,7 +2023,11 @@
       {
         "sku": "FG-RO-189",
         "title": "Vanilla / 16 Servings",
-        "photo": "002_packshot_REDREX_-_EXPORT_-_BIG_MASS_-_VANILLA_-_12lb_Front.png"
+        "photo": "002_packshot_REDREX_-_EXPORT_-_BIG_MASS_-_VANILLA_-_12lb_Front.png",
+        "nutrition_label": {
+          "dir": "myairbridge-7PeYbKeOu5a/01_damaged-label-replacements",
+          "file": "Red-Rex-Big-Mass-Vanilla-nutrition.jpg"
+        }
       }
     ],
     "notes": []
