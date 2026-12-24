@@ -47,6 +47,12 @@ Known differences, accepted or to check:
 - The Crea Power 250 g file is the 150 g table with its "Servings Per Container: 30" line removed.
 - The Super Mass label says about 8 servings and is also set on the 16-serving variant. It is 231 x 391 px.
 
+## Extra gallery photos added on 2026-12-24
+20 side and back photos in 15 products. A `gallery` entry is a file name in the product folder, or
+`{ "dir", "file" }` with `dir` relative to `D:\e commerce\VI2 FInal\`. The import must read both forms.
+Left out: the Whey X cookies and vanilla backs (garbled text, placeholder address and barcode),
+other sizes, unsold flavors, damaged pictures, and pill-size pictures with a broken ruler.
+
 ## Data changed outside git
 - 2026-12-24, dev database: 10 Gold Standard Whey variants lowered to the tub counts (2 lb: 29, 29, 29, 27, 27, 27;
   5 lb: 73, 71, 68, 68). Backup: `backup-whey-servings-2026-12-24.json` beside the client folders.

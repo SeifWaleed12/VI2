@@ -131,7 +131,11 @@
     "handle": "micronised-creatine-powder",
     "folder": "02_optimum-nutrition_micronised-creatine-powder",
     "gallery": [
-      "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png"
+      "001_packshot_eu-on-creatinepowder-317g-93sv-unflavoured-6079780-1-aligned.png",
+      {
+        "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/02_ON-Creatine-Unflavoured-317g-93",
+        "file": "back-label.jpg"
+      }
     ],
     "nutrition_label": null,
     "variants": [
@@ -272,7 +276,8 @@
     "folder": "06_optimum-nutrition_opti-men-multivitamin-tablets",
     "gallery": [
       "001_packshot_on-optimen-90ct-6074229.png",
-      "006_packshot_on-optimen-90ct-sop.png"
+      "006_packshot_on-optimen-90ct-sop.png",
+      "007_packshot_on-optimen-90ct-bop.png"
     ],
     "nutrition_label": {
       "file": "008_reference_on-optimen-90ct-nfp.png"
@@ -296,7 +301,8 @@
     "folder": "07_optimum-nutrition_opti-women-multivitamin-tablets",
     "gallery": [
       "001_packshot_on-optiwomen-120ct-main-image.png",
-      "005_packshot_on-optiwomen-60ct-sop.png"
+      "005_packshot_on-optiwomen-60ct-sop.png",
+      "006_packshot_on-optiwomen-60ct-bop.png"
     ],
     "nutrition_label": {
       "file": "007_reference_on-optiwomen-60ct-nfp.png"
@@ -381,7 +387,15 @@
     "handle": "iso-100-hydrolyzed-whey-protein",
     "folder": "11_dymatize_iso-100-hydrolyzed",
     "gallery": [
-      "005_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetchocolate.png"
+      "005_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetchocolate.png",
+      {
+        "dir": "vi2-prepared-images",
+        "file": "iso100-salted-caramel-20-back-label.png"
+      },
+      {
+        "dir": "vi2-prepared-images",
+        "file": "iso100-salted-caramel-20-side.png"
+      }
     ],
     "nutrition_label": {
       "file": "999_back-label_iso100-gourmet-chocolate.png"
@@ -587,7 +601,8 @@
     "handle": "energyze-pre-workout",
     "folder": "12_dymatize_energyze-pre-workout",
     "gallery": [
-      "002_reference_dymatize-pdp-preworkout-strawberrylemonade-thumbnail-540x678-copy-2.png"
+      "002_reference_dymatize-pdp-preworkout-strawberrylemonade-thumbnail-540x678-copy-2.png",
+      "999_back-label_energyze-strawberry-lemonade.png"
     ],
     "nutrition_label": null,
     "variants": [
@@ -946,7 +961,9 @@
     "folder": "34_strong-muscles_crea-power-creapure",
     "gallery": [
       "001_packshot_creapower-400-mg-frontside-.png",
-      "002_reference_creapower-400-mg-frontcapside-.png"
+      "002_reference_creapower-400-mg-frontcapside-.png",
+      "003_reference_creapower-400-mg-a-side-.png",
+      "004_reference_creapower-400-mg-e-side-.png"
     ],
     "nutrition_label": {
       "file": "006_reference_supplement-facts-creapower-400-gm.png",
@@ -988,7 +1005,9 @@
     "folder": "35_strong-muscles_beta-alanine-carnosyn",
     "gallery": [
       "001_packshot_beta-alanine-150-mg-front-side-.png",
-      "002_reference_beta-alanone-150-mg-frontcap-side-.png"
+      "002_reference_beta-alanone-150-mg-frontcap-side-.png",
+      "003_reference_beta-alanine-150-mg-a-side-.png",
+      "004_reference_beta-alanine-150-mg-e-side-.png"
     ],
     "nutrition_label": {
       "file": "006_reference_supplement-facts-betaalanine-150-gm.png",
@@ -1002,7 +1021,9 @@
     "folder": "36_strong-muscles_l-citrulline-dl-malate",
     "gallery": [
       "001_packshot_citru-lemonmint-f-150gm-website-copy.png",
-      "002_reference_citru-lemonmint-cap-side-150gm-website-.png"
+      "002_reference_citru-lemonmint-cap-side-150gm-website-.png",
+      "003_reference_citru-lemonmint-a-150gm-website-copy.png",
+      "004_reference_citru-lemonmint-e-150gm-website-.png"
     ],
     "nutrition_label": {
       "file": "021_reference_supplement-facts-citru-lemone-150-gm.png",
@@ -1053,7 +1074,9 @@
     "folder": "37_strong-muscles_whey-protein-concentrate",
     "gallery": [
       "001_packshot_whey-con-banana-f-mockup.png",
-      "002_reference_whey-con-banana-f-with-cap-side-mockup.png"
+      "002_reference_whey-con-banana-f-with-cap-side-mockup.png",
+      "003_reference_whey-con-banana-a-mockup.png",
+      "004_reference_whey-con-banana-e-mockup.png"
     ],
     "nutrition_label": {
       "file": "011_reference_supplement-facts-whey-con-banana-lemone-150-gm.png",
@@ -1087,7 +1110,8 @@
     "gallery": [
       "001_packshot_whey-iso-strawberry-f-mockup.png",
       "002_reference_whey-iso-strawberry-f-with-cap-side-mockup.png",
-      "003_reference_whey-iso-strawberry-a-mockup.png"
+      "003_reference_whey-iso-strawberry-a-mockup.png",
+      "004_reference_whey-iso-strawberry-e-mockup.png"
     ],
     "nutrition_label": {
       "file": "006_reference_supplement-facts-whey-iso-strawberry-.png",
@@ -1187,7 +1211,8 @@
     "folder": "44_red-rex-stomp-preworkout",
     "gallery": [
       "001_packshot_REDREX_-_EXPORT_-_STOMP_-_FRUIT_PUNCH_-_234gm_Front.png",
-      "005_reference_stomp_back.png"
+      "005_reference_stomp_back.png",
+      "004_reference_stomp_supp.png"
     ],
     "nutrition_label": {
       "file": "007_reference_Stomp_fruit_punch.png",
@@ -1267,7 +1292,8 @@
     "folder": "46_red-rex-glutamine-5000mg-flavored",
     "gallery": [
       "001_packshot_REDREX_-_LOCAL_-_GLUTAMINE_-_FRUIT_PUNCH_-_305gm_Front.png",
-      "006_reference_REDREX_-_LOCAL_-_GLUTAMINE_-_FRUIT_PUNCH_-_305gm_Back.png"
+      "006_reference_REDREX_-_LOCAL_-_GLUTAMINE_-_FRUIT_PUNCH_-_305gm_Back.png",
+      "005_reference_REDREX_-_LOCAL_-_GLUTAMINE_-_LEMON_LIME_-_305gm_Back_001.png"
     ],
     "nutrition_label": {
       "file": "003_reference_REDREX_-_LOCAL_-_GLUTAMINE_-_FRUIT_PUNCH_-_305gm_Back_001.png"
@@ -1485,7 +1511,11 @@
     "handle": "red-rex-all-in-protein",
     "folder": "57_red-rex-all-in-protein",
     "gallery": [
-      "001_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_CHOCOLATE_-_960_gm_Front.png"
+      "001_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_CHOCOLATE_-_960_gm_Front.png",
+      {
+        "dir": "myairbridge-7PeYbKeOu5a/01_damaged-label-replacements",
+        "file": "Red-Rex-All-In-Protein-Chocolate-Peanut-Butter-back-label.jpg"
+      }
     ],
     "nutrition_label": {
       "file": "010_reference_all_in_protein_chocolate.png",
@@ -1532,7 +1562,8 @@
     "folder": "58_red-rex-big-whey",
     "gallery": [
       "010_packshot_bigwheychoco.png",
-      "011_reference_BIG_WHEY_back.png"
+      "011_reference_BIG_WHEY_back.png",
+      "012_reference_BIG_WHEY_back2.png"
     ],
     "nutrition_label": {
       "file": "014_reference_big_whey_vanilla.png",
@@ -1584,7 +1615,11 @@
     "folder": "59_red-rex-hydro-big",
     "gallery": [
       "003_packshot_Hydrobig2lbChocolate.1.png",
-      "999_back-label_redrex-hydro-big.png"
+      "999_back-label_redrex-hydro-big.png",
+      {
+        "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/06_Red-Rex-Hydro-Big-Chocolate-800g-25",
+        "file": "back-label.jpg"
+      }
     ],
     "nutrition_label": null,
     "variants": [
@@ -1609,9 +1644,7 @@
         "photo": "007_packshot_Hydrobig2lbVanilla.523.png"
       }
     ],
-    "notes": [
-      "The back photo (999) cuts off the nutrition table."
-    ]
+    "notes": []
   },
   {
     "handle": "red-rex-protein-oats",
