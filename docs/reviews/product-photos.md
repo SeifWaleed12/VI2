@@ -59,6 +59,7 @@ other sizes, unsold flavors, damaged pictures, and pill-size pictures with a bro
 - A variant `photo` is now a file name or `{ "dir", "file" }`, like a gallery entry.
 - Labels printed on a full tub wrap are cropped to the table, in `vi2-prepared-images` (outside git). Green printer
   marks on 10 of the 12 wrap labels are left as they are: erasing them would damage the numbers under them.
+- Red Rex Protein Oats (3) have the note "photo shows 15 servings". Seif says the product is 25, so it needs a new photo.
 - ON Creatine Fruit Punch and Blue Raspberry 93 have the note "photo shows 80 servings". The list still says 93.
 - Left out: five ISO100 tubs with more servings than the list, Super Mass Fruity Pebbles 16 (only the 8 exists)
   and the All-In Peanut Butter label (60 servings, bag says 30).
