@@ -59,14 +59,16 @@ other sizes, unsold flavors, damaged pictures, and pill-size pictures with a bro
 - A variant `photo` is now a file name or `{ "dir", "file" }`, like a gallery entry.
 - Labels printed on a full tub wrap are cropped to the table, in `vi2-prepared-images` (outside git). Green printer
   marks on 10 of the 12 wrap labels are left as they are: erasing them would damage the numbers under them.
-- Six variants have the note "photo shows N servings": the tub has fewer servings than the list.
+- ON Creatine Fruit Punch and Blue Raspberry 93 have the note "photo shows 80 servings". The list still says 93.
 - Left out: five ISO100 tubs with more servings than the list, Super Mass Fruity Pebbles 16 (only the 8 exists)
   and the All-In Peanut Butter label (60 servings, bag says 30).
 
 ## Data changed outside git
 - 2026-12-24, dev database: 10 Gold Standard Whey variants lowered to the tub counts (2 lb: 29, 29, 29, 27, 27, 27;
   5 lb: 73, 71, 68, 68). Backup: `backup-whey-servings-2026-12-24.json` beside the client folders.
-  The Excel import sheet is not changed yet: it was open.
+- 2026-12-24, dev database: 5 ISO100 variants lowered to the tub counts (Peanut Butter 43, Cocoa 42, Fudge 42 and 70,
+  Mocha 70). Backup: `backup-iso100-servings-2026-12-24.json`.
+- The Excel import sheet still has the old numbers for these 15 variants: it was open.
 - Dev database: Opti-Men sizes and size lines, Stomp from 25 to 26 servings (5 variants).
 - The same rows in Seif's import workbook, with a backup beside it.
 

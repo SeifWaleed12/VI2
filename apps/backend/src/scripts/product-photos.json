@@ -451,12 +451,11 @@
       },
       {
         "sku": "ON-ISO100-650-PB137",
-        "title": "Chocolate Peanut Butter / 45 Servings",
+        "title": "Chocolate Peanut Butter / 43 Servings",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-CHOC-PB-3LB-43.jpg"
         },
-        "note": "photo shows 43 servings",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "on-iso100-650-pb137-label.png"
@@ -505,12 +504,11 @@
       },
       {
         "sku": "ON-ISO100-1370-PEBBLES",
-        "title": "Cocoa Pebbles / 45 Servings",
+        "title": "Cocoa Pebbles / 42 Servings",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-COCOA-3LB-42.jpg"
         },
-        "note": "photo shows 42 servings",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "on-iso100-1370-pebbles-label.png"
@@ -589,12 +587,11 @@
       },
       {
         "sku": "ON-ISO100-2300-MOCHA",
-        "title": "Dunkin Mocha Latte / 71 Servings",
+        "title": "Dunkin Mocha Latte / 70 Servings",
         "photo": {
           "dir": "vi2-prepared-images",
           "file": "iso100-dunkin-mocha-5lb-70.png"
         },
-        "note": "photo shows 70 servings",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "on-iso100-2300-mocha-label.png"
@@ -630,12 +627,11 @@
       },
       {
         "sku": "ON-ISO100-1370-BROW",
-        "title": "Fudge Brownie / 45 Servings",
+        "title": "Fudge Brownie / 42 Servings",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-FUDGE-3LB-42.png"
         },
-        "note": "photo shows 42 servings",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "on-iso100-1370-brow-label.png"
@@ -643,12 +639,11 @@
       },
       {
         "sku": "ON-ISO100-2300-BROW",
-        "title": "Fudge Brownie / 71 Servings",
+        "title": "Fudge Brownie / 70 Servings",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-FUDGE-5LB-70.jpg"
         },
-        "note": "photo shows 70 servings",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "on-iso100-2300-brow-label.png"
