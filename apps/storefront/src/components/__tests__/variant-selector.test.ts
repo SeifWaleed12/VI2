@@ -36,3 +36,16 @@ it("uses neutral unavailable wording for both sold-out variants and impossible c
   expect(html).toContain('aria-label="M (Unavailable)"');
   expect(html).toContain('aria-label="L (Unavailable)"');
 });
+
+it("does not call a flavor unavailable because its tub holds another serving count", () => {
+  const tub = (Flavor: string, servings: number, inStock: boolean) =>
+    ({ id: Flavor, title: "", options: { Flavor, Size: `${servings} Servings` }, price: 100, stock: inStock ? 1 : 0, inStock });
+  const html = renderToStaticMarkup(createElement(VariantSelector, {
+    options: [{ id: "f", title: "Flavor", values: ["Peanut", "Cocoa", "Mint"] }],
+    selectedOptions: { Size: "43 Servings", Flavor: "Peanut" },
+    variants: [tub("Peanut", 43, true), tub("Cocoa", 42, true), tub("Mint", 20, false)],
+    onSelectOption: jest.fn(),
+  }));
+  expect(html).toContain('aria-label="Cocoa"');
+  expect(html).toContain('aria-label="Mint (Unavailable)"');
+});

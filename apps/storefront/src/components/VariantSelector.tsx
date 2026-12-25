@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { isPurchasableVariant, matchesSelection, optionValue } from "@/lib/product-variants";
+import { chooseOption, isPurchasableVariant, matchesSelection, optionValue } from "@/lib/product-variants";
 import type { ProductOption, ProductVariant } from "@/types/product";
 import styles from "./VariantSelector.module.css";
 
@@ -32,8 +32,9 @@ export default function VariantSelector({
             <div className={styles.pillGrid}>
               {option.values.map((value) => {
                 const selected = selectedValue.trim().toLowerCase() === value.trim().toLowerCase();
+                const next = chooseOption(option, value, variants, selectedOptions);
                 const available = variants.some((variant) =>
-                  matchesSelection(variant, { ...selectedOptions, [option.title]: value })
+                  matchesSelection(variant, next)
                   && isPurchasableVariant(variant),
                 );
                 return (

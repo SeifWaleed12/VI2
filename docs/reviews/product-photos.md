@@ -64,12 +64,22 @@ other sizes, unsold flavors, damaged pictures, and pill-size pictures with a bro
 - Left out: five ISO100 tubs with more servings than the list, Super Mass Fruity Pebbles 16 (only the 8 exists)
   and the All-In Peanut Butter label (60 servings, bag says 30).
 
+## Sizes follow the chosen flavor, added on 2026-12-25
+Tubs of one size hold different serving counts per flavor, so after the count fixes ISO100 listed six sizes and
+Gold Standard Whey seven. No variant was duplicated. The product page now lists only the chosen flavor's sizes.
+- `optionsForFlavor` filters the sizes; `chooseOption` moves to the closest serving count when the new flavor lacks
+  the current one. Both are in `apps/storefront/src/lib/product-variants.ts`.
+- `VariantSelector` uses `chooseOption` too, so a flavor is not called unavailable because its count differs.
+- Checked in the browser with the dev database: every flavor of ISO100 (English, desktop) and Gold Standard Whey
+  (Arabic, mobile). Not checked: add to cart, because the backend's CORS list does not include the test port.
+
 ## Data changed outside git
 - 2026-12-24, dev database: 10 Gold Standard Whey variants lowered to the tub counts (2 lb: 29, 29, 29, 27, 27, 27;
   5 lb: 73, 71, 68, 68). Backup: `backup-whey-servings-2026-12-24.json` beside the client folders.
 - 2026-12-24, dev database: 5 ISO100 variants lowered to the tub counts (Peanut Butter 43, Cocoa 42, Fudge 42 and 70,
   Mocha 70). Backup: `backup-iso100-servings-2026-12-24.json`.
-- The Excel import sheet still has the old numbers for these 15 variants: it was open.
+- `updated.xlsx` (outside git) is a copy of the import sheet with these 15 variants corrected. Import that one: the
+  original sheet still has the old numbers.
 - Dev database: Opti-Men sizes and size lines, Stomp from 25 to 26 servings (5 variants).
 - The same rows in Seif's import workbook, with a backup beside it.
 

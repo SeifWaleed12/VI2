@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import Link from "@/components/LocaleLink";
 import VariantSelector from "@/components/VariantSelector";
-import { initialSelection, isPurchasableVariant, matchesSelection, nutritionLabelFor, pickerOptions } from "@/lib/product-variants";
+import { chooseOption, initialSelection, isPurchasableVariant, matchesSelection, nutritionLabelFor, optionsForFlavor, pickerOptions } from "@/lib/product-variants";
 import { useCart } from "@/context/CartContext";
 import { isLowStock } from "@/lib/catalogMeta";
 import { listProducts } from "@/lib/medusa/services/products";
@@ -165,13 +165,14 @@ export default function ProductDetailClient({
     () => (product.options ?? []).filter((option) => !isPlaceholderOption(option)),
     [product.options],
   );
-  const choices = pickerOptions(options);
-  const fixedOptions = options.filter((option) => option.values.length === 1 && !choices.some((choice) => choice.title === option.title));
   const variants: ProductVariant[] = useMemo(() => product.variants ?? [], [product.variants]);
 
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() =>
     initialSelection(options, variants),
   );
+  const flavorOptions = optionsForFlavor(options, variants, selectedOptions);
+  const choices = pickerOptions(flavorOptions);
+  const fixedOptions = flavorOptions.filter((option) => option.values.length === 1 && !choices.some((choice) => choice.title === option.title));
 
   const selectedVariant = useMemo(
     () => options.length === 0
@@ -244,7 +245,8 @@ export default function ProductDetailClient({
   ];
 
   function selectOption(title: string, value: string) {
-    setSelectedOptions((current) => ({ ...current, [title]: value }));
+    const option = options.find((candidate) => candidate.title === title);
+    if (option) setSelectedOptions((current) => chooseOption(option, value, variants, current));
     setQuantity(1);
     setPhoto(0);
   }

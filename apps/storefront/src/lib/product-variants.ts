@@ -31,6 +31,32 @@ export function initialSelection(options: ProductOption[], variants: ProductVari
   }));
 }
 
+// Flavors of one tub can hold different serving counts (42, 43, 45), and the size
+// option lists them all. Shoppers see only the sizes their flavor comes in.
+export function optionsForFlavor(options: ProductOption[], variants: ProductVariant[], selection: Record<string, string>): ProductOption[] {
+  const flavor = options.find(isFlavorOption);
+  const chosen = flavor && optionValue(selection, flavor.title);
+  if (!flavor || !chosen) return options;
+  return options.map((option) => option === flavor ? option : {
+    ...option,
+    values: option.values.filter((value) => variants.some((variant) =>
+      matchesSelection(variant, { [flavor.title]: chosen, [option.title]: value }))),
+  });
+}
+
+// A flavor that does not come in the current size moves to its closest one (43 to 42 servings).
+export function chooseOption(option: ProductOption, value: string, variants: ProductVariant[], selection: Record<string, string>): Record<string, string> {
+  const next = { ...selection, [option.title]: value };
+  if (!isFlavorOption(option) || variants.some((variant) => matchesSelection(variant, next))) return next;
+  const gap = (variant: ProductVariant) => Object.entries(selection).reduce((sum, [title, current]) => {
+    const difference = Math.abs(Number.parseFloat(optionValue(variant.options ?? {}, title) ?? "") - Number.parseFloat(current));
+    return Number.isFinite(difference) ? sum + difference : sum;
+  }, 0);
+  const [closest] = variants.filter((variant) => matchesSelection(variant, { [option.title]: value })).sort((a, b) => gap(a) - gap(b));
+  if (!closest) return next;
+  return Object.fromEntries(Object.entries(next).map(([title, current]) => [title, optionValue(closest.options ?? {}, title) ?? current]));
+}
+
 // Options shown in the picker: any with a real choice, and a single choice too
 // (pre-selected) so shoppers see the flavor and servings without scrolling.
 // A lone size not given in servings (e.g. "100 Capsules") is left out, by owner
