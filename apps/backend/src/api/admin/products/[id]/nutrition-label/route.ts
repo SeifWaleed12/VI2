@@ -4,13 +4,13 @@ import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/frame
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows"
 import { rasterImage } from "../../../../../lib/brand-logo"
 import { MEDIA_FOLDER, MIN_PRODUCT_IMAGE_SIDE, optimizeImage, PRODUCT_IMAGE_MAX_SIDE } from "../../../../../lib/media"
+import { isLabelUsedByVariant, NUTRITION_LABEL_URL as LABEL_URL } from "../../../../../lib/nutrition-label"
 import { nutritionLabelSchema } from "../../../../validators"
 
 const MAX_BYTES = 10 * 1024 * 1024
 const NOT_AN_IMAGE = "The label must be a PNG, JPG or WebP image up to 10 MB."
-// Kept in the product's metadata, which the store API already returns. Not a
-// product image, so it stays out of the gallery and the unused-image cleanup.
-const LABEL_URL = "nutrition_label_url"
+// Both keys are kept in the product's metadata, which the store API already returns. The label is
+// not a product image, so it stays out of the gallery and the unused-image cleanup.
 const LABEL_FILE_ID = "nutrition_label_file_id"
 
 type Product = { id: string, handle: string, metadata: Record<string, unknown> | null, variants?: { metadata: Record<string, unknown> | null }[] }
@@ -32,11 +32,8 @@ async function deleteFile(container: MedusaContainer, fileId: unknown) {
   }
 }
 
-// A flavor can show the same file (variant metadata nutrition_label_url), so the
-// product's old file is deleted only when no variant still uses it.
 async function deleteOldLabel(container: MedusaContainer, before: Product) {
-  const url = before.metadata?.[LABEL_URL]
-  if (before.variants?.some((variant) => url && variant.metadata?.[LABEL_URL] === url)) return
+  if (isLabelUsedByVariant(before)) return
   await deleteFile(container, before.metadata?.[LABEL_FILE_ID])
 }
 

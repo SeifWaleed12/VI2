@@ -68,9 +68,6 @@ const COPY = {
     noDescription: "No description yet.",
     nutrition: "Nutrition facts",
     nutritionAlt: "Nutrition facts label",
-    labelOtherFlavor: (flavor?: string) => flavor
-      ? `This label is for ${flavor}. Ingredients and values can differ in other flavors.`
-      : "This label may be for another flavor. Ingredients and values can differ.",
     enlarge: "Tap to enlarge",
     similar: "Similar products",
     viewAll: "View all",
@@ -115,9 +112,6 @@ const COPY = {
     noDescription: "لا يوجد وصف بعد.",
     nutrition: "القيم الغذائية",
     nutritionAlt: "ملصق القيم الغذائية",
-    labelOtherFlavor: (flavor?: string) => flavor
-      ? `هذا الملصق لنكهة ${flavor}. قد تختلف المكونات والقيم في النكهات الأخرى.`
-      : "قد يكون هذا الملصق لنكهة أخرى، وقد تختلف المكونات والقيم الغذائية.",
     enlarge: "اضغط للتكبير",
     similar: "منتجات مشابهة",
     viewAll: "عرض الكل",
@@ -144,7 +138,7 @@ export default function ProductDetailClient({
 }) {
   const router = useLocaleRouter();
   const { addItem, items, openCart } = useCart();
-  const { language } = useLanguage();
+  const { language, msg } = useLanguage();
   const copy = COPY[language === "ar" ? "ar" : "en"];
 
   const [picked, setQuantity] = useState(1);
@@ -442,7 +436,9 @@ export default function ProductDetailClient({
               {nutritionLabel && (
                 <section className={styles.block} aria-labelledby="product-nutrition">
                   <h2 id="product-nutrition" className={styles.blockTitle}>{copy.nutrition}</h2>
-                  {nutritionLabel.otherFlavor && <p className={styles.muted}>{copy.labelOtherFlavor(nutritionLabel.flavor)}</p>}
+                  {nutritionLabel.otherFlavor && <p className={styles.muted}>{nutritionLabel.flavor
+                    ? msg("product.labelForFlavor").replace("{flavor}", nutritionLabel.flavor)
+                    : msg("product.labelMaybeOtherFlavor")}</p>}
                   {/* The full-size photo in a new tab, where it can be zoomed to read the small print. */}
                   <a href={nutritionLabel.url} target="_blank" rel="noopener" className={styles.nutritionLabel}>
                     <CatalogImage key={nutritionLabel.url} src={nutritionLabel.url} alt={copy.nutritionAlt} loading="lazy" decoding="async" />

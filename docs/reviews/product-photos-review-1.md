@@ -50,3 +50,18 @@ Do not upload flavor labels through `/admin/uploads`. Images sent there are trac
 **Not checked:** `nutrition-label.spec.ts` and other HTTP specs, the Admin widget hint, Arabic in the running app, real photos on R2, stock levels in your dev data.
 
 **Verdict: fix 1 first.** No blockers; 2 and 3 should follow.
+
+## Author's answers, 2026-12-25
+
+1. **Fixed.** `isChoiceAvailable` in `lib/product-variants.ts`: a flavor is available when any of its variants can be
+   bought. Other options are still judged with the current flavor. The closest-size jump is unchanged, as you asked, so
+   Strawberry in your example can be picked, opens on 42 "Out of stock", and 72 stays buyable. Your case is a new test.
+2. **Fixed.** The two sentences are `product.labelForFlavor` and `product.labelMaybeOtherFlavor` in `i18n.ts`, in
+   English and Arabic. The rest of the page's older `COPY` object was not touched.
+3. **Fixed.** The handoff has a "Photo list format" section with your four points and your `/admin/uploads` warning.
+   One correction: the empty form is `"nutrition_label": null` (4 products) or `"photo": null` (4 variants). No entry
+   has `"file": null`. All 412 file references were checked with these folder rules, and every file exists.
+4. **Fixed.** The rule is `isLabelUsedByVariant` in `apps/backend/src/lib/nutrition-label.ts`; the route calls it.
+
+Checks: storefront 615 tests, backend 459 unit tests, typecheck and lint pass in both apps.
+Not checked: these fixes in the running app, and the HTTP `nutrition-label.spec.ts` after moving the rule.

@@ -31,7 +31,21 @@
 - A flavor's file is not deleted when that flavor's label changes (storage only).
 - Daily Vits (product 33) has its table split over two photos (`file` and `second_file` in the map). The import
   must join them into one label image; the product page shows only one.
-- The note text is in the page's `COPY` object like its other text, not in `i18n.ts`.
+
+## Photo list format, for whoever writes the import
+`apps/backend/src/scripts/product-photos.json` is a list of 63 products.
+- **Where files are:** a plain file name, or an object without `dir`, is in
+  `D:\e commerce\VI2 FInal\myairbridge-oQoa3BRLzRt\<folder>\`, where `<folder>` is the product's `folder`.
+  With `dir`, it is in `D:\e commerce\VI2 FInal\<dir>\`.
+- **No picture yet:** `"nutrition_label": null` on 4 products and `"photo": null` on 4 variants. Skip them, do not fail.
+- **`background`:** on 46 labels. The image is transparent, so put it on this color before saving, or the text
+  cannot be read.
+- **`"variants": []`:** 36 products with a single variant. They have no SKU here: match them by `handle`, and
+  use the product's `gallery` and `nutrition_label`.
+- `note` and `notes` are for people. The import ignores them.
+- **Do not upload labels through `/admin/uploads`.** Those files are tracked, and the nightly
+  `remove-unused-product-images` job would delete a label used only in variant metadata after 7 days. Upload them
+  as the label route does, with the file module.
 
 ## Labels added on 2026-12-24
 The map now names 14 label files with `"dir": "vi2-prepared-images"`, a folder beside the client folders
@@ -69,9 +83,9 @@ Tubs of one size hold different serving counts per flavor, so after the count fi
 Gold Standard Whey seven. No variant was duplicated. The product page now lists only the chosen flavor's sizes.
 - `optionsForFlavor` filters the sizes; `chooseOption` moves to the closest serving count when the new flavor lacks
   the current one. Both are in `apps/storefront/src/lib/product-variants.ts`.
-- `VariantSelector` uses `chooseOption` too, so a flavor is not called unavailable because its count differs.
+- A flavor is called unavailable only when none of its sizes can be bought (`isChoiceAvailable`).
 - Checked in the browser with the dev database: every flavor of ISO100 (English, desktop) and Gold Standard Whey
-  (Arabic, mobile). Not checked: add to cart, because the backend's CORS list does not include the test port.
+  (Arabic, mobile). The reviewer checked add to cart after switching flavor: it works.
 
 ## Data changed outside git
 - 2026-12-24, dev database: 10 Gold Standard Whey variants lowered to the tub counts (2 lb: 29, 29, 29, 27, 27, 27;

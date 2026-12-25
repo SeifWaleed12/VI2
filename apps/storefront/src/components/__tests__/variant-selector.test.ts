@@ -49,3 +49,16 @@ it("does not call a flavor unavailable because its tub holds another serving cou
   expect(html).toContain('aria-label="Cocoa"');
   expect(html).toContain('aria-label="Mint (Unavailable)"');
 });
+
+it("keeps a flavor available when its closest size is sold out but another size can be bought", () => {
+  const tub = (Flavor: string, servings: number, inStock: boolean) =>
+    ({ id: `${Flavor}-${servings}`, title: "", options: { Flavor, Size: `${servings} Servings` }, price: 100, stock: inStock ? 1 : 0, inStock });
+  const html = renderToStaticMarkup(createElement(VariantSelector, {
+    options: [{ id: "f", title: "Flavor", values: ["Vanilla", "Strawberry"] }, { id: "s", title: "Size", values: ["43 Servings", "72 Servings"] }],
+    selectedOptions: { Size: "43 Servings", Flavor: "Vanilla" },
+    variants: [tub("Vanilla", 43, true), tub("Vanilla", 72, false), tub("Strawberry", 42, false), tub("Strawberry", 72, true)],
+    onSelectOption: jest.fn(),
+  }));
+  expect(html).toContain('aria-label="Strawberry"');
+  expect(html).toContain('aria-label="72 Servings (Unavailable)"');
+});

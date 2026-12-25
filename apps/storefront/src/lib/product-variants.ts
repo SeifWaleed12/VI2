@@ -31,6 +31,12 @@ export function initialSelection(options: ProductOption[], variants: ProductVari
   }));
 }
 
+// A flavor can be picked while any of its sizes can be bought; other options are judged with the current flavor.
+export function isChoiceAvailable(option: ProductOption, value: string, variants: ProductVariant[], selection: Record<string, string>): boolean {
+  const wanted = isFlavorOption(option) ? { [option.title]: value } : { ...selection, [option.title]: value };
+  return variants.some((variant) => matchesSelection(variant, wanted) && isPurchasableVariant(variant));
+}
+
 // Flavors of one tub can hold different serving counts (42, 43, 45), and the size
 // option lists them all. Shoppers see only the sizes their flavor comes in.
 export function optionsForFlavor(options: ProductOption[], variants: ProductVariant[], selection: Record<string, string>): ProductOption[] {

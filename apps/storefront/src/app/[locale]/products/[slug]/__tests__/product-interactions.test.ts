@@ -28,7 +28,10 @@ jest.mock("lucide-react", () => new Proxy({}, { get: () => () => null }));
 jest.mock("@/components/LocaleLink", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/context/CartContext", () => ({ useCart: () => ({ addItem, items: cartItems, openCart: jest.fn() }) }));
 jest.mock("@/lib/medusa/services/products", () => ({ listProducts: jest.fn(() => Promise.reject(new Error("offline"))) }));
-jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ language: "en" }) }));
+jest.mock("@/context/LanguageContext", () => {
+  const { message } = jest.requireActual("@/lib/i18n");
+  return { useLanguage: () => ({ language: "en", msg: (key: string) => message("en", key) }) };
+});
 jest.mock("@/hooks/use-locale-router", () => ({ useLocaleRouter: () => ({ push }) }));
 
 type Props = { children?: ReactNode; className?: string; disabled?: boolean; onClick?: () => unknown; onSelectOption?: (title: string, value: string) => void; "aria-label"?: string; role?: string };
