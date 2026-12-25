@@ -1,4 +1,4 @@
-import { initialSelection, matchesSelection, pickerOptions } from "../product-variants";
+import { chooseOption, initialSelection, matchesSelection, optionsForFlavor, pickerOptions } from "../product-variants";
 import type { ProductVariant } from "@/types/product";
 
 const variants: ProductVariant[] = [
@@ -71,4 +71,29 @@ it("puts the flavor first and orders numbered sizes smallest first", () => {
 it("keeps the given order when sizes use different units", () => {
   const sizes = { id: "Size", title: "Size", values: ["500 g", "1 kg"] };
   expect(pickerOptions([sizes])[0].values).toEqual(["500 g", "1 kg"]);
+});
+
+describe("flavors whose tubs hold different serving counts", () => {
+  const tub = (Flavor: string, servings: number): ProductVariant =>
+    ({ id: `${Flavor}-${servings}`, title: "", options: { Flavor, Size: `${servings} Servings` }, price: 100, stock: 1, inStock: true });
+  const tubs = [tub("Peanut", 20), tub("Peanut", 43), tub("Peanut", 71), tub("Cocoa", 20), tub("Cocoa", 42), tub("Cocoa", 71), tub("Mint", 20)];
+  const size = { id: "s", title: "Size", values: ["20 Servings", "42 Servings", "43 Servings", "71 Servings"] };
+  const flavor = { id: "f", title: "Flavor", values: ["Peanut", "Cocoa", "Mint"] };
+  const sizes = (Flavor: string) => optionsForFlavor([size, flavor], tubs, { Flavor, Size: "20 Servings" })[0].values;
+
+  it("lists only the chosen flavor's sizes, and always every flavor", () => {
+    expect(sizes("Peanut")).toEqual(["20 Servings", "43 Servings", "71 Servings"]);
+    expect(sizes("Cocoa")).toEqual(["20 Servings", "42 Servings", "71 Servings"]);
+    expect(sizes("Mint")).toEqual(["20 Servings"]);
+    expect(optionsForFlavor([size, flavor], tubs, { Flavor: "Cocoa", Size: "42 Servings" })[1]).toBe(flavor);
+    expect(optionsForFlavor([size], tubs, { Size: "20 Servings" })).toEqual([size]);
+  });
+
+  it("moves to the closest size when the new flavor lacks the current one", () => {
+    const from = { Size: "43 Servings", Flavor: "Peanut" };
+    expect(chooseOption(flavor, "Cocoa", tubs, from)).toEqual({ Size: "42 Servings", Flavor: "Cocoa" });
+    expect(chooseOption(flavor, "Mint", tubs, from)).toEqual({ Size: "20 Servings", Flavor: "Mint" });
+    expect(chooseOption(flavor, "Cocoa", tubs, { ...from, Size: "71 Servings" })).toEqual({ Size: "71 Servings", Flavor: "Cocoa" });
+    expect(chooseOption(size, "20 Servings", tubs, from)).toEqual({ Size: "20 Servings", Flavor: "Peanut" });
+  });
 });

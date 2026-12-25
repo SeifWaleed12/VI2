@@ -85,6 +85,8 @@ describe("catalog contract (docs/CATALOG-CONTRACT.md)", () => {
     expect(variant({ thumbnail: "https://cdn.test/thumb.webp", images: [{ url: "https://cdn.test/other.webp" }] })?.image).toBe("https://cdn.test/thumb.webp");
     expect(variant({ metadata: { description: "  " } })).not.toHaveProperty("description");
     expect(variant({ metadata: null })?.image).toBeUndefined();
+    expect(variant({ metadata: { nutrition_label_url: "https://cdn.test/choc-label.webp" } })?.nutritionLabel).toBe("https://cdn.test/choc-label.webp");
+    expect(variant({ metadata: { nutrition_label_url: "javascript:alert(1)" } })).not.toHaveProperty("nutritionLabel");
   });
 
   it("sends locale, filters and page to Medusa and returns the total", async () => {
