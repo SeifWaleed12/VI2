@@ -83,6 +83,15 @@ medusaIntegrationTestRunner({
         expect(stored(secondMeta.nutrition_label_file_id)).toBe(false)
       })
 
+      it("keeps a replaced label's file while a variant still shows it", async () => {
+        const first = await upload(await photo(800, 1000))
+        const { nutrition_label_file_id: fileId } = await metadata()
+        const variant = await api.post(`/admin/products/${productId}/variants`, { title: "One", options: { Size: "One" }, prices: [], metadata: { nutrition_label_url: first.data.nutrition_label.url } }, admin)
+        expect(variant.status).toBe(200)
+        expect((await upload(await photo(900, 900))).status).toBe(200)
+        expect(stored(fileId)).toBe(true)
+      })
+
       it("refuses a file that is not an image and a label too small to read", async () => {
         const notImage = await upload(Buffer.from("<svg onload=alert(1)>").toString("base64"))
         expect(notImage.status).toBe(400)

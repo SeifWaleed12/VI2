@@ -52,6 +52,7 @@ const ProductNutritionLabelWidget = ({ data }: WidgetProps) => {
         ) : (
           <Text size="small" className="text-ui-fg-subtle">No label yet. Upload a clear photo of the nutrition facts on the pack; shoppers see it under the description.</Text>
         )}
+        <Text size="small" className="text-ui-fg-subtle">A flavor with its own label keeps showing it; this one is for the rest.</Text>
         <div className="flex gap-x-2">
           <Button size="small" variant="secondary" asChild>
             <label className="cursor-pointer">

@@ -4,20 +4,20 @@ import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/frame
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows"
 import { rasterImage } from "../../../../../lib/brand-logo"
 import { MEDIA_FOLDER, MIN_PRODUCT_IMAGE_SIDE, optimizeImage, PRODUCT_IMAGE_MAX_SIDE } from "../../../../../lib/media"
+import { isLabelUsedByVariant, NUTRITION_LABEL_URL as LABEL_URL } from "../../../../../lib/nutrition-label"
 import { nutritionLabelSchema } from "../../../../validators"
 
 const MAX_BYTES = 10 * 1024 * 1024
 const NOT_AN_IMAGE = "The label must be a PNG, JPG or WebP image up to 10 MB."
-// Kept in the product's metadata, which the store API already returns. Not a
-// product image, so it stays out of the gallery and the unused-image cleanup.
-const LABEL_URL = "nutrition_label_url"
+// Both keys are kept in the product's metadata, which the store API already returns. The label is
+// not a product image, so it stays out of the gallery and the unused-image cleanup.
 const LABEL_FILE_ID = "nutrition_label_file_id"
 
-type Product = { id: string, handle: string, metadata: Record<string, unknown> | null }
+type Product = { id: string, handle: string, metadata: Record<string, unknown> | null, variants?: { metadata: Record<string, unknown> | null }[] }
 
 async function product(req: MedusaRequest): Promise<Product> {
   const { data: [found] } = await req.scope.resolve(ContainerRegistrationKeys.QUERY)
-    .graph({ entity: "product", fields: ["id", "handle", "metadata"], filters: { id: req.params.id } })
+    .graph({ entity: "product", fields: ["id", "handle", "metadata", "variants.metadata"], filters: { id: req.params.id } })
   if (!found) throw new MedusaError(MedusaError.Types.NOT_FOUND, `Product ${req.params.id} was not found`)
   return found as Product
 }
@@ -30,6 +30,11 @@ async function deleteFile(container: MedusaContainer, fileId: unknown) {
   } catch {
     container.resolve(ContainerRegistrationKeys.LOGGER).warn(`Could not delete nutrition label file ${fileId}`)
   }
+}
+
+async function deleteOldLabel(container: MedusaContainer, before: Product) {
+  if (isLabelUsedByVariant(before)) return
+  await deleteFile(container, before.metadata?.[LABEL_FILE_ID])
 }
 
 // Only the label keys are sent: Medusa merges them into the stored metadata, so
@@ -72,7 +77,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     throw error
   }
   // The file provider gives every upload its own key; the check guards a provider that does not.
-  if (current.metadata?.[LABEL_FILE_ID] !== file.id) await deleteFile(req.scope, current.metadata?.[LABEL_FILE_ID])
+  if (current.metadata?.[LABEL_FILE_ID] !== file.id) await deleteOldLabel(req.scope, current)
   res.json({ nutrition_label: { url: file.url } })
 }
 
@@ -81,6 +86,6 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 export async function DELETE(req: MedusaRequest, res: MedusaResponse) {
   const current = await product(req)
   await saveLabel(req, current.id, "", "")
-  await deleteFile(req.scope, current.metadata?.[LABEL_FILE_ID])
+  await deleteOldLabel(req.scope, current)
   res.json({ nutrition_label: null })
 }

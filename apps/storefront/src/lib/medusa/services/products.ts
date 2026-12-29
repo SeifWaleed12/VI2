@@ -13,6 +13,8 @@ type CatalogProduct = HttpTypes.StoreProduct & {
 const PRODUCT_FIELDS =
   "brand.id,brand.name,brand.status,eda_registration.registration_number,eda_registration.is_approved,id,handle,title,description,thumbnail,images.url,metadata,variants.id,variants.variant_rank,variants.created_at,variants.title,variants.sku,variants.barcode,variants.manage_inventory,variants.allow_backorder,variants.calculated_price,variants.inventory_quantity,variants.thumbnail,variants.images.url,variants.metadata,variants.options.id,variants.options.value,variants.options.option_id,options.id,options.title,options.values.id,options.values.value,categories.id,categories.name,categories.handle";
 
+const webUrl = (value: unknown) => typeof value === "string" && /^https?:\/\//.test(value) ? value : undefined;
+
 export function mapMedusaProduct(p: CatalogProduct): Product {
   const meta: Record<string, unknown> = p.metadata ?? {};
   const nativeVariants = [...(p.variants ?? [])].sort((a, b) => (a.variant_rank ?? 0) - (b.variant_rank ?? 0)
@@ -52,6 +54,7 @@ export function mapMedusaProduct(p: CatalogProduct): Product {
   const categories: ProductCategoryRef[] = (p.categories ?? [])
     .filter((c): c is NonNullable<typeof c> => typeof c?.id === "string")
     .map((c) => ({ id: c.id, name: c.name ?? "", handle: c.handle ?? "" }));
+  const nutritionLabel = webUrl(meta.nutrition_label_url);
   const activeBrand = p.brand?.status === "active" ? p.brand : null;
   const edaNumber = p.eda_registration?.registration_number;
 
@@ -82,6 +85,8 @@ export function mapMedusaProduct(p: CatalogProduct): Product {
 
         const vStock = Number(v.inventory_quantity ?? 0);
         const inStock = available(v);
+
+        const variantLabel = webUrl(v.metadata?.nutrition_label_url);
 
         const optMap: Record<string, string> = {};
         if (Array.isArray(v.options)) {
@@ -125,6 +130,7 @@ export function mapMedusaProduct(p: CatalogProduct): Product {
           options: optMap,
           image: v.thumbnail || v.images?.[0]?.url || undefined,
           ...(typeof v.metadata?.description === "string" && v.metadata.description.trim() ? { description: v.metadata.description.trim() } : {}),
+          ...(variantLabel ? { nutritionLabel: variantLabel } : {}),
         };
       })
     : [];
@@ -147,7 +153,7 @@ export function mapMedusaProduct(p: CatalogProduct): Product {
     reviewCount: 0,
     image,
     ...(images.length > 1 ? { images } : {}),
-    ...(typeof meta.nutrition_label_url === "string" && /^https?:\/\//.test(meta.nutrition_label_url) ? { nutritionLabel: meta.nutrition_label_url } : {}),
+    ...(nutritionLabel ? { nutritionLabel } : {}),
     ...(meta.flavor ? { flavor: String(meta.flavor) } : {}),
     ...(meta.size ? { size: String(meta.size) } : {}),
     ...(meta.servings ? { servings: Number(meta.servings) } : {}),
