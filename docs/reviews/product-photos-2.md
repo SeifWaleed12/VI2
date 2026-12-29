@@ -40,11 +40,20 @@ so the nutrition and ingredients are for the right flavor; only the servings per
 - Whey 5 lb Banana and Hazelnut use the 2 lb label. Super Mass Fruity Pebbles 16 uses the 8-serving label.
 - ISO100 3 lb Cappuccino and Mocha use the 5 lb label. Cinnamon 3 lb and 5 lb use the small tub's table and ingredients,
   cropped to `vi2-prepared-images/iso100-cinnamon-cereal-label.png` without the tub's weight.
-- 10 variants still need a main photo; each has a `note` or `"photo": null`.
+- 10 variants had no right main photo at this point; see "All variants marked ready".
 
 ## Photo found on Google Images (fifth commit)
 ISO100 Strawberry 3 lb now has its photo: older tub design, 45 servings, 1.4 kg, the same count as its label.
 It is in `web-photos-found/google-images`, from muscleandstrength.in. Permission to use it is not confirmed.
+
+## All variants marked ready (sixth commit)
+Seif's decision on 2026-12-29: every variant is ready with the photo it has, so the 9 `note` fields are gone and
+Super Mass Fruity Pebbles 16 servings uses the 8-serving photo. The importer no longer warns about these.
+Ten photos still show another size than the variant:
+- Whey 15 servings Chocolate Hazelnut and French Vanilla: the 2 lb tub.
+- Creatine 93 servings Blue Raspberry and Fruit Punch: 80 servings. Orange: 55 servings.
+- ISO100 3 lb Cinnamon, Cappuccino, Mocha and 5 lb Cinnamon: the small tub.
+- Super Mass Fruity Pebbles 16 servings: the 8-serving tub.
 
 ## Known limits
 - Serious Mass Banana and Strawberry labels are from an older US bag; the other three are the current EU bag.
@@ -55,7 +64,7 @@ It is in `web-photos-found/google-images`, from muscleandstrength.in. Permission
 - Opti-Women: the label says capsules, the product says tablets.
 
 ## Checks
-- All 457 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
+- All 458 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
 - Not run: the unit tests, typecheck and lint, because no code changed.
 
 ## Data changed outside git

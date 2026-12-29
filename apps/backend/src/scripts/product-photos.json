@@ -43,7 +43,6 @@
         "sku": "ON-WHEY-450-CHAZ",
         "title": "Chocolate Hazelnut / 15 Servings",
         "photo": "006_packshot_us-gsw-2lb-chochazelnut-fop.png",
-        "note": "photo shows the 2 lb tub",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "whey-gold-standard-chocolate-hazelnut-2lb-label.png"
@@ -134,7 +133,6 @@
         "sku": "ON-WHEY-450-FVAN",
         "title": "French Vanilla / 15 Servings",
         "photo": "002_packshot_gsw-french-van-2lb-fop.png",
-        "note": "photo shows the 2 lb tub",
         "nutrition_label": {
           "dir": "web-photos-found/exact",
           "file": "on-whey-2280-french-vanilla-label.png"
@@ -216,8 +214,7 @@
       {
         "sku": "ON-CREATINE-317-BLUE",
         "title": "Blue Raspberry / 93 Servings",
-        "photo": "007_packshot_eu-on-creatinepowder-80sv-360g-blueraspberry-6079617-angle1-1-aligned.png",
-        "note": "photo shows 80 servings"
+        "photo": "007_packshot_eu-on-creatinepowder-80sv-360g-blueraspberry-6079617-angle1-1-aligned.png"
       },
       {
         "sku": "ON-CREATINE-187-FRUIT",
@@ -230,8 +227,7 @@
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/02-micronised-creatine",
           "file": "ON-CREATINE-FRUIT-360G-80.png"
-        },
-        "note": "photo shows 80 servings"
+        }
       },
       {
         "sku": "ON-CREATINE-187-ORG",
@@ -241,8 +237,7 @@
       {
         "sku": "ON-CREATINE-317-ORG",
         "title": "Orange / 93 Servings",
-        "photo": "004_packshot_eu-on-creatine-2475g-55sv-flavoured-orange-6079619-angle1-aligned.png",
-        "note": "photo shows 55 servings"
+        "photo": "004_packshot_eu-on-creatine-2475g-55sv-flavoured-orange-6079619-angle1-aligned.png"
       },
       {
         "sku": "ON-CREATINE-187-UF",
@@ -579,7 +574,6 @@
         "sku": "ON-ISO100-1370-CIN",
         "title": "Cinnamon Cereal / 3 lb",
         "photo": "006_packshot_dyma-iso100cincereal-productthumb-540x678-new.png",
-        "note": "photo shows the small tub, this one is 3 lb",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "iso100-cinnamon-cereal-label.png"
@@ -589,7 +583,6 @@
         "sku": "ON-ISO100-2300-CIN",
         "title": "Cinnamon Cereal / 5 lb",
         "photo": "006_packshot_dyma-iso100cincereal-productthumb-540x678-new.png",
-        "note": "photo shows the small tub, this one is 5 lb",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "iso100-cinnamon-cereal-label.png"
@@ -677,7 +670,6 @@
         "sku": "ON-ISO100-1370-CAP",
         "title": "Dunkin Cappuccino / 3 lb",
         "photo": "012_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkincappucchino.png",
-        "note": "photo shows the small tub, this one is 3 lb",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "on-iso100-2300-cap-label.png"
@@ -711,7 +703,6 @@
         "sku": "ON-ISO100-1370-MOCHA",
         "title": "Dunkin Mocha Latte / 3 lb",
         "photo": "011_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkinmochalatte.png",
-        "note": "photo shows the small tub, this one is 3 lb",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "on-iso100-2300-mocha-label.png"
@@ -972,7 +963,10 @@
       {
         "sku": "EN-SUPER-MASS-5400-PEBBLES",
         "title": "Fruity Pebbles / 16 Servings",
-        "photo": null,
+        "photo": {
+          "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
+          "file": "Dymatize-Super-Mass-Gainer-Fruity-Pebbles-front.png"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "en-super-mass-2700-pebbles-label.png"
