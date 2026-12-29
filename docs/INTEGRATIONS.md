@@ -38,6 +38,14 @@ Do not invent ownership rules.
 
 ## Paymob
 
+Card payments: `apps/backend/src/modules/paymob`, on when the five `PAYMOB_*` settings are set (`.env.template`) and Paymob is added to the Egypt region in the admin.
+
+- The storefront starts a `pp_paymob_paymob` payment session and sends the shopper to its `data.checkout_url`. Paymob returns them to `/checkout`.
+- An order needs Paymob's own answer that the money arrived. Paymob's callback and the shopper's return only trigger that check.
+- Sold out after payment, or paid on the page of a cart that has since changed: refunded automatically. A failed automatic refund is an error in the server log and needs a refund in the Paymob dashboard.
+- A lost callback is recovered by a job every 30 minutes, for payments up to 24 hours old.
+- Refund orders in the Medusa admin. A refund made in the Paymob dashboard does not reach Medusa.
+
 Credentials remain server-side.
 
 Payment success is server-side authoritative.

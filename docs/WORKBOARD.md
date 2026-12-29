@@ -6,13 +6,16 @@ Open work and owner decisions only. Claim a task (Owner, Status) before editing 
 
 | Task | Owner | Branch | Status |
 |---|---|---|---|
+| Paymob card payments, backend | Claude | `paymob` | in review, handoff `docs/reviews/paymob.md` |
 | Docs and instruction cleanup | Claude | `claude/docs-detox` | in review, handoff `docs/reviews/docs-detox.md` |
 
 ## Waiting on Seif or the client
 
 | Item | What is needed |
 |---|---|
-| Paymob, Bosta | Seif is collecting information. Do not build, stub or guess. Production checkout stays disabled until then. |
+| Paymob account | Backend code for cards is in. Needed: test keys and card integration ID in `apps/backend/.env`, a public tunnel address, then a real test payment and refund. Production checkout stays disabled until those work. |
+| Cash on delivery | Seif will give the rules (fee, order limit, phone check). |
+| Bosta | Seif is collecting information. Do not build, stub or guess. |
 | Odoo | Parked by the client (2026-11-01), will return. `claude/odoo-orders` and `odoo` stay unmerged and untouched. Earlier notes are in the history file. |
 | Egyptian VAT rate | Unknown. Prices are tax-inclusive with a 0% rate until it is set in Admin. |
 | Image storage (R2) | Code is in. Client account: buckets `vi2-media-dev` and `vi2-media`, public URL, CORS, API token, then the `S3_*` settings and a live upload check. |
@@ -34,7 +37,7 @@ Open work and owner decisions only. Claim a task (Owner, Status) before editing 
 | SF 3: key-metrics bar, supplement facts, video | - | check first | A nutrition label was added since this was written; see what is still missing. Video source unconfirmed. |
 | SF 5: frequently bought together | - | blocked | Seif to say who picks related products. |
 | SF 7: checkout district autocomplete | - | blocked | Needs a confirmed district dataset. |
-| SF 8: payment choice and failure messages | - | blocked | Needs Paymob. |
+| SF 8: payment choice and failure messages | - | after `paymob` is merged | Send the shopper to the session's `checkout_url`, handle the return to `/checkout`, and the messages in RD 2.4. |
 | SF 9: order detail and tracking page | - | blocked | Needs Bosta tracking. |
 | SF 10: Arabic/RTL pass | - | blocked | Needs the real catalog. |
 | Admin-managed selection for the Trending Products strip | - | open | Requested by Seif, not built: the home page passes the general product list to `TrendingNow`. |
@@ -81,3 +84,4 @@ Not reviewed in depth: `CreateAccountClient.tsx`, `GlobalSearch.tsx`, `cart-prov
 | Managers keep full shop access, including price and publish (reconfirmed against RD v1.1 2.2). Only the EDA number and approval are product fields; other facts go in the description. Odoo matching uses SKU and barcode until one is chosen. Brands come with the catalog import, so no brand box for now. | 2026-10-17 |
 | Email goes through Resend (free plan first: 3,000 a month, 100 a day; Pro USD 20 a month when needed). The account and sending domain belong to the client. | 2026-10-18 |
 | Account page backend: email change only through a link sent to the new address; saved addresses now (Egypt only); Vi2 Points at 1 point per EGP of products after discounts, earned on delivery, removed on returns, balance expiring 12 months after the last earning, never below zero; spending (free-shipping offers) later. Rules P-1 to P-15 in `docs/reviews/account-page-backend.md`. | 2026-10-20 |
+| Paymob released, cards only for now: hosted Paymob page, money taken at once, order created only after payment succeeds, automatic refund when the items sold out meanwhile. Cash on delivery comes later as its own task. | 2026-12-29 |

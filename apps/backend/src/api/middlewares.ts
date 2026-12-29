@@ -8,6 +8,7 @@ import { activeSecuritySession } from "./auth-session-access"
 import { limitRegistrationAttempts } from "./registration-rate-limit"
 import { managerLayoutView } from "./manager-layouts"
 import { assignOrderOwner, cartOwnerOnly, noEmailOnNewGuestCart } from "./cart-access"
+import { passPaymobSignature, preparePaymobSession } from "./paymob-checkout"
 import { filterProductsByBrand } from "./catalog-filters"
 import { filterAdminProducts } from "./admin-product-filters"
 import { storeProductRoutesMiddlewares } from "@medusajs/medusa/api/store/products/middlewares"
@@ -90,6 +91,8 @@ export default defineMiddlewares({
     // Without a method these also cover every path under them (src/api/cart-access.ts).
     { matcher: "/store/carts/:id", middlewares: [customerIfSignedIn, cartOwnerOnly] },
     { matcher: "/store/payment-collections", middlewares: [customerIfSignedIn, cartOwnerOnly] },
+    { matcher: "/store/payment-collections/:id/payment-sessions", method: "POST", middlewares: [customerIfSignedIn, preparePaymobSession] },
+    { matcher: "/hooks/payment/paymob_paymob", method: "POST", middlewares: [passPaymobSignature] },
     { matcher: "/store/carts", method: "POST", middlewares: [customerIfSignedIn, noEmailOnNewGuestCart] },
     { matcher: "/store/customers/me/addresses", method: "POST", middlewares: [egyptOnly(true)] },
     { matcher: "/store/customers/me/addresses/:address_id", method: "POST", middlewares: [egyptOnly(false)] },
@@ -124,7 +127,8 @@ export default defineMiddlewares({
       method: "POST",
       middlewares: [(_req, _res, next) => {
         // Remove this gate only when an approved production provider flow is
-        // implemented and verified. The system provider is not COD or Paymob.
+        // implemented and verified. The system provider is not COD or Paymob:
+        // once this opens, it must stay refused in production.
         if (process.env.NODE_ENV === "production") {
           throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Production checkout is not configured")
         }

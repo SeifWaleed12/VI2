@@ -86,11 +86,15 @@ export function noEmailOnNewGuestCart(req: Request, _res: MedusaResponse, next: 
 // shortcut: the customer is switched without repricing, fine while no prices or
 // promotions depend on customer groups; use Medusa's transfer before payment
 // if they ever do.
-export async function assignOrderOwner(req: Request, _res: MedusaResponse, next: MedusaNextFunction) {
-  const cart = await ownedCart(req, req.params.id)
+export async function claimCartForSignedIn(req: Request, cartId: string) {
+  const cart = await ownedCart(req, cartId)
   const signedIn = signedInCustomer(req)
   if (cart && !cart.completed_at && signedIn && signedIn !== cart.customer?.id) {
     await withCartLock(req, cart.id, () => req.scope.resolve(Modules.CART).updateCarts(cart.id, { customer_id: signedIn }))
   }
+}
+
+export async function assignOrderOwner(req: Request, _res: MedusaResponse, next: MedusaNextFunction) {
+  await claimCartForSignedIn(req, req.params.id)
   return next()
 }

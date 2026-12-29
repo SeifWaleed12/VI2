@@ -7,8 +7,8 @@ export const EGYPT_STORE = {
   currencyCode: "egp",
   countryCode: "eg",
   regionName: "Egypt",
-  // No payment provider is decided yet (Paymob is blocked); production checkout
-  // stays disabled in src/api/middlewares.ts until it is.
+  // Paymob is switched on per region in the admin once its keys are set;
+  // production checkout stays disabled in src/api/middlewares.ts until then.
   paymentProviders: ["pp_system_default"],
   taxProvider: "tp_system",
   // Prices are entered and shown including tax, so customers pay exactly the

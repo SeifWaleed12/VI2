@@ -13,8 +13,9 @@ const LOCK_TIMEOUT = 5
 // and links: they hold a shopper's email and address. A guest checkout has a
 // customer record without an account (cart-access.ts), so only carts of
 // registered customers are kept.
-// shortcut: a deleted cart's unpaid payment collection stays (the system
-// provider only), delete those too once a real payment provider stores data.
+// A cart whose payment was taken and not fully returned is kept for staff. A
+// deleted cart's payment collection stays: it holds ids and amounts, no
+// customer details (modules/paymob/service.ts).
 export async function removeAbandonedCarts(container: MedusaContainer, now = new Date(), signal?: AbortSignal) {
   const carts = container.resolve(Modules.CART)
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
@@ -28,11 +29,12 @@ export async function removeAbandonedCarts(container: MedusaContainer, now = new
   async function abandoned(id: string) {
     const { data: [cart] } = await query.graph({
       entity: "cart",
-      fields: ["id", "completed_at", "updated_at", "shipping_address_id", "billing_address_id", "customer.has_account", "items.updated_at"],
+      fields: ["id", "completed_at", "updated_at", "shipping_address_id", "billing_address_id", "customer.has_account", "items.updated_at", "payment_collection.captured_amount", "payment_collection.refunded_amount"],
       filters: { id },
     })
     const items = (cart?.items ?? []) as { updated_at: unknown }[]
-    return cart && !cart.completed_at && !cart.customer?.has_account && old(cart.updated_at) && items.every((item) => old(item.updated_at)) ? cart : null
+    const paid = Number(cart?.payment_collection?.captured_amount ?? 0) > Number(cart?.payment_collection?.refunded_amount ?? 0)
+    return cart && !paid && !cart.completed_at && !cart.customer?.has_account && old(cart.updated_at) && items.every((item) => old(item.updated_at)) ? cart : null
   }
 
   async function remove(id: string) {
