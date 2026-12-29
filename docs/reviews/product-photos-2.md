@@ -1,0 +1,35 @@
+# Product photo list: the client's fourth package
+
+- Branch `claude/product-photos-2`, base `0a868ef` (`origin/full-stack`, after PR 45). Author: Claude.
+- Seif approved adding the solved items on 2026-12-29. Data only: `apps/backend/src/scripts/product-photos.json`.
+  Nothing reads this file yet, and nothing was uploaded. The format is described in `product-photos.md`.
+
+## What was added
+- 20 nutrition labels: Gold Standard Whey 900 g (Peanut Butter, Cookies, French Vanilla), Opti-Men 150, Opti-Women 120,
+  Serious Mass (all 5 flavors), ISO100 20 servings (7 flavors), Magnesium Glycinate, Magnesium Citrate and Red Rex
+  All-In Protein Peanut Butter. Each label's serving count matches the list.
+- 1 photo: Serious Mass Cookies & Cream. `"photo": null` is now on 3 variants, not 4.
+- The two magnesium notes about a label from a smaller bottle are gone: the new labels are for the right size.
+- 19 labels are cropped into `vi2-prepared-images` (outside git). The All-In label and the photo are used from
+  `myairbridge-Ni8vQDpYnvs` as they came. No number on a label was changed.
+
+## Left out
+- Super Mass Rich Chocolate, 8 servings: the scan cuts the first digits, so Pantothenic Acid 8 mg reads as 3 mg.
+- Super Mass Gourmet Vanilla, 16 servings: the label is too blurry. The 8-serving label stays.
+
+## Known limits
+- Serious Mass Banana and Strawberry labels are from an older US bag; the other three are the current EU bag.
+- Four ISO100 labels (Cocoa Pebbles, Gourmet Chocolate, Cookies, Fudge Brownie) have green printer marks, like earlier ones.
+- Opti-Women: the label says capsules, the product says tablets.
+
+## Checks
+- All 430 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
+- Not run: the unit tests, typecheck and lint, because no code changed.
+
+## Data changed outside git
+19 new files in `D:\e commerce\VI2 FInal\vi2-prepared-images\`. No database change.
+
+## Prompt for the reviewer
+Review `claude/product-photos-2` against `origin/full-stack`. Read `docs/reviews/product-photos-2.md` first. Check that
+only the listed variants changed, that every file exists, and that each new label shows the flavor and serving count of
+its variant. Do not change code. Write findings to `docs/reviews/product-photos-2-review-1.md`.

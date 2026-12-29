@@ -65,7 +65,11 @@
       {
         "sku": "ON-WHEY-900-PB",
         "title": "Chocolate Peanut Butter / 27 Servings",
-        "photo": "003_packshot_us-gsw-2lb-chocpb-main-image.png"
+        "photo": "003_packshot_us-gsw-2lb-chocpb-main-image.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-whey-900-pb-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-2280-PB",
@@ -87,7 +91,11 @@
       {
         "sku": "ON-WHEY-900-COOK",
         "title": "Cookies & Cream / 27 Servings",
-        "photo": "007_packshot_us-gsw-2lb-cookiescream-fop.png"
+        "photo": "007_packshot_us-gsw-2lb-cookiescream-fop.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-whey-900-cook-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-2280-COOK",
@@ -107,7 +115,11 @@
       {
         "sku": "ON-WHEY-900-FVAN",
         "title": "French Vanilla / 29 Servings",
-        "photo": "002_packshot_gsw-french-van-2lb-fop.png"
+        "photo": "002_packshot_gsw-french-van-2lb-fop.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-whey-900-fvan-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-2280-FVAN",
@@ -329,7 +341,11 @@
       {
         "sku": "ON-OPTIMEN-160",
         "title": "150 Tablets",
-        "photo": "002_packshot_on-optimen-150ct-6074227.png"
+        "photo": "002_packshot_on-optimen-150ct-6074227.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-optimen-160-label.png"
+        }
       },
       {
         "sku": "ON-OPTIMEN-90",
@@ -354,7 +370,11 @@
       {
         "sku": "ON-OPTIWOMEN-120",
         "title": "120 Tablets",
-        "photo": "001_packshot_on-optiwomen-120ct-main-image.png"
+        "photo": "001_packshot_on-optiwomen-120ct-main-image.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-optiwomen-120-label.png"
+        }
       },
       {
         "sku": "ON-OPTIWOMEN-60",
@@ -401,27 +421,50 @@
       {
         "sku": "ON-MASS-5450-BAN",
         "title": "Banana / 16 Servings",
-        "photo": "005_packshot_us-serious-mass-12lb-6064799-banana-1.png"
+        "photo": "005_packshot_us-serious-mass-12lb-6064799-banana-1.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-mass-5450-ban-label.png"
+        }
       },
       {
         "sku": "ON-MASS-5450-CHOC",
         "title": "Chocolate / 16 Servings",
-        "photo": "001_packshot_us-seriousmass-12lb-choc-6063949.png"
+        "photo": "001_packshot_us-seriousmass-12lb-choc-6063949.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-mass-5450-choc-label.png"
+        }
       },
       {
         "sku": "ON-MASS-5450-COOK",
         "title": "Cookies & Cream / 16 Servings",
-        "photo": null
+        "photo": {
+          "dir": "myairbridge-Ni8vQDpYnvs/VI2 - Client Photo and Label Package/02 Matched Pictured-Pack Assets/Manual Row 042",
+          "file": "042-ON-Serious-Mass-Cookies-Cream-5.45kg-HB-full-front-cutout.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-mass-5450-cook-label.png"
+        }
       },
       {
         "sku": "ON-MASS-5450-STRAW",
         "title": "Strawberry / 16 Servings",
-        "photo": "004_packshot_us-serious-mass-12lb-6064797-strawberry-1.png"
+        "photo": "004_packshot_us-serious-mass-12lb-6064797-strawberry-1.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-mass-5450-straw-label.png"
+        }
       },
       {
         "sku": "ON-MASS-5450-VAN",
         "title": "Vanilla / 16 Servings",
-        "photo": "003_packshot_us-serious-mass-12lb-6064793-vanilla-1-2000x2000-064a3d6.png"
+        "photo": "003_packshot_us-serious-mass-12lb-6064793-vanilla-1-2000x2000-064a3d6.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-mass-5450-van-label.png"
+        }
       }
     ],
     "notes": []
@@ -447,7 +490,11 @@
       {
         "sku": "ON-ISO100-650-PB",
         "title": "Chocolate Peanut Butter / 20 Servings",
-        "photo": "014_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-chocopeanutbutter.png"
+        "photo": "014_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-chocopeanutbutter.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-pb-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-PB137",
@@ -500,7 +547,11 @@
       {
         "sku": "ON-ISO100-650-PEBBLES",
         "title": "Cocoa Pebbles / 20 Servings",
-        "photo": "004_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cocoapebbles.png"
+        "photo": "004_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cocoapebbles.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-pebbles-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-1370-PEBBLES",
@@ -529,7 +580,11 @@
       {
         "sku": "ON-ISO100-650-COOK",
         "title": "Cookies & Cream / 20 Servings",
-        "photo": "007_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cookies-and-cream.png"
+        "photo": "007_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cookies-and-cream.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-cook-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-1370-COOK",
@@ -600,7 +655,11 @@
       {
         "sku": "ON-ISO100-650-FRUIT",
         "title": "Fruity Pebbles / 20 Servings",
-        "photo": "002_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fruitypebbles.png"
+        "photo": "002_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fruitypebbles.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-fruit-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-1370-FRUITY",
@@ -623,7 +682,11 @@
       {
         "sku": "ON-ISO100-650-BROW",
         "title": "Fudge Brownie / 20 Servings",
-        "photo": "013_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fudgebrownie.png"
+        "photo": "013_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fudgebrownie.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-brow-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-1370-BROW",
@@ -654,7 +717,8 @@
         "title": "Gourmet Chocolate / 20 Servings",
         "photo": "005_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetchocolate.png",
         "nutrition_label": {
-          "file": "999_back-label_iso100-gourmet-chocolate.png"
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-gchoc-label.png"
         }
       },
       {
@@ -717,6 +781,10 @@
         "photo": {
           "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
           "file": "Dymatize-ISO100-Strawberry-20-servings-front.jpg"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-650-straw-label.png"
         }
       },
       {
@@ -899,12 +967,11 @@
       "003_packshot_1286-1-left.png"
     ],
     "nutrition_label": {
-      "file": "002_packshot_1286-1-right.png"
+      "dir": "vi2-prepared-images",
+      "file": "magnesium-glycinate-label.png"
     },
     "variants": [],
-    "notes": [
-      "Label is from the 90-tablet bottle: 45 servings, yours has 90."
-    ]
+    "notes": []
   },
   {
     "handle": "coq10-200mg",
@@ -953,12 +1020,11 @@
       "003_packshot_1291-v1-left.png"
     ],
     "nutrition_label": {
-      "file": "002_packshot_1291-v1-right.png"
+      "dir": "vi2-prepared-images",
+      "file": "magnesium-citrate-label.png"
     },
     "variants": [],
-    "notes": [
-      "Label is from the 60-capsule bottle: 20 servings, yours has 40."
-    ]
+    "notes": []
   },
   {
     "handle": "zma-800mg",
@@ -1714,7 +1780,11 @@
       {
         "sku": "FG-RO-253",
         "title": "Chocolate Peanut Butter / 30 Servings",
-        "photo": "003_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_CHOCOLATE_PEANUT_BUTTER_-_960_gm_Front.png"
+        "photo": "003_packshot_REDREX_-_LOCAL_-_ALL_IN_PROTEIN_-_CHOCOLATE_PEANUT_BUTTER_-_960_gm_Front.png",
+        "nutrition_label": {
+          "dir": "myairbridge-Ni8vQDpYnvs/VI2 - Client Photo and Label Package/02 Matched Pictured-Pack Assets/Original Images and Wraps",
+          "file": "152-RedRex-AllIn-CPB-standalone.jpg"
+        }
       },
       {
         "sku": "FG-RO-251",
