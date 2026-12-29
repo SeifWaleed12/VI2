@@ -885,7 +885,10 @@
       {
         "sku": "ON-ISO100-1370-STRAW",
         "title": "Strawberry / 3 lb",
-        "photo": null,
+        "photo": {
+          "dir": "web-photos-found/google-images",
+          "file": "iso100-3lb-strawberry-45-servings-front.png"
+        },
         "nutrition_label": {
           "dir": "vi2-prepared-images",
           "file": "on-iso100-1370-straw-label.png"
