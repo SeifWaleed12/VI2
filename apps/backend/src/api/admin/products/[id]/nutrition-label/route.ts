@@ -4,15 +4,11 @@ import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/frame
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows"
 import { rasterImage } from "../../../../../lib/brand-logo"
 import { MEDIA_FOLDER, MIN_PRODUCT_IMAGE_SIDE, optimizeImage, PRODUCT_IMAGE_MAX_SIDE } from "../../../../../lib/media"
-import { isLabelUsedByVariant, NUTRITION_LABEL_URL as LABEL_URL } from "../../../../../lib/nutrition-label"
+import { isLabelUsedByVariant, NUTRITION_LABEL_FILE_ID as LABEL_FILE_ID, NUTRITION_LABEL_URL as LABEL_URL } from "../../../../../lib/nutrition-label"
 import { nutritionLabelSchema } from "../../../../validators"
 
 const MAX_BYTES = 10 * 1024 * 1024
 const NOT_AN_IMAGE = "The label must be a PNG, JPG or WebP image up to 10 MB."
-// Both keys are kept in the product's metadata, which the store API already returns. The label is
-// not a product image, so it stays out of the gallery and the unused-image cleanup.
-const LABEL_FILE_ID = "nutrition_label_file_id"
-
 type Product = { id: string, handle: string, metadata: Record<string, unknown> | null, variants?: { metadata: Record<string, unknown> | null }[] }
 
 async function product(req: MedusaRequest): Promise<Product> {

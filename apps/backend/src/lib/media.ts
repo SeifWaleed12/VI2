@@ -32,3 +32,17 @@ export async function optimizeImage(bytes: Buffer, { maxSide, minShortSide = 0 }
     return "unreadable"
   }
 }
+
+// One solid image from photos placed left to right. A see-through label needs a
+// background, or its text cannot be read.
+export async function joinOnBackground(photos: Buffer[], background = "#ffffff"): Promise<Buffer> {
+  const parts = await Promise.all(photos.map((photo) => sharp(photo, { limitInputPixels: MAX_INPUT_PIXELS }).rotate().flatten({ background }).png().toBuffer({ resolveWithObject: true })))
+  if (parts.length === 1) return parts[0].data
+  let left = 0
+  const placed = parts.map(({ data, info }) => {
+    const at = { input: data, left, top: 0 }
+    left += info.width
+    return at
+  })
+  return sharp({ create: { width: left, height: Math.max(...parts.map(({ info }) => info.height)), channels: 3, background } }).composite(placed).png().toBuffer()
+}

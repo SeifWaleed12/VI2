@@ -22,12 +22,13 @@ export type Vi2ProductInput = {
   health_goals?: string[]
   eda?: { registration_number: string, is_approved: boolean }
   images?: string[]
+  metadata?: Record<string, string>
   // Shared options (Products > Options): the chosen value ids, plus values to add
   // to the option. None means a product without variants.
   options: { id: string, value_ids: string[], new_values?: string[] }[]
   // Variant options by option title, e.g. { Flavor: "Chocolate" }. Without a
   // title the variant is named after its values, as in Medusa.
-  variants: { options: Record<string, string>, title?: string, sku: string, barcode?: string, price: number }[]
+  variants: { options: Record<string, string>, title?: string, sku: string, barcode?: string, price: number, thumbnail?: string, metadata?: Record<string, string> }[]
 }
 
 type StoreDefaults = { sales_channel_id: string, shipping_profile_id: string, tag_ids: string[] }
@@ -124,6 +125,7 @@ function productData({ input, defaults, options }: { input: Vi2ProductInput, def
       status: input.status,
       weight: input.weight,
       discountable: input.discountable,
+      metadata: input.metadata,
       categories: input.category_ids.map((id) => ({ id })),
       tag_ids: defaults.tag_ids,
       images: input.images?.map((url) => ({ url })),
@@ -145,6 +147,8 @@ function productData({ input, defaults, options }: { input: Vi2ProductInput, def
           title: variant.title ?? (options.length ? values.map(([, value]) => value).join(" / ") : DEFAULT_VARIANT_TITLE),
           sku: variant.sku,
           barcode: variant.barcode,
+          thumbnail: variant.thumbnail,
+          metadata: variant.metadata,
           options: Object.fromEntries(values),
           prices: [{ amount: variant.price, currency_code: EGYPT_STORE.currencyCode }],
           // Medusa owns stock: it is tracked from zero and never oversold.

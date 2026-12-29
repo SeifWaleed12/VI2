@@ -29,7 +29,7 @@ Open work and owner decisions only. Claim a task (Owner, Status) before editing 
 
 | Task | Owner | Status | Notes |
 |---|---|---|---|
-| Core 4: load the real supplement catalog | - | blocked | Needs an Odoo export or a CSV from Seif. Brands come with the import. |
+| Core 4: load the real supplement catalog | `claude/catalog-import` | in review | Script is built and tried on a throwaway database. The live run waits for the missing SKU, the last photos, and Seif confirming prices and stock (`docs/reviews/catalog-import.md`). |
 | SF 2: categories page and mega menu | - | on hold | Reverted at Seif's request (2026-10-11). Do not restart without new direction. |
 | SF 3: key-metrics bar, supplement facts, video | - | check first | A nutrition label was added since this was written; see what is still missing. Video source unconfirmed. |
 | SF 5: frequently bought together | - | blocked | Seif to say who picks related products. |

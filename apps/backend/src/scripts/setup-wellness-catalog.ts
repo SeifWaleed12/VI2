@@ -16,6 +16,7 @@ import {
   batchTranslationsWorkflow,
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows";
+import { databaseTarget } from "../lib/database-target";
 import { planWellnessCategories } from "../lib/wellness-categories";
 
 export default async function setupWellnessCatalog({
@@ -23,29 +24,7 @@ export default async function setupWellnessCatalog({
   args,
 }: ExecArgs) {
   const config = container.resolve(ContainerRegistrationKeys.CONFIG_MODULE);
-  let database;
-  try {
-    const target = new URL(config.projectConfig.databaseUrl ?? "");
-    if (
-      !["postgres:", "postgresql:"].includes(target.protocol) ||
-      !target.hostname ||
-      target.pathname.length < 2
-    )
-      throw new MedusaError(
-        MedusaError.Types.INVALID_DATA,
-        "Invalid database target",
-      );
-    database = {
-      host: target.hostname,
-      port: target.port || "5432",
-      name: decodeURIComponent(target.pathname.slice(1)),
-    };
-  } catch {
-    throw new MedusaError(
-      MedusaError.Types.INVALID_DATA,
-      "A valid PostgreSQL database URL is required to report the setup target safely",
-    );
-  }
+  const database = databaseTarget(config.projectConfig.databaseUrl);
   // Never print the connection URL, credentials or connection options.
   console.log(JSON.stringify({ database }));
   const product: IProductModuleService = container.resolve(Modules.PRODUCT);
