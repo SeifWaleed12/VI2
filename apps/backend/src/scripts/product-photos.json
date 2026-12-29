@@ -171,7 +171,10 @@
         "file": "back-label.jpg"
       }
     ],
-    "nutrition_label": null,
+    "nutrition_label": {
+      "dir": "vi2-prepared-images",
+      "file": "on-creatine-317-uf-label.png"
+    },
     "variants": [
       {
         "sku": "ON-CREATINE-187-BLUE",
@@ -497,7 +500,7 @@
     "variants": [
       {
         "sku": "ON-ISO100-650-PB",
-        "title": "Chocolate Peanut Butter / 20 Servings",
+        "title": "Chocolate Peanut Butter / 1.4 lb",
         "photo": "014_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-chocopeanutbutter.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -506,7 +509,7 @@
       },
       {
         "sku": "ON-ISO100-650-PB137",
-        "title": "Chocolate Peanut Butter / 43 Servings",
+        "title": "Chocolate Peanut Butter / 3 lb",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-CHOC-PB-3LB-43.jpg"
@@ -518,7 +521,7 @@
       },
       {
         "sku": "ON-ISO100-1370-PB",
-        "title": "Chocolate Peanut Butter / 71 Servings",
+        "title": "Chocolate Peanut Butter / 5 lb",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-CHOC-PB-5LB-71.jpg"
@@ -530,7 +533,7 @@
       },
       {
         "sku": "ON-ISO100-650-CIN",
-        "title": "Cinnamon Cereal / 20 Servings",
+        "title": "Cinnamon Cereal / 1.4 lb",
         "photo": {
           "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/10_Dymatize-ISO100-Cinnamon-Cereal-20",
           "file": "front.jpg"
@@ -542,19 +545,19 @@
       },
       {
         "sku": "ON-ISO100-1370-CIN",
-        "title": "Cinnamon Cereal / 45 Servings",
+        "title": "Cinnamon Cereal / 3 lb",
         "photo": "006_packshot_dyma-iso100cincereal-productthumb-540x678-new.png",
-        "note": "photo shows the 20-serving tub"
+        "note": "photo shows the small tub, this one is 3 lb"
       },
       {
         "sku": "ON-ISO100-2300-CIN",
-        "title": "Cinnamon Cereal / 71 Servings",
+        "title": "Cinnamon Cereal / 5 lb",
         "photo": "006_packshot_dyma-iso100cincereal-productthumb-540x678-new.png",
-        "note": "photo shows the 20-serving tub"
+        "note": "photo shows the small tub, this one is 5 lb"
       },
       {
         "sku": "ON-ISO100-650-PEBBLES",
-        "title": "Cocoa Pebbles / 20 Servings",
+        "title": "Cocoa Pebbles / 1.4 lb",
         "photo": "004_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cocoapebbles.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -563,7 +566,7 @@
       },
       {
         "sku": "ON-ISO100-1370-PEBBLES",
-        "title": "Cocoa Pebbles / 42 Servings",
+        "title": "Cocoa Pebbles / 3 lb",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-COCOA-3LB-42.jpg"
@@ -575,7 +578,7 @@
       },
       {
         "sku": "ON-ISO100-2300-PEBBLES",
-        "title": "Cocoa Pebbles / 71 Servings",
+        "title": "Cocoa Pebbles / 5 lb",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-COCOA-5LB-71.png"
@@ -587,7 +590,7 @@
       },
       {
         "sku": "ON-ISO100-650-COOK",
-        "title": "Cookies & Cream / 20 Servings",
+        "title": "Cookies & Cream / 1.4 lb",
         "photo": "007_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cookies-and-cream.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -596,10 +599,10 @@
       },
       {
         "sku": "ON-ISO100-1370-COOK",
-        "title": "Cookies & Cream / 45 Servings",
+        "title": "Cookies & Cream / 3 lb",
         "photo": {
-          "dir": "web-photos-found/exact",
-          "file": "iso100-45-cookies-cream-photo.png"
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-COOKIES-3LB-46.jpg"
         },
         "nutrition_label": {
           "dir": "web-photos-found/exact",
@@ -608,13 +611,19 @@
       },
       {
         "sku": "ON-ISO100-2300-COOK",
-        "title": "Cookies & Cream / 71 Servings",
-        "photo": "007_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cookies-and-cream.png",
-        "note": "photo shows the 20-serving tub"
+        "title": "Cookies & Cream / 5 lb",
+        "photo": {
+          "dir": "web-photos-found/different-servings",
+          "file": "iso100-5lb-cookies-cream-74-servings-photo.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-cook-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-CAP",
-        "title": "Dunkin Cappuccino / 20 Servings",
+        "title": "Dunkin Cappuccino / 1.4 lb",
         "photo": {
           "dir": "vi2-prepared-images",
           "file": "iso100-dunkin-cap-20.jpg"
@@ -626,19 +635,25 @@
       },
       {
         "sku": "ON-ISO100-1370-CAP",
-        "title": "Dunkin Cappuccino / 45 Servings",
+        "title": "Dunkin Cappuccino / 3 lb",
         "photo": "012_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkincappucchino.png",
-        "note": "photo shows the 20-serving tub"
+        "note": "photo shows the small tub, this one is 3 lb"
       },
       {
         "sku": "ON-ISO100-2300-CAP",
-        "title": "Dunkin Cappuccino / 71 Servings",
-        "photo": "012_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkincappucchino.png",
-        "note": "photo shows the 20-serving tub"
+        "title": "Dunkin Cappuccino / 5 lb",
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-DUNKIN-CAP-5LB-75.webp"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-cap-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-MOCHA",
-        "title": "Dunkin Mocha Latte / 20 Servings",
+        "title": "Dunkin Mocha Latte / 1.4 lb",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-DUNKIN-MOCHA-20.jpg"
@@ -650,13 +665,13 @@
       },
       {
         "sku": "ON-ISO100-1370-MOCHA",
-        "title": "Dunkin Mocha Latte / 45 Servings",
+        "title": "Dunkin Mocha Latte / 3 lb",
         "photo": "011_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkinmochalatte.png",
-        "note": "photo shows the 20-serving tub"
+        "note": "photo shows the small tub, this one is 3 lb"
       },
       {
         "sku": "ON-ISO100-2300-MOCHA",
-        "title": "Dunkin Mocha Latte / 70 Servings",
+        "title": "Dunkin Mocha Latte / 5 lb",
         "photo": {
           "dir": "vi2-prepared-images",
           "file": "iso100-dunkin-mocha-5lb-70.png"
@@ -668,7 +683,7 @@
       },
       {
         "sku": "ON-ISO100-650-FRUIT",
-        "title": "Fruity Pebbles / 20 Servings",
+        "title": "Fruity Pebbles / 1.4 lb",
         "photo": "002_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fruitypebbles.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -677,7 +692,7 @@
       },
       {
         "sku": "ON-ISO100-1370-FRUITY",
-        "title": "Fruity Pebbles / 45 Servings",
+        "title": "Fruity Pebbles / 3 lb",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-FRUITY-3LB-45.png"
@@ -689,13 +704,19 @@
       },
       {
         "sku": "ON-ISO100-2300-FRUITY",
-        "title": "Fruity Pebbles / 71 Servings",
-        "photo": "002_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fruitypebbles.png",
-        "note": "photo shows the 20-serving tub"
+        "title": "Fruity Pebbles / 5 lb",
+        "photo": {
+          "dir": "myairbridge-atAID42j1EE/front/11-iso100",
+          "file": "ISO100-FRUITY-5LB-75.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-fruity-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-BROW",
-        "title": "Fudge Brownie / 20 Servings",
+        "title": "Fudge Brownie / 1.4 lb",
         "photo": "013_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-fudgebrownie.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -704,7 +725,7 @@
       },
       {
         "sku": "ON-ISO100-1370-BROW",
-        "title": "Fudge Brownie / 42 Servings",
+        "title": "Fudge Brownie / 3 lb",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-FUDGE-3LB-42.png"
@@ -716,7 +737,7 @@
       },
       {
         "sku": "ON-ISO100-2300-BROW",
-        "title": "Fudge Brownie / 70 Servings",
+        "title": "Fudge Brownie / 5 lb",
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/11-iso100",
           "file": "ISO100-FUDGE-5LB-70.jpg"
@@ -728,7 +749,7 @@
       },
       {
         "sku": "ON-ISO100-650-GCHOC",
-        "title": "Gourmet Chocolate / 20 Servings",
+        "title": "Gourmet Chocolate / 1.4 lb",
         "photo": "005_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetchocolate.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -737,7 +758,7 @@
       },
       {
         "sku": "ON-ISO100-650-VAN",
-        "title": "Gourmet Vanilla / 20 Servings",
+        "title": "Gourmet Vanilla / 1.4 lb",
         "photo": "003_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-gormetvanilla.png",
         "nutrition_label": {
           "dir": "vi2-prepared-images",
@@ -746,7 +767,7 @@
       },
       {
         "sku": "ON-ISO100-650-MINTCHOC",
-        "title": "Mint Chocolate Chip / 20 Servings",
+        "title": "Mint Chocolate Chip / 1.4 lb",
         "photo": "001_packshot_dyma-iso100-mcc-20srv.png",
         "nutrition_label": {
           "dir": "myairbridge-7PeYbKeOu5a/04_flavor-specific-labels",
@@ -755,7 +776,7 @@
       },
       {
         "sku": "ON-ISO100-650-CAKE",
-        "title": "Pebbles Birthday Cake / 20 Servings",
+        "title": "Pebbles Birthday Cake / 1.4 lb",
         "photo": {
           "dir": "myairbridge-7PeYbKeOu5a/09_recovered-labels/11_Dymatize-ISO100-Pebbles-Birthday-Cake-20",
           "file": "front.jpg"
@@ -767,7 +788,7 @@
       },
       {
         "sku": "ON-ISO100-1370-CAKE",
-        "title": "Pebbles Birthday Cake / 45 Servings",
+        "title": "Pebbles Birthday Cake / 3 lb",
         "photo": {
           "dir": "web-photos-found/exact",
           "file": "iso100-45-birthday-cake-photo.png"
@@ -779,13 +800,19 @@
       },
       {
         "sku": "ON-ISO100-2300-CAKE",
-        "title": "Pebbles Birthday Cake / 71 Servings",
-        "photo": "010_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-birthdaycakepebbles.png",
-        "note": "photo shows the 20-serving tub"
+        "title": "Pebbles Birthday Cake / 5 lb",
+        "photo": {
+          "dir": "web-photos-found/different-servings",
+          "file": "iso100-5lb-birthday-cake-75-servings-photo.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-cake-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-CARAMEL",
-        "title": "Salted Caramel / 20 Servings",
+        "title": "Salted Caramel / 1.4 lb",
         "photo": {
           "dir": "vi2-prepared-images",
           "file": "iso100-salted-caramel-20-front.png"
@@ -797,7 +824,7 @@
       },
       {
         "sku": "ON-ISO100-650-STRAW",
-        "title": "Strawberry / 20 Servings",
+        "title": "Strawberry / 1.4 lb",
         "photo": {
           "dir": "myairbridge-7PeYbKeOu5a/03_missing-product-photos",
           "file": "Dymatize-ISO100-Strawberry-20-servings-front.jpg"
@@ -809,13 +836,24 @@
       },
       {
         "sku": "ON-ISO100-1370-STRAW",
-        "title": "Strawberry / 45 Servings",
-        "photo": null
+        "title": "Strawberry / 3 lb",
+        "photo": null,
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-1370-straw-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-STRAW",
-        "title": "Strawberry / 71 Servings",
-        "photo": null
+        "title": "Strawberry / 5 lb",
+        "photo": {
+          "dir": "web-photos-found/different-servings",
+          "file": "iso100-5lb-strawberry-76-servings-photo.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-straw-label.png"
+        }
       }
     ],
     "notes": [
@@ -1958,33 +1996,30 @@
     "variants": [
       {
         "sku": "FG-RO-274",
-        "title": "Choco Nova / 25 Servings",
+        "title": "Choco Nova / 15 Servings",
         "photo": "003_packshot_Oats_protein_2lb_choco_nova.png",
         "nutrition_label": {
           "file": "008_reference_oats_protein_choco_nova.png",
           "background": "#000000"
-        },
-        "note": "photo shows 15 servings"
+        }
       },
       {
         "sku": "FG-RO-276",
-        "title": "Golden Banana / 25 Servings",
+        "title": "Golden Banana / 15 Servings",
         "photo": "001_packshot_REDREX_-_LOCAL_-_OAT_PROTEIN_-_GOLDEN_BANANA_-_900_gm_Front.png",
         "nutrition_label": {
           "file": "009_reference_oats_protein_Golden_banana.png",
           "background": "#000000"
-        },
-        "note": "photo shows 15 servings"
+        }
       },
       {
         "sku": "FG-RO-275",
-        "title": "Strawberry Cremé / 25 Servings",
+        "title": "Strawberry Cremé / 15 Servings",
         "photo": "002_packshot_Oats_protein_2lb_strawberry_creme.png",
         "nutrition_label": {
           "file": "010_reference_oats_protein_Strawberry_creme.png",
           "background": "#000000"
-        },
-        "note": "photo shows 15 servings"
+        }
       }
     ],
     "notes": []

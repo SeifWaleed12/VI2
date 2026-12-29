@@ -22,6 +22,17 @@ Seif asked for a web search and approved adding the exact matches (same flavor, 
   Cookies & Cream label is cropped from the client's own package.
 - The pictures in `web-photos-found/different-servings` are not in the list: their serving counts differ from it.
 
+## The client's answers (third commit)
+Seif's instructions on 2026-12-29:
+- **ISO100 is sold by size, not servings:** 34 variant titles now end in 1.4 lb, 3 lb or 5 lb. A tub with another serving
+  count but the same weight is the right photo, so 5 lb Birthday Cake, Cookies, Cappuccino, Fruity Pebbles and Strawberry
+  got their photo and label, 3 lb Strawberry its label, and 3 lb Cookies the client's larger photo.
+  The small tub is 610 to 660 g by flavor; 1.4 lb is one name for all, and the sheet's description line has the exact weight.
+- **Flavored creatine uses the Unflavored label:** set on the product, so the page says which flavor it belongs to.
+- **Red Rex Protein Oats:** 25 servings became 15, as on the bag.
+- **Whey 15 servings** Hazelnut and French Vanilla still need a photo of the right size; their notes stay.
+- 6 new label crops are in `vi2-prepared-images`. No number on a label was changed.
+
 ## Known limits
 - Serious Mass Banana and Strawberry labels are from an older US bag; the other three are the current EU bag.
 - Four ISO100 labels (Cocoa Pebbles, Gourmet Chocolate, Cookies, Fudge Brownie) have green printer marks, like earlier ones.
@@ -31,11 +42,13 @@ Seif asked for a web search and approved adding the exact matches (same flavor, 
 - Opti-Women: the label says capsules, the product says tablets.
 
 ## Checks
-- All 435 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
+- All 443 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
 - Not run: the unit tests, typecheck and lint, because no code changed.
 
 ## Data changed outside git
-19 new files in `D:\e commerce\VI2 FInal\vi2-prepared-images\` and the new folder `D:\e commerce\VI2 FInal\web-photos-found\`. No database change.
+19 new files in `D:\e commerce\VI2 FInal\vi2-prepared-images\` and the new folder `D:\e commerce\VI2 FInal\web-photos-found\`.
+- `updated.xlsx`: 34 ISO100 and 3 Oats rows (title, size, description). Backup: `updated-backup-2026-12-29.xlsx`.
+  `vi2-catalog.csv` was saved again from it. The local database is not changed: it still shows servings. No database change.
 
 ## Prompt for the reviewer
 Review `claude/product-photos-2` against `origin/full-stack`. Read `docs/reviews/product-photos-2.md` first. Check that
