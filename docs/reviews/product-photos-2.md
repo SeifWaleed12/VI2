@@ -33,6 +33,15 @@ Seif's instructions on 2026-12-29:
 - **Whey 15 servings** Hazelnut and French Vanilla still need a photo of the right size; their notes stay.
 - 6 new label crops are in `vi2-prepared-images`. No number on a label was changed.
 
+## Labels borrowed from another size (fourth commit)
+Seif asked to fill every missing label from a similar one and will get the missing main photos. All 13 use the same flavor,
+so the nutrition and ingredients are for the right flavor; only the servings per container differ.
+- Whey 15 servings: Vanilla and French Vanilla use the 76-serving label (30 g scoop); the other four use the 2 lb label.
+- Whey 5 lb Banana and Hazelnut use the 2 lb label. Super Mass Fruity Pebbles 16 uses the 8-serving label.
+- ISO100 3 lb Cappuccino and Mocha use the 5 lb label. Cinnamon 3 lb and 5 lb use the small tub's table and ingredients,
+  cropped to `vi2-prepared-images/iso100-cinnamon-cereal-label.png` without the tub's weight.
+- 11 variants still need a main photo; each has a `note` or `"photo": null`.
+
 ## Known limits
 - Serious Mass Banana and Strawberry labels are from an older US bag; the other three are the current EU bag.
 - Four ISO100 labels (Cocoa Pebbles, Gourmet Chocolate, Cookies, Fudge Brownie) have green printer marks, like earlier ones.
@@ -42,7 +51,7 @@ Seif's instructions on 2026-12-29:
 - Opti-Women: the label says capsules, the product says tablets.
 
 ## Checks
-- All 443 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
+- All 456 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
 - Not run: the unit tests, typecheck and lint, because no code changed.
 
 ## Data changed outside git

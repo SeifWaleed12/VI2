@@ -15,6 +15,10 @@
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/01-gold-standard-whey",
           "file": "ON-WHEY-450-BAN.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "whey-gold-standard-banana-cream-2lb-label.png"
         }
       },
       {
@@ -29,13 +33,21 @@
       {
         "sku": "ON-WHEY-2280-BAN",
         "title": "Banana Cream / 73 Servings",
-        "photo": "004_packshot_us-gsw-5lb-banana-main-image.png"
+        "photo": "004_packshot_us-gsw-5lb-banana-main-image.png",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "whey-gold-standard-banana-cream-2lb-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-450-CHAZ",
         "title": "Chocolate Hazelnut / 15 Servings",
         "photo": "006_packshot_us-gsw-2lb-chochazelnut-fop.png",
-        "note": "photo shows the 2 lb tub"
+        "note": "photo shows the 2 lb tub",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "whey-gold-standard-chocolate-hazelnut-2lb-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-900-CHAZ",
@@ -52,6 +64,10 @@
         "photo": {
           "dir": "vi2-prepared-images",
           "file": "on-whey-2270-chaz-71.webp"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "whey-gold-standard-chocolate-hazelnut-2lb-label.png"
         }
       },
       {
@@ -60,6 +76,10 @@
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/01-gold-standard-whey",
           "file": "ON-WHEY-450-PB.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-whey-900-pb-label.png"
         }
       },
       {
@@ -86,6 +106,10 @@
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/01-gold-standard-whey",
           "file": "ON-WHEY-450-COOK.png"
+        },
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-whey-900-cook-label.png"
         }
       },
       {
@@ -110,7 +134,11 @@
         "sku": "ON-WHEY-450-FVAN",
         "title": "French Vanilla / 15 Servings",
         "photo": "002_packshot_gsw-french-van-2lb-fop.png",
-        "note": "photo shows the 2 lb tub"
+        "note": "photo shows the 2 lb tub",
+        "nutrition_label": {
+          "dir": "web-photos-found/exact",
+          "file": "on-whey-2280-french-vanilla-label.png"
+        }
       },
       {
         "sku": "ON-WHEY-900-FVAN",
@@ -139,6 +167,10 @@
         "photo": {
           "dir": "vi2-prepared-images",
           "file": "on-whey-450-van.webp"
+        },
+        "nutrition_label": {
+          "dir": "web-photos-found/exact",
+          "file": "on-whey-2280-vanilla-label.png"
         }
       },
       {
@@ -547,13 +579,21 @@
         "sku": "ON-ISO100-1370-CIN",
         "title": "Cinnamon Cereal / 3 lb",
         "photo": "006_packshot_dyma-iso100cincereal-productthumb-540x678-new.png",
-        "note": "photo shows the small tub, this one is 3 lb"
+        "note": "photo shows the small tub, this one is 3 lb",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "iso100-cinnamon-cereal-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-CIN",
         "title": "Cinnamon Cereal / 5 lb",
         "photo": "006_packshot_dyma-iso100cincereal-productthumb-540x678-new.png",
-        "note": "photo shows the small tub, this one is 5 lb"
+        "note": "photo shows the small tub, this one is 5 lb",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "iso100-cinnamon-cereal-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-650-PEBBLES",
@@ -637,7 +677,11 @@
         "sku": "ON-ISO100-1370-CAP",
         "title": "Dunkin Cappuccino / 3 lb",
         "photo": "012_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkincappucchino.png",
-        "note": "photo shows the small tub, this one is 3 lb"
+        "note": "photo shows the small tub, this one is 3 lb",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-cap-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-CAP",
@@ -667,7 +711,11 @@
         "sku": "ON-ISO100-1370-MOCHA",
         "title": "Dunkin Mocha Latte / 3 lb",
         "photo": "011_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-dunkinmochalatte.png",
-        "note": "photo shows the small tub, this one is 3 lb"
+        "note": "photo shows the small tub, this one is 3 lb",
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "on-iso100-2300-mocha-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-MOCHA",
@@ -921,7 +969,11 @@
       {
         "sku": "EN-SUPER-MASS-5400-PEBBLES",
         "title": "Fruity Pebbles / 16 Servings",
-        "photo": null
+        "photo": null,
+        "nutrition_label": {
+          "dir": "vi2-prepared-images",
+          "file": "en-super-mass-2700-pebbles-label.png"
+        }
       },
       {
         "sku": "EN-SUPER-MASS-2700-PEBBLES",
