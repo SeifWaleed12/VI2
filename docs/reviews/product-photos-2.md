@@ -1,4 +1,4 @@
-# Product photo list: the client's fourth package
+# Product photo list: the client's fourth package and web pictures
 
 - Branch `claude/product-photos-2`, base `0a868ef` (`origin/full-stack`, after PR 45). Author: Claude.
 - Seif approved adding the solved items on 2026-12-29. Data only: `apps/backend/src/scripts/product-photos.json`.
@@ -13,21 +13,29 @@
 - 19 labels are cropped into `vi2-prepared-images` (outside git). The All-In label and the photo are used from
   `myairbridge-Ni8vQDpYnvs` as they came. No number on a label was changed.
 
-## Left out
-- Super Mass Rich Chocolate, 8 servings: the scan cuts the first digits, so Pantothenic Acid 8 mg reads as 3 mg.
-- Super Mass Gourmet Vanilla, 16 servings: the label is too blurry. The 8-serving label stays.
+## Added from the web (second commit)
+Seif asked for a web search and approved adding the exact matches (same flavor, same servings) on 2026-12-29.
+- Labels: Gold Standard Whey 2.28 kg Vanilla and French Vanilla (76 servings), Super Mass Rich Chocolate (8) and
+  Gourmet Vanilla (16).
+- Photo and label: ISO100 Birthday Cake and Cookies & Cream (45). Their "photo shows the 20-serving tub" notes are gone.
+- Files are in `web-photos-found/exact` (outside git). `web-photos-found/SOURCES.txt` says where each one came from. The
+  Cookies & Cream label is cropped from the client's own package.
+- The pictures in `web-photos-found/different-servings` are not in the list: their serving counts differ from it.
 
 ## Known limits
 - Serious Mass Banana and Strawberry labels are from an older US bag; the other three are the current EU bag.
 - Four ISO100 labels (Cocoa Pebbles, Gourmet Chocolate, Cookies, Fudge Brownie) have green printer marks, like earlier ones.
+- ISO100 Birthday Cake 45 is the older "Birthday Cake" pack; the product is called "Pebbles Birthday Cake".
+- Super Mass Gourmet Vanilla 16 is a 2020 label. The Cookies & Cream 45 photo is only 768 px wide.
+- The right to use the web pictures is not confirmed.
 - Opti-Women: the label says capsules, the product says tablets.
 
 ## Checks
-- All 430 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
+- All 435 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
 - Not run: the unit tests, typecheck and lint, because no code changed.
 
 ## Data changed outside git
-19 new files in `D:\e commerce\VI2 FInal\vi2-prepared-images\`. No database change.
+19 new files in `D:\e commerce\VI2 FInal\vi2-prepared-images\` and the new folder `D:\e commerce\VI2 FInal\web-photos-found\`. No database change.
 
 ## Prompt for the reviewer
 Review `claude/product-photos-2` against `origin/full-stack`. Read `docs/reviews/product-photos-2.md` first. Check that

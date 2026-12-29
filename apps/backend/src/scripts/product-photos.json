@@ -127,6 +127,10 @@
         "photo": {
           "dir": "vi2-prepared-images",
           "file": "on-whey-2280-fvan.webp"
+        },
+        "nutrition_label": {
+          "dir": "web-photos-found/exact",
+          "file": "on-whey-2280-french-vanilla-label.png"
         }
       },
       {
@@ -148,6 +152,10 @@
         "photo": {
           "dir": "myairbridge-atAID42j1EE/front/01-gold-standard-whey",
           "file": "ON-WHEY-2280-VAN.png"
+        },
+        "nutrition_label": {
+          "dir": "web-photos-found/exact",
+          "file": "on-whey-2280-vanilla-label.png"
         }
       }
     ],
@@ -589,8 +597,14 @@
       {
         "sku": "ON-ISO100-1370-COOK",
         "title": "Cookies & Cream / 45 Servings",
-        "photo": "007_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-cookies-and-cream.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "web-photos-found/exact",
+          "file": "iso100-45-cookies-cream-photo.png"
+        },
+        "nutrition_label": {
+          "dir": "web-photos-found/exact",
+          "file": "iso100-45-cookies-cream-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-COOK",
@@ -754,8 +768,14 @@
       {
         "sku": "ON-ISO100-1370-CAKE",
         "title": "Pebbles Birthday Cake / 45 Servings",
-        "photo": "010_reference_dym0001-8-iso100-20s-pcthumbnail-540x678-birthdaycakepebbles.png",
-        "note": "photo shows the 20-serving tub"
+        "photo": {
+          "dir": "web-photos-found/exact",
+          "file": "iso100-45-birthday-cake-photo.png"
+        },
+        "nutrition_label": {
+          "dir": "web-photos-found/exact",
+          "file": "iso100-45-birthday-cake-label.png"
+        }
       },
       {
         "sku": "ON-ISO100-2300-CAKE",
@@ -885,8 +905,8 @@
           "file": "EN-SUPER-MASS-5400-VAN.jpg"
         },
         "nutrition_label": {
-          "dir": "vi2-prepared-images",
-          "file": "super-mass-gourmet-vanilla-label.jpg"
+          "dir": "web-photos-found/exact",
+          "file": "super-mass-5400-vanilla-label.png"
         }
       },
       {
@@ -913,7 +933,11 @@
       {
         "sku": "EN-SUPER-MASS-2700-CHOC",
         "title": "Rich Chocolate / 8 Servings",
-        "photo": "003_reference_super-mass-gainer-rich-chocolate-product-thumbnail-product-detail-page-540x678.png"
+        "photo": "003_reference_super-mass-gainer-rich-chocolate-product-thumbnail-product-detail-page-540x678.png",
+        "nutrition_label": {
+          "dir": "web-photos-found/exact",
+          "file": "super-mass-2700-chocolate-label.png"
+        }
       }
     ],
     "notes": [
