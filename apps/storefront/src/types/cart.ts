@@ -8,6 +8,8 @@ export type CartAddress = {
   countryCode: string;
   postalCode?: string;
   phone?: string;
+  // The delivery company's id for the district, when one was picked from its list.
+  districtId?: string;
   metadata?: Record<string, unknown>;
 };
 

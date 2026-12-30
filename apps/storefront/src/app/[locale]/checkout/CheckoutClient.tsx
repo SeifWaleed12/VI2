@@ -7,13 +7,14 @@ import { pendingCartId } from "@/lib/pending-checkout";
 import styles from "./Checkout.module.css";
 import CheckoutHeader from "./CheckoutHeader";
 import ConfirmStep from "./ConfirmStep";
-import { detailsProblem, type CheckoutForm } from "./checkout-details";
+import { detailsProblem, districtIdFor, type CheckoutForm } from "./checkout-details";
 import { orderTotals } from "./checkout-total";
 import DetailsStep from "./DetailsStep";
 import MobileOrderSummary from "./MobileOrderSummary";
 import OrderSummary from "./OrderSummary";
 import { useCheckoutDetails } from "./use-checkout-details";
 import { useDeliveryOptions } from "./use-delivery-options";
+import { useDistricts } from "./use-districts";
 import { useMoney } from "./use-money";
 import { useOrderPlacement } from "./use-order-placement";
 
@@ -23,6 +24,7 @@ export default function CheckoutClient() {
   const { items, cart } = useCart();
   const deliveryOptions = useDeliveryOptions();
   const { form, setField } = useCheckoutDetails();
+  const districts = useDistricts(form.governorate);
   const [step, setStep] = useState<1 | 2>(1);
   const [phoneError, setPhoneError] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
@@ -32,6 +34,7 @@ export default function CheckoutClient() {
     items,
     form,
     shippingOptionId: deliveryOptions.selectedId,
+    districtId: districtIdFor(form.area, districts),
     detailsAreValid,
     onInvalidDetails: () => { setStep(1); scrollToTop(); },
   });
@@ -88,7 +91,7 @@ export default function CheckoutClient() {
         <div className={styles.layout}>
           <div className={styles.mainColumn}>
             {step === 1 ? (
-              <DetailsStep form={form} phoneError={phoneError} error={order.error} delivery={delivery} onChange={updateField} onContinue={continueToConfirm} />
+              <DetailsStep form={form} districts={districts} phoneError={phoneError} error={order.error} delivery={delivery} onChange={updateField} onContinue={continueToConfirm} />
             ) : (
               <ConfirmStep
                 form={form}

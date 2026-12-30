@@ -10,6 +10,8 @@ export const governorates = [
   "Gharbia",
   "Monufia",
   "Beheira",
+  "Kafr El Sheikh",
+  "Damietta",
   "Fayoum",
   "Beni Suef",
   "Minya",
@@ -22,6 +24,9 @@ export const governorates = [
   "Suez",
   "Ismailia",
   "Port Said",
+  "Matrouh",
+  "New Valley",
+  "South Sinai",
 ];
 
 export function normalizeEgyptPhone(

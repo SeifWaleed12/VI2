@@ -9,6 +9,7 @@ const ARABIC: Record<string, string> = {
   Beheira: "البحيرة", Fayoum: "الفيوم", "Beni Suef": "بني سويف", Minya: "المنيا",
   Assiut: "أسيوط", Sohag: "سوهاج", Qena: "قنا", Luxor: "الأقصر", Aswan: "أسوان",
   "Red Sea": "البحر الأحمر", Suez: "السويس", Ismailia: "الإسماعيلية", "Port Said": "بورسعيد",
+  "Kafr El Sheikh": "كفر الشيخ", Damietta: "دمياط", Matrouh: "مطروح", "New Valley": "الوادي الجديد", "South Sinai": "جنوب سيناء",
 };
 
 export const governorateLabel = (value: string, locale: Locale) => (locale === "ar" && ARABIC[value]) || value;

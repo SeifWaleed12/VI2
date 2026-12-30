@@ -15,12 +15,13 @@ type Order = {
   items: CheckoutItem[];
   form: CheckoutForm;
   shippingOptionId: string;
+  districtId?: string;
   // False sends the customer back to fix their details.
   detailsAreValid: () => boolean;
   onInvalidDetails: () => void;
 };
 
-export function useOrderPlacement({ items, form, shippingOptionId, detailsAreValid, onInvalidDetails }: Order) {
+export function useOrderPlacement({ items, form, shippingOptionId, districtId, detailsAreValid, onInvalidDetails }: Order) {
   const router = useLocaleRouter();
   const { msg, t } = useLanguage();
   const { cartId, clearCart } = useCart();
@@ -51,7 +52,7 @@ export function useOrderPlacement({ items, form, shippingOptionId, detailsAreVal
       let activeCartId = recoveryId || cartId;
       if (!recoveryId) {
         if (CHECKOUT_DISABLED) return dispatch({ type: "failed", error: msg("checkout.unavailable") });
-        activeCartId = await prepareOrder({ cartId, items, form, shippingOptionId });
+        activeCartId = await prepareOrder({ cartId, items, form, shippingOptionId, districtId });
         // Store only the cart capability before completion, for refresh recovery.
         rememberPendingCart(activeCartId);
         dispatch({ type: "completion_pending" });

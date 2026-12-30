@@ -64,6 +64,15 @@ Tracking Number
 Medusa Fulfillment / Tracking
 ```
 
+`apps/backend/src/modules/bosta`, on when `BOSTA_API_KEY` is set (`.env.template`). API: https://docs.bosta.co, specification at https://docs.bosta.co/api/api.yaml.
+
+- Sending orders is not built yet: fulfilling through Bosta is refused with a clear message.
+- Status updates: Bosta calls `POST /hooks/bosta` with `BOSTA_WEBHOOK_SECRET` in the Authorization header. The parcel is found by its tracking number; "picked up" marks the fulfillment shipped and "delivered" marks it delivered. Returns never do. The last status is kept in the fulfillment's `data` and shown on the order page in the admin.
+- Canceling a fulfillment cancels the Bosta delivery first. If Bosta refuses, the fulfillment stays.
+- Labels are read from Bosta when printed and never stored.
+- Districts: `GET /store/delivery-areas?governorate=...` serves Bosta's public list, kept in memory for a day. Checkout saves the chosen one as `district_id` in the shipping address metadata; an area typed freely is accepted without one (the value is then empty).
+- Bosta has no test environment in its documentation, so calls with the real key act on the client's real account.
+
 Do not hard-code undocumented statuses. Verify current provider documentation before implementing mappings.
 
 Shipment creation must be idempotent where duplicate requests are possible.

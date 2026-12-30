@@ -5,3 +5,9 @@ export type ShippingOption = {
   isCalculatedPrice?: boolean;
   data?: Record<string, unknown>;
 };
+
+export type District = {
+  id: string;
+  name: string;
+  name_ar: string;
+};

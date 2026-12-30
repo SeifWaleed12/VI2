@@ -13,10 +13,10 @@ const items = [{ product: { variantId: "variant_1" }, quantity: 2 }] as Checkout
 beforeEach(() => jest.clearAllMocks());
 
 it("uses the existing cart, and sets its address before its delivery", async () => {
-  await expect(prepareOrder({ cartId: "cart_1", items, form, shippingOptionId: "so_1" })).resolves.toBe("cart_1");
+  await expect(prepareOrder({ cartId: "cart_1", items, form, shippingOptionId: "so_1", districtId: "d_1" })).resolves.toBe("cart_1");
   expect(createCart).not.toHaveBeenCalled();
   expect(setCartAddress).toHaveBeenCalledWith("cart_1", "sara@test.dev", {
-    firstName: "Sara", lastName: "Ali Hassan", address1: "Maadi, 1 Street", city: "Cairo", countryCode: "eg", phone: "01012345678",
+    firstName: "Sara", lastName: "Ali Hassan", address1: "Maadi, 1 Street", city: "Cairo", countryCode: "eg", phone: "01012345678", districtId: "d_1",
   });
   expect(setCartShippingMethod).toHaveBeenCalledWith("cart_1", "so_1");
   expect(jest.mocked(setCartAddress).mock.invocationCallOrder[0]).toBeLessThan(jest.mocked(setCartShippingMethod).mock.invocationCallOrder[0]);

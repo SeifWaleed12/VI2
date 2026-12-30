@@ -6,13 +6,15 @@ Open work and owner decisions only. Claim a task (Owner, Status) before editing 
 
 | Task | Owner | Branch | Status |
 |---|---|---|---|
+| Bosta: connection, status updates, canceling, labels, districts | Claude | `claude/bosta` | in review, handoff `docs/reviews/bosta.md` |
 | Docs and instruction cleanup | Claude | `claude/docs-detox` | in review, handoff `docs/reviews/docs-detox.md` |
 
 ## Waiting on Seif or the client
 
 | Item | What is needed |
 |---|---|
-| Paymob, Bosta | Seif is collecting information. Do not build, stub or guess. Production checkout stays disabled until then. |
+| Paymob | Seif is collecting information. Do not build, stub or guess. Production checkout stays disabled until then. |
+| Bosta: sending orders | Not built. Needs the client's answers (`docs/reviews/bosta.md`, "Questions for the client") on delivery price, when orders are sent, pickup address, cash on delivery and parcel size. Also the account's API key in `apps/backend/.env`. |
 | Odoo | Parked by the client (2026-11-01), will return. `claude/odoo-orders` and `odoo` stay unmerged and untouched. Earlier notes are in the history file. |
 | Egyptian VAT rate | Unknown. Prices are tax-inclusive with a 0% rate until it is set in Admin. |
 | Image storage (R2) | Code is in. Client account: buckets `vi2-media-dev` and `vi2-media`, public URL, CORS, API token, then the `S3_*` settings and a live upload check. |
@@ -33,9 +35,8 @@ Open work and owner decisions only. Claim a task (Owner, Status) before editing 
 | SF 2: categories page and mega menu | - | on hold | Reverted at Seif's request (2026-10-11). Do not restart without new direction. |
 | SF 3: key-metrics bar, supplement facts, video | - | check first | A nutrition label was added since this was written; see what is still missing. Video source unconfirmed. |
 | SF 5: frequently bought together | - | blocked | Seif to say who picks related products. |
-| SF 7: checkout district autocomplete | - | blocked | Needs a confirmed district dataset. |
 | SF 8: payment choice and failure messages | - | blocked | Needs Paymob. |
-| SF 9: order detail and tracking page | - | blocked | Needs Bosta tracking. |
+| SF 9: order detail and tracking page | - | blocked | Needs orders sent to Bosta. The status is kept in the fulfillment's `data`. |
 | SF 10: Arabic/RTL pass | - | blocked | Needs the real catalog. |
 | Admin-managed selection for the Trending Products strip | - | open | Requested by Seif, not built: the home page passes the general product list to `TrendingNow`. |
 | Homepage critique F1, F2 | - | check first | F1: "Most-loved at Vi2" wording claims popularity. F2: `ProductCard` does not use the result of `addItem`. |
@@ -81,3 +82,4 @@ Not reviewed in depth: `CreateAccountClient.tsx`, `GlobalSearch.tsx`, `cart-prov
 | Managers keep full shop access, including price and publish (reconfirmed against RD v1.1 2.2). Only the EDA number and approval are product fields; other facts go in the description. Odoo matching uses SKU and barcode until one is chosen. Brands come with the catalog import, so no brand box for now. | 2026-10-17 |
 | Email goes through Resend (free plan first: 3,000 a month, 100 a day; Pro USD 20 a month when needed). The account and sending domain belong to the client. | 2026-10-18 |
 | Account page backend: email change only through a link sent to the new address; saved addresses now (Egypt only); Vi2 Points at 1 point per EGP of products after discounts, earned on delivery, removed on returns, balance expiring 12 months after the last earning, never below zero; spending (free-shipping offers) later. Rules P-1 to P-15 in `docs/reviews/account-page-backend.md`. | 2026-10-20 |
+| Bosta released for the parts that do not depend on the client's answers: connection, status updates, canceling, labels and the district list. Sending orders waits for the answers. | 2026-12-30 |

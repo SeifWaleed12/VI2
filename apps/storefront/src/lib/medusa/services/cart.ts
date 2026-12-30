@@ -189,6 +189,8 @@ function toMedusaAddress(address: CartAddress) {
     country_code: address.countryCode.toLowerCase(),
     ...(address.postalCode?.trim() ? { postal_code: address.postalCode.trim() } : {}),
     phone: address.phone || "",
+    // Always sent: an empty value replaces the id of an earlier address on the cart.
+    metadata: { district_id: address.districtId ?? "" },
   };
 }
 

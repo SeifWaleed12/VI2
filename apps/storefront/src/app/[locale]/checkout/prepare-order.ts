@@ -12,10 +12,11 @@ type OrderDraft = {
   items: CheckoutItem[];
   form: CheckoutForm;
   shippingOptionId: string;
+  districtId?: string;
 };
 
 // Puts the cart in the state Medusa needs to complete it, and returns its id.
-export async function prepareOrder({ cartId, items, form, shippingOptionId }: OrderDraft) {
+export async function prepareOrder({ cartId, items, form, shippingOptionId, districtId }: OrderDraft) {
   let activeCartId = cartId;
   if (!activeCartId) {
     const created = await createCart();
@@ -31,6 +32,7 @@ export async function prepareOrder({ cartId, items, form, shippingOptionId }: Or
     address1: `${form.area.trim()}, ${form.address.trim()}`,
     city: form.governorate, countryCode: "eg",
     phone: normalizeEgyptPhone(form.phone),
+    districtId,
   });
   if (!shippingOptionId) throw new Error("Select a shipping method");
   await setCartShippingMethod(activeCartId, shippingOptionId);

@@ -8,9 +8,11 @@ import { governorates } from "@/lib/egypt-address";
 import styles from "./Checkout.module.css";
 import type { CheckoutForm } from "./checkout-details";
 import { useMoney } from "./use-money";
+import type { District } from "@/types/shipping";
 
 type Props = {
   form: CheckoutForm;
+  districts: District[];
   phoneError: string;
   error: string;
   delivery: number;
@@ -19,8 +21,8 @@ type Props = {
 };
 
 // Step 1: contact, address and the delivery price.
-export default function DetailsStep({ form, phoneError, error, delivery, onChange, onContinue }: Props) {
-  const { msg } = useLanguage();
+export default function DetailsStep({ form, districts, phoneError, error, delivery, onChange, onContinue }: Props) {
+  const { msg, language } = useLanguage();
   const { deliveryPrice } = useMoney();
   const { customer, isLoading: customerLoading } = useAuth();
   const field = (key: keyof CheckoutForm) => ({
@@ -89,7 +91,10 @@ export default function DetailsStep({ form, phoneError, error, delivery, onChang
           </label>
           <label>
             <span>{msg("checkout.area")}</span>
-            <input type="text" autoComplete="address-level2" placeholder={msg("checkout.areaPlaceholder")} {...field("area")} />
+            <input type="text" list="checkout-districts" autoComplete="address-level2" placeholder={msg("checkout.areaPlaceholder")} {...field("area")} />
+            <datalist id="checkout-districts">
+              {districts.map((district) => <option key={district.id} value={language === "ar" ? district.name_ar : district.name} />)}
+            </datalist>
           </label>
           <label className={styles.fullField}>
             <span>{msg("checkout.address")}</span>

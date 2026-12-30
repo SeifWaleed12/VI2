@@ -1,5 +1,5 @@
 import { medusa } from "../client";
-import type { ShippingOption } from "@/types/shipping";
+import type { District, ShippingOption } from "@/types/shipping";
 
 // Only Medusa's options for this cart. No made-up fallback: an option that
 // does not exist in Medusa cannot be added to the cart, so showing one would
@@ -19,4 +19,10 @@ export async function getShippingOptions(
     isCalculatedPrice: opt.is_calculated_price,
     data: opt.data,
   }));
+}
+
+// The districts of a governorate that can be delivered to.
+export async function getDistricts(governorate: string): Promise<District[]> {
+  const { districts } = await medusa.client.fetch<{ districts: District[] }>("/store/delivery-areas", { query: { governorate } });
+  return districts;
 }
