@@ -55,6 +55,10 @@ Ten photos still show another size than the variant:
 - ISO100 3 lb Cinnamon, Cappuccino, Mocha and 5 lb Cinnamon: the small tub.
 - Super Mass Fruity Pebbles 16 servings: the 8-serving tub.
 
+## Final version
+Seif asked to finalize the list on 2026-12-30. It has 63 products and 174 items: 138 variants with a SKU and 36 products
+without variants. The PDF is `D:\e commerce\VI2 FInal\vi2-website-photo-list-FINAL.pdf` (not in git).
+
 ## Known limits
 - Serious Mass Banana and Strawberry labels are from an older US bag; the other three are the current EU bag.
 - Four ISO100 labels (Cocoa Pebbles, Gourmet Chocolate, Cookies, Fudge Brownie) have green printer marks, like earlier ones.
@@ -64,8 +68,12 @@ Ten photos still show another size than the variant:
 - Opti-Women: the label says capsules, the product says tablets.
 
 ## Checks
-- All 458 file references exist, 138 SKUs, no duplicate. Every new crop was looked at.
-- Not run: the unit tests, typecheck and lint, because no code changed.
+- All 458 file references open as images, 138 SKUs, no duplicate. Every new crop was looked at.
+- Every SKU and title matches `vi2-catalog.csv`. Every variant has a photo and a label.
+- Backend tests 459 passed, storefront tests 615 passed, typecheck and lint pass.
+- `npm run test` finds no storefront tests in this worktree, because Jest does not match paths inside a `.claude`
+  folder. They were run with a temporary config outside the repo.
+- Not checked: the photos in the running website, and the import into a database.
 
 ## Data changed outside git
 19 new files in `D:\e commerce\VI2 FInal\vi2-prepared-images\` and the new folder `D:\e commerce\VI2 FInal\web-photos-found\`.
